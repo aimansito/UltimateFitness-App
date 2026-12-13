@@ -332,9 +332,10 @@ export function Cta({ f, d }) {
         <MonedaLogo width={1080} height={760} />
       </div>
       <div style={{ position: 'absolute', top: 930, left: 0, right: 0, textAlign: 'center' }}>
-        <h2 style={{ fontFamily: F.anton, fontWeight: 400, fontSize: 150, lineHeight: 0.98, textTransform: 'uppercase', color: '#fff' }}>
-          <Mascara retraso={6}>Pruébala</Mascara>
-          <Mascara retraso={11} style={{ color: C.oro }}>gratis</Mascara>
+        <h2 style={{ fontFamily: F.anton, fontWeight: 400, fontSize: f.titulo ? tamTitular(f.titulo, 980, 150) : 150, lineHeight: 0.98, textTransform: 'uppercase', color: '#fff' }}>
+          {(f.titulo ?? ['Pruébala', 'gratis']).map((l, i, t) => (
+            <Mascara key={i} retraso={6 + i * 5} style={i === t.length - 1 ? { color: C.oro } : undefined}>{l}</Mascara>
+          ))}
         </h2>
         <p style={{ marginTop: 40, fontFamily: F.audiowide, fontSize: 44, letterSpacing: '0.06em', color: C.oro, ...sube(entrada(frame, fps, 16), 30) }}>{d.web}</p>
         <p style={{

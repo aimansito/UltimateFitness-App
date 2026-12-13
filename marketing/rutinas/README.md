@@ -29,6 +29,11 @@ Salida: `salida/rutina-<clave>.mp4`.
 curl femoral, patada y gemelos, recortados a 5 / 4 / 2,8 / 4,6 / 3,8 / 2,9 / 3,2 s. Los `ini` de `guion.mjs`
 son esos cortes acumulados. Después: `node montar.mjs pierna`.
 
+**Fullbody** sale de `fuentes/fullbody.mp4` (62 s, un clip por ejercicio). Para que sea rápido se queda en
+`fuentes/fullbody-corto.mp4`: 3,6 s de dominadas (la portada tapa los primeros 1,6 s) y 2 s de cada ejercicio
+restante, empezando 0,33 s después de cada corte del original (10,73 / 18,13 / 27,63 / 31,83 / 36,23 /
+39,23 / 42,13 / 48,63 / 54,13 s). Después: `node montar.mjs fullbody`.
+
 ## Qué tocar: `guion.mjs`
 
 Cortes (`ini`), nombre, variante (`detalle`), series, zona, músculos de la figura y duración de cada

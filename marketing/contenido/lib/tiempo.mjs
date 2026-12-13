@@ -67,12 +67,12 @@ function palabrasConTiempo(texto, marcas, dur) {
 }
 
 /** Trocea la frase en golpes de 1 a 4 palabras, cortando también en la puntuación */
-function fragmentar(palabras, finFrase) {
+function fragmentar(palabras, finFrase, max = 4) {
   const fragmentos = [];
   let actual = [];
   palabras.forEach((p, i) => {
     actual.push(p);
-    const corte = /[,.:;?!]$/.test(p.w) || actual.length >= 4 || i === palabras.length - 1;
+    const corte = /[,.:;?!]$/.test(p.w) || actual.length >= max || i === palabras.length - 1;
     if (corte) { fragmentos.push(actual); actual = []; }
   });
   return fragmentos.map((ps, i) => ({
@@ -160,10 +160,10 @@ export async function lineaDeTiempo(v, { build, voz, externo }) {
     // Las palabras se reparten en el tramo real con el ritmo relativo de la voz de referencia
     const escala = (fin - ini) / voces[i].dur;
     const palabras = voces[i].palabras.map((p) => ({ ...p, t: ini + p.t * escala }));
-    fragmentos.push(...fragmentar(palabras, fin));
+    fragmentos.push(...fragmentar(palabras, fin, v.ritmo === 'rapido' ? 2 : 4));
     frases.push({ ...f, ini: i === 0 ? 0 : ini - 0.12, habla: [ini, fin] });
   }
-  const total = tramos[tramos.length - 1][1] + COLA;
+  const total = tramos[tramos.length - 1][1] + (v.cola ?? (v.ritmo === 'rapido' ? 1.4 : COLA));
   frases.forEach((f, i) => { f.fin = frases[i + 1]?.ini ?? total; });
   return { frases, fragmentos, audios, total };
 }

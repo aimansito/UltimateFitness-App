@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import useAuthEntrenador from "../../context/AuthContextEntrenador";
+import { PantallaCarga } from "../../components/common";
 
 function LoginEntrenador() {
   const navigate = useNavigate();
@@ -16,19 +17,23 @@ function LoginEntrenador() {
     setError("");
     setLoading(true);
 
-    const res = await login(email, password);
-
-    if (res.success) {
-      navigate("/entrenador/dashboard");
-    } else {
-      setError(res.error || "Credenciales incorrectas");
+    try {
+      const res = await login(email, password);
+      if (res.success) {
+        navigate("/entrenador/dashboard");
+      } else {
+        setError(res.error || "Credenciales incorrectas");
+      }
+    } catch {
+      setError("Error de conexión. Intenta de nuevo.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-gray-900 to-black p-6">
+      <PantallaCarga visible={loading} titulo="Accediendo como entrenador" />
 
       <div className="w-full max-w-md">
         {/* Título */}

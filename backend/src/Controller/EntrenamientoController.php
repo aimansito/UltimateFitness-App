@@ -692,4 +692,33 @@ class EntrenamientoController extends AbstractController
             'dias' => $diasSerializados
         ];
     }
+
+    // ============================================
+    // ELIMINAR ENTRENAMIENTO (solo su creador o un admin)
+    // ============================================
+    #[Route('/entrenamientos/{id}', name: 'entrenamientos_eliminar', requirements: ['id' => '\d+'], methods: ['DELETE'])]
+    public function eliminar(int $id, EntityManagerInterface $entityManager): JsonResponse
+    {
+        $actual = $this->getUser();
+        $entrenamiento = $entityManager->getRepository(Entrenamiento::class)->find($id);
+        if (!$entrenamiento) {
+            return $this->json(['success' => false, 'error' => 'Entrenamiento no encontrado'], Response::HTTP_NOT_FOUND);
+        }
+
+        $esCreador = ($actual instanceof Entrenador && $entrenamiento->getCreador()?->getId() === $actual->getId())
+            || ($actual instanceof Usuario && $entrenamiento->getCreadorUsuario()?->getId() === $actual->getId());
+        $esAdmin = $actual instanceof Usuario && $actual->isAdmin();
+        if (!$esCreador && !$esAdmin) {
+            return $this->json(['success' => false, 'error' => 'No puedes eliminar este entrenamiento'], Response::HTTP_FORBIDDEN);
+        }
+
+        try {
+            $entityManager->remove($entrenamiento);
+            $entityManager->flush();
+        } catch (\Throwable $e) {
+            return $this->json(['success' => false, 'error' => 'No se pudo eliminar: el entrenamiento está en uso'], Response::HTTP_CONFLICT);
+        }
+
+        return $this->json(['success' => true, 'message' => 'Entrenamiento eliminado']);
+    }
 }

@@ -3,7 +3,7 @@ import { ENTRENADORES } from "../../config/funciones";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import api from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
-import { Input, Button } from "../../components/common";
+import { Input, Button, PantallaCarga } from "../../components/common";
 import SEO from "../../components/common/SEO";
 import { leerPendiente } from "../../utils/calculoNutricional";
 
@@ -26,8 +26,7 @@ function Login() {
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [despertando, setDespertando] = useState(false); // el servidor tarda en responder (arranque en frío)
-
+  
   // ============================================
   // FUNCIONES
   // ============================================
@@ -55,9 +54,7 @@ function Login() {
         return;
       }
 
-      const avisoLento = setTimeout(() => setDespertando(true), 4000);
       const result = await login(formData.email, formData.password);
-      clearTimeout(avisoLento);
 
       if (result.success) {
         // Si calculó sus macros en el landing antes de registrarse, va directo a su resultado
@@ -72,7 +69,6 @@ function Login() {
       setError("Error de conexión. Intenta de nuevo.");
     } finally {
       setLoading(false);
-      setDespertando(false);
     }
   };
 
@@ -86,6 +82,7 @@ function Login() {
         description="Accede a tu cuenta de Ultimate Fitness para gestionar tus entrenamientos, dietas y seguimiento de progreso."
         noindex={true}
       />
+      <PantallaCarga visible={loading} />
       <div className="uf-glow left-1/2 top-24 h-72 w-[34rem] -translate-x-1/2" aria-hidden="true" />
       <div className="relative w-full max-w-md">
         <div className="uf-card p-8 sm:p-10">
@@ -108,11 +105,6 @@ function Login() {
             </div>
           )}
 
-          {despertando && loading && (
-            <div role="status" className="mb-6 rounded-xl border border-uf-line bg-white/[0.03] px-4 py-3 text-sm text-gray-300">
-              El servidor se está despertando, puede tardar hasta un minuto. No cierres la página.
-            </div>
-          )}
 
           {pendiente && (
             <button

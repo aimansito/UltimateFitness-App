@@ -210,6 +210,11 @@ h1, h2, h3, h4, h5, h6, .font-anton {
   transition: all 0.25s ease;
   cursor: pointer;
   white-space: nowrap;
+  max-width: 100%;
+}
+/* En móvil los botones con texto largo se parten en varias líneas en vez de salirse de la pantalla */
+@media (max-width: 480px) {
+  .uf-btn { white-space: normal; text-align: center; }
 }
 
 .uf-btn-primary {
@@ -337,4 +342,28 @@ h1, h2, h3, h4, h5, h6, .font-anton {
   .uf-reveal { opacity: 1; transform: none; transition: none; }
   .uf-marquee, .uf-float { animation: none; }
   html { scroll-behavior: auto; }
+}
+
+/* ---------- Pantalla de carga del inicio de sesión ---------- */
+.uf-carga { animation: fadeIn 0.25s ease-out; }
+.uf-carga-anillo {
+  border: 3px solid transparent;
+  border-top-color: var(--color-uf-gold);
+  border-right-color: color-mix(in srgb, var(--color-uf-gold) 35%, transparent);
+  animation: uf-girar 1s linear infinite;
+}
+.uf-carga-anillo--lento {
+  border-top-color: #00aeff;
+  border-right-color: transparent;
+  border-left-color: color-mix(in srgb, #00aeff 35%, transparent);
+  animation-duration: 1.6s;
+  animation-direction: reverse;
+}
+.uf-carga-logo { animation: uf-latir 1.4s ease-in-out infinite; }
+.uf-carga-barra { animation: uf-barra 1.3s ease-in-out infinite; }
+@keyframes uf-girar { to { transform: rotate(360deg); } }
+@keyframes uf-latir { 0%, 100% { transform: scale(0.92); opacity: 0.8; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes uf-barra { 0% { transform: translateX(-110%); } 100% { transform: translateX(320%); } }
+@media (prefers-reduced-motion: reduce) {
+  .uf-carga-anillo, .uf-carga-logo, .uf-carga-barra { animation-duration: 3s; }
 }

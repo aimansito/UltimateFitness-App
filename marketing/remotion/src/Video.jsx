@@ -9,12 +9,12 @@ import { Particulas } from './tres.jsx';
 
 const SIN_SELLO = ['portada', 'cta'];
 
-function Fondo({ fondo }) {
+function Fondo({ fondo, zoom = 1 }) {
   const frame = useCurrentFrame();
   const n = (frame % fondo.n) + 1;
   return (
     <AbsoluteFill>
-      <Img src={staticFile(`${fondo.dir}/${String(n).padStart(4, '0')}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.55 }} />
+      <Img src={staticFile(`${fondo.dir}/${String(n).padStart(4, '0')}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: fondo.opacidad ?? 0.55, transform: `scale(${zoom})` }} />
       <AbsoluteFill style={{
         background: 'linear-gradient(to bottom, rgba(10,10,10,0.7) 0, rgba(10,10,10,0.35) 420px, rgba(10,10,10,0.35) 1150px, rgba(10,10,10,0.9) 1480px, rgba(10,10,10,0.97) 100%)',
       }} />
@@ -40,6 +40,24 @@ function Corte() {
   );
 }
 
+/** Ritmo rápido: cada plano entra con un golpe de zoom y un temblor corto */
+function Golpe({ children }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const e = entrada(frame, fps, 0, { damping: 11, mass: 0.45, stiffness: 180 });
+  const escala = 1.22 - 0.22 * e;
+  const fuerza = interpolate(frame, [0, 7], [18, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const dx = Math.sin(frame * 2.7) * fuerza;
+  const dy = Math.cos(frame * 3.4) * fuerza * 0.6;
+  return <AbsoluteFill style={{ transform: `translate(${dx}px, ${dy}px) scale(${escala})` }}>{children}</AbsoluteFill>;
+}
+
+function Destello() {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [0, 1, 5], [0, 0.55, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return <AbsoluteFill style={{ background: '#fff', opacity: o, mixBlendMode: 'overlay' }} />;
+}
+
 function Sello({ visible }) {
   return (
     <div style={{ position: 'absolute', left: 64, top: 160, display: visible ? 'flex' : 'none', alignItems: 'center', gap: 16 }}>
@@ -49,17 +67,17 @@ function Sello({ visible }) {
   );
 }
 
-function Subtitulos({ fragmentos, oculto }) {
+function Subtitulos({ fragmentos, oculto, grande }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const frag = oculto ? null : fragmentos.find((c) => t >= c.ini && t < c.fin);
   if (!frag) return null;
-  const e = entrada(frame, fps, Math.round(frag.ini * fps), { damping: 12, mass: 0.5 });
+  const e = entrada(frame, fps, Math.round(frag.ini * fps), grande ? { damping: 9, mass: 0.35, stiffness: 220 } : { damping: 12, mass: 0.5 });
   return (
     <div style={{
-      position: 'absolute', left: 50, right: 50, top: 1390, textAlign: 'center', transform: `scale(${0.9 + 0.1 * e})`,
-      fontFamily: F.inter, fontWeight: 800, fontSize: 66, lineHeight: 1.15, color: '#fff', letterSpacing: '-0.01em',
+      position: 'absolute', left: 50, right: 50, top: 1390, textAlign: 'center', transform: `scale(${grande ? 0.6 + 0.4 * e : 0.9 + 0.1 * e})`,
+      fontFamily: grande ? F.anton : F.inter, fontWeight: 800, fontSize: grande ? 96 : 66, textTransform: grande ? 'uppercase' : 'none', lineHeight: 1.15, color: '#fff', letterSpacing: '-0.01em',
       textShadow: '0 4px 0 rgba(0,0,0,0.6), 0 0 28px rgba(0,0,0,0.9)',
     }}>
       {frag.palabras.map((p, i) => {
@@ -88,7 +106,7 @@ export function Video({ d }) {
   return (
     <AbsoluteFill style={{ background: C.fondo }}>
       <style>{'*{margin:0;padding:0;box-sizing:border-box}'}</style>
-      <Fondo fondo={d.fondo} />
+      <Fondo fondo={d.fondo} zoom={d.rapido ? 1.04 + 0.12 * (frame / durationInFrames) : 1} />
       <Particulas width={1080} height={1920} />
       {d.frases.map((f, i) => {
         const Escena = ESCENAS[f.tipo];
@@ -96,15 +114,18 @@ export function Video({ d }) {
         const hasta = i === d.frases.length - 1 ? durationInFrames : fr(f.fin);
         return (
           <Sequence key={i} from={desde} durationInFrames={hasta - desde} layout="none">
-            <AbsoluteFill><Escena f={f} d={d} /></AbsoluteFill>
+            <AbsoluteFill>{d.rapido ? <Golpe><Escena f={f} d={d} /></Golpe> : <Escena f={f} d={d} />}</AbsoluteFill>
           </Sequence>
         );
       })}
       {d.frases.slice(1).map((f, i) => (
         <Sequence key={`c${i}`} from={fr(f.ini) - 5} durationInFrames={13} layout="none"><Corte /></Sequence>
       ))}
+      {d.rapido && d.frases.slice(1).map((f, i) => (
+        <Sequence key={`d${i}`} from={fr(f.ini)} durationInFrames={6} layout="none"><Destello /></Sequence>
+      ))}
       <Sello visible={!SIN_SELLO.includes(actual.tipo)} />
-      <Subtitulos fragmentos={d.fragmentos} oculto={actual.tipo === 'cta'} />
+      <Subtitulos fragmentos={d.fragmentos} oculto={actual.tipo === 'cta'} grande={d.rapido} />
       <Progreso />
       <Audio src={staticFile(d.audio)} />
     </AbsoluteFill>

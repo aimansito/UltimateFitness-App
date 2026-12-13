@@ -219,7 +219,7 @@ function MisDietas() {
             {ENTRENADORES && (
             <button
               onClick={() => setTabActivo('asignadas')}
-              className={`flex-1 py-3 px-6 rounded-lg font-semibold transition-all duration-200 ${tabActivo === 'asignadas'
+              className={`min-w-0 flex-1 py-3 px-2 sm:px-6 text-sm sm:text-base rounded-lg font-semibold transition-all duration-200 ${tabActivo === 'asignadas'
                   ? 'bg-orange-500 text-white shadow-lg'
                   : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
                 }`}
@@ -236,7 +236,7 @@ function MisDietas() {
             )}
             <button
               onClick={() => setTabActivo('creadas')}
-              className={`flex-1 py-3 px-6 rounded-lg font-semibold transition-all duration-200 ${tabActivo === 'creadas'
+              className={`min-w-0 flex-1 py-3 px-2 sm:px-6 text-sm sm:text-base rounded-lg font-semibold transition-all duration-200 ${tabActivo === 'creadas'
                   ? 'bg-orange-500 text-white shadow-lg'
                   : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
                 }`}
@@ -252,7 +252,7 @@ function MisDietas() {
             </button>
             <button
               onClick={() => setTabActivo('publicas')}
-              className={`flex-1 py-3 px-6 rounded-lg font-semibold transition-all duration-200 ${tabActivo === 'publicas'
+              className={`min-w-0 flex-1 py-3 px-2 sm:px-6 text-sm sm:text-base rounded-lg font-semibold transition-all duration-200 ${tabActivo === 'publicas'
                   ? 'bg-orange-500 text-white shadow-lg'
                   : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
                 }`}

@@ -5,11 +5,14 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
+import api from '../../services/api';
 import SelectorDietaDia from '../../components/calendario/SelectorDietaDia';
 import { Calendar, PartyPopper, Palmtree } from 'lucide-react';
 
 function PlanificadorSemanal() {
   const { isAuthenticated, user } = useAuth();
+  const toast = useToast();
   const navigate = useNavigate();
 
   const [planSemanal, setPlanSemanal] = useState({
@@ -67,14 +70,22 @@ function PlanificadorSemanal() {
   const cargarPlanSemanal = async () => {
     try {
       setCargando(true);
-      // TODO: Cargar plan semanal del usuario desde el backend
-      // const response = await fetch(`http://localhost:8000/api/custom/calendario-usuario/${user.id}`);
-      // const data = await response.json();
-
-      // Por ahora, dejamos vacío
-      setCargando(false);
+      const { data } = await api.get(`/custom/calendario/usuario/${user?.id ?? 0}`);
+      if (data.success) {
+        const plan = {};
+        const estados = {};
+        for (const fila of data.calendario || []) {
+          if (!fila.dieta_id) continue;
+          plan[fila.dia_semana] = { id: fila.dieta_id, nombre: fila.dieta_nombre, descripcion: fila.dieta_descripcion };
+          estados[fila.dia_semana] = { completado: !!Number(fila.completado), notas: fila.notas || '' };
+        }
+        setPlanSemanal((prev) => ({ ...prev, ...plan }));
+        setEstadoDias((prev) => ({ ...prev, ...estados }));
+      }
     } catch (error) {
       console.error('Error cargando plan semanal:', error);
+      toast.error('No se pudo cargar tu plan semanal');
+    } finally {
       setCargando(false);
     }
   };
@@ -137,13 +148,7 @@ function PlanificadorSemanal() {
         fecha_asignacion: new Date().toISOString().split('T')[0]
       }));
 
-      // TODO: Enviar al backend
-      // const response = await fetch('http://localhost:8000/api/custom/calendario-usuario/guardar', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify({ usuario_id: user.id, plan: planData })
-      // });
-
+      await api.post('/custom/calendario/guardar', { plan: planData });
       toast.success('Plan semanal guardado exitosamente');
     } catch (error) {
       console.error('Error guardando plan:', error);

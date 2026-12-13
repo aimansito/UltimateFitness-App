@@ -13,7 +13,7 @@ export const FORMATO = { ancho: 1080, alto: 1920, fps: 30 };
 export const TEMPO = { bpm: 133 };
 
 export const FUENTES = {
-  video: '../../video1.mp4',
+  video: 'fuentes/video1.mp4',
   locucion: 'fuentes/locucion.mp3',
   fotoAntes: 'fuentes/antes.jpeg',
   recorteAntes: [946, 1260, 0, 394], // la foto viene con franjas negras

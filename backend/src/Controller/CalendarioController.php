@@ -38,7 +38,6 @@ class CalendarioController extends AbstractController
                 FROM calendario_usuario cu
                 LEFT JOIN dietas d ON cu.dieta_id = d.id
                 WHERE cu.usuario_id = :usuarioId
-                AND cu.fecha_asignacion >= CURDATE()
                 ORDER BY FIELD(cu.dia_semana, "lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo")';
         
         $stmt = $connection->prepare($sql);

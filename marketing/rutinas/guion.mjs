@@ -68,4 +68,25 @@ export const VIDEOS = {
       { ini: 23.1, nombre: 'Gemelos en máquina', series: '4 × 15', zona: 'Gemelo', musculos: ['calves'], vista: 'posterior', catalogo: 91 },
     ],
   },
+  // Día completo de tren superior para quien entrena una vez a la semana.
+  // fullbody-corto.mp4 = fullbody.mp4 con 2 s por ejercicio (ver README)
+  fullbody: {
+    origen: 'fuentes/fullbody-corto.mp4',
+    titulo: 'Fullbody',
+    grupos: ['Espalda', 'Pecho', 'Hombro', 'Brazo'],
+    duracion: '1 h 30 min',
+    portadaFin: 1.6,
+    ejercicios: [
+      { ini: 1.6, nombre: 'Dominadas', detalle: 'Con peso', series: '5 × 5', zona: 'Dorsales', musculos: ['upper-back', 'biceps'], vista: 'posterior', catalogo: 4 },
+      { ini: 3.6, nombre: 'Remo en T', series: '3 × 8', zona: 'Espalda media', musculos: ['upper-back', 'trapezius'], vista: 'posterior', catalogo: 83 },
+      { ini: 5.6, nombre: 'Press inclinado', detalle: 'Multipower', series: '4 × 8', zona: 'Pecho superior', musculos: ['chest', 'front-deltoids'], vista: 'anterior', catalogo: 74 },
+      { ini: 7.6, nombre: 'Máquina de pecho', series: '4 × 8', zona: 'Pecho', musculos: ['chest'], vista: 'anterior', catalogo: 69 },
+      { ini: 9.6, nombre: 'Elevación lateral', detalle: 'Con mancuernas', series: '3 × 12', zona: 'Hombro lateral', musculos: ['front-deltoids', 'back-deltoids'], vista: 'anterior', catalogo: 12 },
+      { ini: 11.6, nombre: 'Elevación lateral', detalle: 'En polea', series: '3 × 12', zona: 'Hombro lateral', musculos: ['front-deltoids', 'back-deltoids'], vista: 'anterior', catalogo: 102 },
+      { ini: 13.6, nombre: 'Tríceps en polea', series: '4 × 10', zona: 'Tríceps', musculos: ['triceps'], vista: 'posterior', catalogo: 115 },
+      { ini: 15.6, nombre: 'Curl martillo', detalle: 'Con mancuernas', series: '3 × 10', zona: 'Bíceps y braquial', musculos: ['biceps', 'forearm'], vista: 'anterior', catalogo: 14 },
+      { ini: 17.6, nombre: 'Fondos', detalle: 'En paralelas', series: '4 × 10', zona: 'Tríceps', musculos: ['triceps', 'chest'], vista: 'posterior', catalogo: 67 },
+      { ini: 19.6, nombre: 'Curl predicador', series: '3 × 10', zona: 'Bíceps', musculos: ['biceps'], vista: 'anterior', catalogo: 108 },
+    ],
+  },
 };

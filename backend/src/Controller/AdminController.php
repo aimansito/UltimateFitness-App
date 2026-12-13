@@ -779,7 +779,10 @@ class AdminController extends AbstractController
     public function crearAlimento(Request $request): JsonResponse
     {
         try {
-            $data = json_decode($request->getContent(), true);
+            $data = json_decode($request->getContent(), true) ?? [];
+            if (trim((string)($data['nombre'] ?? '')) === '') {
+                return $this->jsonWithUnicode(['success' => false, 'error' => 'El nombre es obligatorio'], Response::HTTP_BAD_REQUEST);
+            }
             $conn = $this->entityManager->getConnection();
 
             $sql = "INSERT INTO alimentos (nombre, tipo_alimento, descripcion, calorias, proteinas, carbohidratos, grasas, precio_kg)
@@ -787,13 +790,14 @@ class AdminController extends AbstractController
 
             $conn->executeStatement($sql, [
                 'nombre' => $data['nombre'] ?? '',
-                'tipo_alimento' => $data['categoria'] ?? '',
+                'tipo_alimento' => ($data['categoria'] ?? null) ?: 'otro',
                 'descripcion' => $data['descripcion'] ?? null,
                 'calorias' => $data['calorias'] ?? 0,
                 'proteinas' => $data['proteinas'] ?? 0,
                 'carbohidratos' => $data['carbohidratos'] ?? 0,
                 'grasas' => $data['grasas'] ?? 0,
-                'precio_kg' => $data['precio_kg'] ?? null
+                // precio_kg es NOT NULL en la tabla
+                'precio_kg' => $data['precio_kg'] ?? 0
             ]);
 
             return $this->jsonWithUnicode([
@@ -817,8 +821,14 @@ class AdminController extends AbstractController
     public function actualizarAlimento(int $id, Request $request): JsonResponse
     {
         try {
-            $data = json_decode($request->getContent(), true);
+            $data = json_decode($request->getContent(), true) ?? [];
             $conn = $this->entityManager->getConnection();
+
+            // Los campos que no lleguen conservan su valor actual
+            $actual = $conn->fetchAssociative('SELECT * FROM alimentos WHERE id = :id', ['id' => $id]);
+            if (!$actual) {
+                return $this->jsonWithUnicode(['success' => false, 'error' => 'Alimento no encontrado'], Response::HTTP_NOT_FOUND);
+            }
 
             $sql = "UPDATE alimentos SET
                     nombre = :nombre,
@@ -833,14 +843,14 @@ class AdminController extends AbstractController
 
             $conn->executeStatement($sql, [
                 'id' => $id,
-                'nombre' => $data['nombre'] ?? '',
-                'tipo_alimento' => $data['categoria'] ?? '',
-                'descripcion' => $data['descripcion'] ?? null,
-                'calorias' => $data['calorias'] ?? 0,
-                'proteinas' => $data['proteinas'] ?? 0,
-                'carbohidratos' => $data['carbohidratos'] ?? 0,
-                'grasas' => $data['grasas'] ?? 0,
-                'precio_kg' => $data['precio_kg'] ?? null
+                'nombre' => $data['nombre'] ?? $actual['nombre'],
+                'tipo_alimento' => ($data['categoria'] ?? null) ?: $actual['tipo_alimento'],
+                'descripcion' => array_key_exists('descripcion', $data) ? $data['descripcion'] : $actual['descripcion'],
+                'calorias' => $data['calorias'] ?? $actual['calorias'],
+                'proteinas' => $data['proteinas'] ?? $actual['proteinas'],
+                'carbohidratos' => $data['carbohidratos'] ?? $actual['carbohidratos'],
+                'grasas' => $data['grasas'] ?? $actual['grasas'],
+                'precio_kg' => array_key_exists('precio_kg', $data) ? ($data['precio_kg'] ?? 0) : $actual['precio_kg']
             ]);
 
             return $this->jsonWithUnicode([

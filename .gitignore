@@ -49,7 +49,23 @@ docker-compose.override.yml
 backend/vendor/
 backend/.env.supabase
 
-# Vídeos de marketing: intermedios y resultado final (se regeneran con montar.mjs)
-marketing/*/build/
-marketing/*/salida/
-marketing/*/para-publicar/**/*.mp4
+# Vídeos y audios: viven fuera del repo, en C:/ultimate-fitness-media (ver marketing/MEDIA.md).
+# Estas carpetas son enlaces (junctions) a esa ubicación; van sin "/" final para que también casen con el enlace.
+marketing/clips
+marketing/pierna
+marketing/contenido/fuentes
+marketing/contenido/para-publicar/videos
+marketing/*/build
+marketing/*/salida
+marketing/*/fuentes
+marketing/remotion/public
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.aac

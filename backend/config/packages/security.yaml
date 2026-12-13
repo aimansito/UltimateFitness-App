@@ -76,6 +76,8 @@ security:
         - { path: ^/api/custom/ejercicios$, roles: PUBLIC_ACCESS, methods: [GET] }
         # Capa social: lectura pública (el controlador filtra según quién mira)
         - { path: ^/api/perfil/publico/, roles: PUBLIC_ACCESS, methods: [GET] }
+        # Detalle de un plato: el controlador decide (públicos para todos, privados solo su creador)
+        - { path: ^/api/platos/\d+$, roles: PUBLIC_ACCESS, methods: [GET] }
         - { path: ^/api/social/(seguidores|seguidos)/, roles: PUBLIC_ACCESS, methods: [GET] }
         - { path: ^/api/social/feed/, roles: PUBLIC_ACCESS, methods: [GET] }
 

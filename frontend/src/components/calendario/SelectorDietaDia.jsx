@@ -5,11 +5,13 @@
 import { ENTRENADORES } from "../../config/funciones";
 import { useState, useEffect } from 'react';
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import Icono from '../common/Icono';
 import { Globe, GraduationCap, Star, User } from 'lucide-react';
 
 
 function SelectorDietaDia({ dia, onSeleccionar, onCerrar }) {
+  const { user } = useAuth();
   const [categoriaActiva, setCategoriaActiva] = useState('mis_dietas');
   const [dietas, setDietas] = useState([]);
   const [dietaSeleccionada, setDietaSeleccionada] = useState(null);
@@ -38,30 +40,18 @@ function SelectorDietaDia({ dia, onSeleccionar, onCerrar }) {
   const cargarDietas = async () => {
     try {
       setCargando(true);
-      
-      let url = '';
-      switch (categoriaActiva) {
-        case 'mis_dietas':
-          // TODO: Endpoint para dietas del usuario
-          url = '/custom/dietas/publicas'; // Temporal
-          break;
-        case 'entrenador':
-          // TODO: Endpoint para dietas del entrenador
-          url = '/custom/dietas/publicas'; // Temporal
-          break;
-        case 'publicas':
-          url = '/custom/dietas/publicas';
-          break;
-      }
-
-      const response = await fetch(url);
-      const data = await response.json();
-
-      if (data.success) {
-        setDietas(data.dietas);
+      if (categoriaActiva === 'publicas' || !user?.id) {
+        const { data } = await api.get('/custom/dietas/publicas');
+        setDietas(data.success ? data.dietas || [] : []);
+      } else {
+        const { data } = await api.get(`/usuario/mis-dietas/${user.id}`);
+        if (!data.success) setDietas([]);
+        else if (categoriaActiva === 'entrenador') setDietas(data.dietasAsignadas || []);
+        else setDietas([...(data.dietasCreadas || []), ...(data.dietasAsignadas || [])]);
       }
     } catch (error) {
       console.error('Error cargando dietas:', error);
+      setDietas([]);
     } finally {
       setCargando(false);
     }
@@ -159,11 +149,13 @@ function SelectorDietaDia({ dia, onSeleccionar, onCerrar }) {
                       <p className="text-gray-400 text-sm mb-3">{dieta.descripcion}</p>
                       
                       <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-2">
-                          <span className="text-uf-gold font-bold">{dieta.valoracionPromedio}</span>
-                          <span className="text-yellow-400"><Star className="inline-block w-4 h-4 mr-1 -mt-0.5 text-uf-gold fill-uf-gold" aria-hidden="true" /></span>
-                          <span className="text-gray-500 text-sm">({dieta.totalValoraciones})</span>
-                        </div>
+                        {Number(dieta.totalValoraciones) > 0 && (
+                          <div className="flex items-center gap-2">
+                            <span className="text-uf-gold font-bold">{Number(dieta.valoracionPromedio).toFixed(1)}</span>
+                            <Star className="inline-block w-4 h-4 -mt-0.5 text-uf-gold fill-uf-gold" aria-hidden="true" />
+                            <span className="text-gray-500 text-sm">({dieta.totalValoraciones})</span>
+                          </div>
+                        )}
                         <div className="text-gray-500 text-sm">
                           {dieta.fechaCreacion && new Date(dieta.fechaCreacion).toLocaleDateString()}
                         </div>

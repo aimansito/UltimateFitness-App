@@ -319,10 +319,10 @@ function ConstructorPlatos({ onGuardarPlato, onCerrar }) {
                     {ingredientesSeleccionados.map((ing) => (
                       <div
                         key={ing.id}
-                        className="flex items-center gap-3 bg-gray-800 p-3 rounded-lg"
+                        className="flex flex-wrap items-center gap-x-3 gap-y-2 bg-gray-800 p-3 rounded-lg"
                       >
-                        <div className="w-2 h-2 bg-uf-gold rounded-full"></div>
-                        <div className="flex-1">
+                        <div className="hidden sm:block w-2 h-2 bg-uf-gold rounded-full"></div>
+                        <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
                           <span className="text-white font-bold">
                             {ing.nombre}
                           </span>
@@ -342,7 +342,7 @@ function ConstructorPlatos({ onGuardarPlato, onCerrar }) {
                           />
                           <span className="text-gray-400 text-sm">g</span>
                         </div>
-                        <div className="text-gray-400 text-sm min-w-[70px] text-right">
+                        <div className="ml-auto text-gray-400 text-sm min-w-[70px] text-right sm:ml-0">
                           {Math.round((ing.calorias * ing.cantidad) / 100)} kcal
                         </div>
                         <button

@@ -467,7 +467,7 @@ function DashboardAdmin() {
                                         <div key={u.id} className="bg-gray-900 border border-gray-800 rounded-lg p-4 hover:border-uf-gold transition-all group">
                                             <div className="flex items-center justify-between">
                                                 <div className="flex-1">
-                                                    <div className="flex items-center gap-3">
+                                                    <div className="flex flex-wrap items-center gap-2">
                                                         <h3 className="text-white font-bold">{u.nombre_completo}</h3>
                                                         {u.es_premium && <span className="inline-flex items-center gap-1 px-2 py-1 bg-uf-gold text-black text-xs font-bold rounded uppercase"><Crown className="w-3 h-3" />PREMIUM</span>}
                                                         {u.rol === 'admin' && <span className="px-2 py-1 bg-red-600 text-white text-xs font-bold rounded uppercase">ADMIN</span>}
@@ -475,7 +475,7 @@ function DashboardAdmin() {
                                                     </div>
                                                     <p className="text-gray-400 text-sm mt-2"><Mail className="inline-block w-4 h-4 mr-1 -mt-0.5" aria-hidden="true" />{u.email}</p>
                                                 </div>
-                                                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all">
+                                                <div className="flex gap-2 transition-all md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                                                     <button
                                                         onClick={() => handleEdit('usuarios', u)}
                                                         className="p-2 text-blue-400 hover:bg-blue-500/10 rounded"
@@ -513,14 +513,14 @@ function DashboardAdmin() {
                                         <div key={e.id} className="bg-gray-900 border border-gray-800 rounded-lg p-4 hover:border-uf-gold transition-all group">
                                             <div className="flex items-center justify-between">
                                                 <div className="flex-1">
-                                                    <div className="flex items-center gap-3">
+                                                    <div className="flex flex-wrap items-center gap-2">
                                                         <Award className="w-5 h-5 text-uf-gold" />
                                                         <h3 className="text-white font-bold">{e.nombre_completo || e.nombre}</h3>
                                                         <span className="px-2 py-1 text-xs font-bold rounded uppercase bg-purple-600 text-white">{e.especialidad}</span>
                                                     </div>
                                                     <p className="text-gray-400 text-sm mt-2"><Mail className="inline-block w-4 h-4 mr-1 -mt-0.5" aria-hidden="true" />{e.email} • {e.anos_experiencia} años de experiencia</p>
                                                 </div>
-                                                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all">
+                                                <div className="flex gap-2 transition-all md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                                                     <button onClick={() => handleEdit('entrenadores', e)} className="p-2 text-blue-400 hover:bg-blue-500/10 rounded"><Edit className="w-5 h-5" /></button>
                                                     <button onClick={() => handleDelete('entrenadores', e.id)} className="p-2 text-red-400 hover:bg-red-500/10 rounded"><Trash2 className="w-5 h-5" /></button>
                                                 </div>
@@ -539,7 +539,7 @@ function DashboardAdmin() {
                                         <div key={d.id} className="bg-gray-900 border border-gray-800 rounded-lg p-4 hover:border-uf-gold transition-all group">
                                             <div className="flex items-center justify-between">
                                                 <div className="flex-1">
-                                                    <div className="flex items-center gap-3">
+                                                    <div className="flex flex-wrap items-center gap-2">
                                                         <Utensils className="w-5 h-5 text-uf-gold" />
                                                         <h3 className="text-white font-bold">{d.nombre}</h3>
                                                         {d.destacada && <span className="px-2 py-1 bg-uf-gold text-black text-xs font-bold rounded uppercase">DESTACADA</span>}
@@ -551,7 +551,7 @@ function DashboardAdmin() {
                                                         {d.valoracion_promedio > 0 && ` • ${d.valoracion_promedio.toFixed(1)}`}
                                                     </p>
                                                 </div>
-                                                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all">
+                                                <div className="flex gap-2 transition-all md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                                                     <button
                                                         onClick={() => handleVerDetalleDieta(d.id)}
                                                         className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg font-bold hover:bg-purple-700 transition-all"
@@ -584,11 +584,11 @@ function DashboardAdmin() {
                                     {filteredAlimentos.map((a) => (
                                         <div key={a.id} className="bg-gray-900 border border-gray-800 rounded-lg p-4 hover:border-uf-gold transition-all group">
                                             <div className="flex items-center justify-between mb-3">
-                                                <div className="flex items-center gap-3">
+                                                <div className="flex flex-wrap items-center gap-2">
                                                     <Apple className="w-5 h-5 text-uf-gold" />
                                                     <h3 className="text-white font-bold">{a.nombre}</h3>
                                                 </div>
-                                                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all">
+                                                <div className="flex gap-2 transition-all md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                                                     <button onClick={() => handleEdit('alimentos', a)} className="p-1 text-blue-400 hover:bg-blue-500/10 rounded"><Edit className="w-4 h-4" /></button>
                                                     <button onClick={() => handleDelete('alimentos', a.id)} className="p-1 text-red-400 hover:bg-red-500/10 rounded"><Trash2 className="w-4 h-4" /></button>
                                                 </div>
@@ -623,7 +623,7 @@ function DashboardAdmin() {
                                                         <p className="text-gray-400 text-xs">{ej.grupo_muscular} • {ej.tipo}</p>
                                                     </div>
                                                 </div>
-                                                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all">
+                                                <div className="flex gap-2 transition-all md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                                                     <button onClick={() => handleEdit('ejercicios', ej)} className="p-2 text-blue-400 hover:bg-blue-500/10 rounded"><Edit className="w-5 h-5" /></button>
                                                     <button onClick={() => handleDelete('ejercicios', ej.id)} className="p-2 text-red-400 hover:bg-red-500/10 rounded"><Trash2 className="w-5 h-5" /></button>
                                                 </div>
@@ -643,10 +643,10 @@ function DashboardAdmin() {
                                 <div className="space-y-3">
                                     {blogPosts.map((post) => (
                                         <div key={post.id} className="bg-gray-900 border border-gray-800 rounded-lg p-4 hover:border-uf-gold transition-all group">
-                                            <div className="flex items-center justify-between">
-                                                <div className="flex-1">
-                                                    <div className="flex items-center gap-3">
-                                                        <h3 className="text-white font-bold">{post.titulo}</h3>
+                                            <div className="flex items-start justify-between gap-3">
+                                                <div className="min-w-0 flex-1">
+                                                    <div className="flex flex-wrap items-center gap-2">
+                                                        <h3 className="w-full text-white font-bold sm:w-auto">{post.titulo}</h3>
                                                         {post.es_premium && <span className="px-2 py-1 bg-uf-gold text-black text-xs font-bold rounded uppercase">PREMIUM</span>}
                                                         {post.destacado && <span className="px-2 py-1 bg-uf-red text-white text-xs font-bold rounded uppercase">DESTACADO</span>}
                                                         <span className="px-2 py-1 bg-gray-700 text-white text-xs font-bold rounded uppercase">{post.categoria}</span>
@@ -654,7 +654,7 @@ function DashboardAdmin() {
                                                     <p className="text-gray-400 text-sm mt-2">{post.extracto?.substring(0, 100)}...</p>
                                                     <p className="text-gray-500 text-xs mt-1"><CalendarDays className="inline-block w-4 h-4 mr-1 -mt-0.5" aria-hidden="true" />{post.fecha_publicacion || 'No publicado'}</p>
                                                 </div>
-                                                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all">
+                                                <div className="flex gap-2 transition-all md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                                                     <button onClick={() => handleEdit('blog', post)} className="p-2 text-blue-400 hover:bg-blue-500/10 rounded"><Edit className="w-5 h-5" /></button>
                                                     <button onClick={() => handleDelete('blog', post.id)} className="p-2 text-red-400 hover:bg-red-500/10 rounded"><Trash2 className="w-5 h-5" /></button>
                                                 </div>

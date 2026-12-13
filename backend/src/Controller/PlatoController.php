@@ -82,6 +82,19 @@ class PlatoController extends AbstractController
             ], Response::HTTP_NOT_FOUND);
         }
 
+        // Los públicos los ve cualquiera (también sin sesión); los privados, solo su creador o un admin
+        if (!$plato->isEsPublico()) {
+            $actual = $this->getUser();
+            $esCreador = ($actual instanceof Usuario || $actual instanceof Entrenador) && $actual->getId() === $plato->getCreadorId();
+            $esAdmin = $actual instanceof Usuario && $actual->isAdmin();
+            if (!$esCreador && !$esAdmin) {
+                return $this->json([
+                    'success' => false,
+                    'error' => $actual ? 'Este plato es privado' : 'Inicia sesión para ver este plato',
+                ], $actual ? Response::HTTP_FORBIDDEN : Response::HTTP_UNAUTHORIZED);
+            }
+        }
+
         return $this->json([
             'success' => true,
             'plato' => $this->serializePlato($plato, true) // true = con ingredientes
