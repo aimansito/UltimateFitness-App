@@ -64,7 +64,7 @@ security:
         - { path: ^/api/register$, roles: PUBLIC_ACCESS }
         - { path: ^/api/public, roles: PUBLIC_ACCESS }
         - { path: ^/api/custom/dietas/publicas, roles: PUBLIC_ACCESS }
-        - { path: ^/api/custom/dietas/\d+/plan-diario, roles: PUBLIC_ACCESS }
+        - { path: ^/api/custom/dietas/\d+/semana$, roles: PUBLIC_ACCESS, methods: [GET] }
         - { path: ^/api/health$, roles: PUBLIC_ACCESS }
         - { path: ^/api/forgot-password$, roles: PUBLIC_ACCESS }
         - { path: ^/api/reset-password$, roles: PUBLIC_ACCESS }

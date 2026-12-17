@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Entrenador;
 use App\Entity\Usuario;
+use App\Service\Nutricion;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -13,11 +14,10 @@ use Symfony\Component\Routing\Annotation\Route;
 #[Route('/api/entrenador')]
 class GuardarDietaController extends AbstractController
 {
-    private EntityManagerInterface $entityManager;
-
-    public function __construct(EntityManagerInterface $entityManager)
-    {
-        $this->entityManager = $entityManager;
+    public function __construct(
+        private EntityManagerInterface $entityManager,
+        private Nutricion $nutricion,
+    ) {
     }
 
     #[Route('/crear-dieta', name: 'api_entrenador_crear_dieta', methods: ['POST'])]
@@ -73,6 +73,7 @@ class GuardarDietaController extends AbstractController
 
             $conn = $this->entityManager->getConnection();
             $conn->beginTransaction();
+            $platosNuevos = [];
 
             try {
                 // 1. Insertar dieta
@@ -203,6 +204,7 @@ class GuardarDietaController extends AbstractController
                                 ]);
                                 
                                 $platoId = $conn->lastInsertId();
+                                $platosNuevos[] = (int) $platoId;
                                 
                                 // Insertar ingredientes en plato_alimentos
                                 if (isset($item['ingredientes']) && is_array($item['ingredientes'])) {
@@ -249,6 +251,10 @@ class GuardarDietaController extends AbstractController
                         }
                     }
                 }
+
+                // Totales reales: cada plato nuevo desde sus ingredientes y la dieta como media diaria de sus platos
+                $this->nutricion->recalcularPlatos($platosNuevos);
+                $this->nutricion->recalcularDietas([(int) $dietaId]);
 
                 $conn->commit();
 

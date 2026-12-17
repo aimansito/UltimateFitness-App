@@ -5,7 +5,7 @@ import { useToast } from "../../context/ToastContext";
 import { ArrowLeft, Save, Trash2 } from "lucide-react";
 import { Clock } from 'lucide-react';
 import Icono from '../../components/common/Icono';
-import { Apple, Beef, BicepsFlexed, Carrot, Coffee, Milk, Moon, Nut, Sunrise, UtensilsCrossed, Wheat } from 'lucide-react';
+import { Apple, Bean, Beef, BicepsFlexed, Carrot, Coffee, CupSoda, Milk, Moon, Nut, Sunrise, UtensilsCrossed, Wheat } from 'lucide-react';
 
 function CrearPlato() {
   const navigate = useNavigate();
@@ -28,6 +28,8 @@ function CrearPlato() {
     verdura: [],
     fruta: [],
     lacteo: [],
+    legumbre: [],
+    otro: [],
   });
 
   const [totalesPlato, setTotalesPlato] = useState({
@@ -44,6 +46,8 @@ function CrearPlato() {
     verdura: { nombre: "Verduras", icon: Carrot },
     fruta: { nombre: "Frutas", icon: Apple },
     lacteo: { nombre: "Lácteos", icon: Milk },
+    legumbre: { nombre: "Legumbres", icon: Bean },
+    otro: { nombre: "Bebidas y otros", icon: CupSoda },
   };
 
   const tiposComida = {
@@ -94,6 +98,12 @@ function CrearPlato() {
           ),
           lacteo: alimentos.filter(
             (a) => a.tipo_alimento === "lacteo" || a.categoria === "lacteo"
+          ),
+          legumbre: alimentos.filter(
+            (a) => a.tipo_alimento === "legumbre" || a.categoria === "legumbre"
+          ),
+          otro: alimentos.filter((a) =>
+            ["bebida", "otro"].includes(a.tipo_alimento || a.categoria)
           ),
         };
 

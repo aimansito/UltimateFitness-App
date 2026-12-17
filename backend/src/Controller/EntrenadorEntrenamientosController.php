@@ -51,7 +51,7 @@ class EntrenadorEntrenamientosController extends AbstractController
                 ->fetchAllAssociative();
 
             // ============================================
-            // AGREGAR DÍAS Y EJERCICIOS A CADA ENTRENAMIENTO
+            // AGREGAR DÃAS Y EJERCICIOS A CADA ENTRENAMIENTO
             // ============================================
             $entrenamientos = array_map(function($entrenamiento) use ($conn) {
                 return $this->agregarDiasYEjercicios($entrenamiento, $conn);
@@ -74,13 +74,13 @@ class EntrenadorEntrenamientosController extends AbstractController
     }
 
     /**
-     * Helper: Agregar días y ejercicios a un entrenamiento
+     * Helper: Agregar dÃ­as y ejercicios a un entrenamiento
      */
     private function agregarDiasYEjercicios(array $entrenamiento, $conn): array
     {
         $entrenamientoId = $entrenamiento['id'];
 
-        // Obtener días
+        // Obtener dÃ­as
         $sqlDias = "
             SELECT
                 de.id,
@@ -96,7 +96,7 @@ class EntrenadorEntrenamientosController extends AbstractController
         $dias = $conn->executeQuery($sqlDias, [$entrenamientoId])
             ->fetchAllAssociative();
 
-        // Para cada día, obtener ejercicios
+        // Para cada dÃ­a, obtener ejercicios
         foreach ($dias as &$dia) {
             if (!$dia['es_descanso']) {
                 $sqlEjercicios = "
@@ -132,7 +132,7 @@ class EntrenadorEntrenamientosController extends AbstractController
         $entrenamiento['dias'] = $dias;
         $entrenamiento['total_dias'] = count($dias);
 
-        // Agregar info de asignación
+        // Agregar info de asignaciÃ³n
         if ($entrenamiento['asignado_ausuario_id']) {
             $entrenamiento['asignadoA'] = [
                 'id' => $entrenamiento['asignado_ausuario_id'],

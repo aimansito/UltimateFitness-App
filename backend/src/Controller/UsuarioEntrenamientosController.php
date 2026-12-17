@@ -76,7 +76,7 @@ class UsuarioEntrenamientosController extends AbstractController
                 ->fetchAllAssociative();
 
             // ============================================
-            // AGREGAR D�AS Y EJERCICIOS A CADA ENTRENAMIENTO
+            // AGREGAR DÍAS Y EJERCICIOS A CADA ENTRENAMIENTO
             // ============================================
             $entrenamientosCreados = array_map(function($entrenamiento) use ($conn) {
                 return $this->agregarDiasYEjercicios($entrenamiento, $conn);
@@ -134,7 +134,7 @@ class UsuarioEntrenamientosController extends AbstractController
         try {
             $conn = $entityManager->getConnection();
 
-            // Datos b�sicos del entrenamiento
+            // Datos básicos del entrenamiento
             $sql = "
                 SELECT
                     e.id,
@@ -164,7 +164,7 @@ class UsuarioEntrenamientosController extends AbstractController
                 ], Response::HTTP_NOT_FOUND);
             }
 
-            // Agregar d�as y ejercicios
+            // Agregar días y ejercicios
             $entrenamiento = $this->agregarDiasYEjercicios($entrenamiento, $conn);
             // Solo quien la creó puede cambiar sus ejercicios (las asignadas por un entrenador no)
             $entrenamiento['editable'] = $usuarioActual instanceof Usuario
@@ -184,13 +184,13 @@ class UsuarioEntrenamientosController extends AbstractController
     }
 
     /**
-     * Helper: Agregar d�as y ejercicios a un entrenamiento
+     * Helper: Agregar días y ejercicios a un entrenamiento
      */
     private function agregarDiasYEjercicios(array $entrenamiento, $conn): array
     {
         $entrenamientoId = $entrenamiento['id'];
 
-        // Obtener d�as
+        // Obtener días
         $sqlDias = "
             SELECT
                 de.id,
@@ -206,7 +206,7 @@ class UsuarioEntrenamientosController extends AbstractController
         $dias = $conn->executeQuery($sqlDias, [$entrenamientoId])
             ->fetchAllAssociative();
 
-        // Para cada d�a, obtener ejercicios
+        // Para cada día, obtener ejercicios
         foreach ($dias as &$dia) {
             if (!$dia['es_descanso']) {
                 $sqlEjercicios = "

@@ -8,6 +8,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import api from '../../services/api';
 import SelectorDietaDia from '../../components/calendario/SelectorDietaDia';
+import { formatoKcal } from '../../components/dieta/etiquetas';
 import { Calendar, PartyPopper, Palmtree } from 'lucide-react';
 
 function PlanificadorSemanal() {
@@ -76,7 +77,15 @@ function PlanificadorSemanal() {
         const estados = {};
         for (const fila of data.calendario || []) {
           if (!fila.dieta_id) continue;
-          plan[fila.dia_semana] = { id: fila.dieta_id, nombre: fila.dieta_nombre, descripcion: fila.dieta_descripcion };
+          plan[fila.dia_semana] = {
+            id: fila.dieta_id,
+            nombre: fila.dieta_nombre,
+            descripcion: fila.dieta_descripcion,
+            calorias_totales: Number(fila.dieta_calorias) || 0,
+            proteinas_totales: Number(fila.dieta_proteinas) || 0,
+            carbohidratos_totales: Number(fila.dieta_carbohidratos) || 0,
+            grasas_totales: Number(fila.dieta_grasas) || 0,
+          };
           estados[fila.dia_semana] = { completado: !!Number(fila.completado), notas: fila.notas || '' };
         }
         setPlanSemanal((prev) => ({ ...prev, ...plan }));
@@ -166,11 +175,11 @@ function PlanificadorSemanal() {
     Object.values(planSemanal).forEach(dieta => {
       if (dieta) {
         diasConDieta++;
-        // Asumiendo que cada dieta tiene estos campos calculados
-        totales.calorias += dieta.calorias_totales || 0;
-        totales.proteinas += dieta.proteinas_totales || 0;
-        totales.carbohidratos += dieta.carbohidratos_totales || 0;
-        totales.grasas += dieta.grasas_totales || 0;
+        // Media diaria de cada dieta (calculada en el servidor a partir de sus platos)
+        totales.calorias += Number(dieta.calorias_totales) || 0;
+        totales.proteinas += Number(dieta.proteinas_totales) || 0;
+        totales.carbohidratos += Number(dieta.carbohidratos_totales) || 0;
+        totales.grasas += Number(dieta.grasas_totales) || 0;
       }
     });
 
@@ -228,7 +237,7 @@ function PlanificadorSemanal() {
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-white mb-1">
-                {Math.round(totalesSemana.calorias)}
+                {formatoKcal(totalesSemana.calorias)}
               </div>
               <div className="text-gray-400 text-sm uppercase">kcal Totales</div>
             </div>
@@ -253,7 +262,7 @@ function PlanificadorSemanal() {
           </div>
           {totalesSemana.diasConDieta > 0 && (
             <div className="mt-4 text-center text-gray-400 text-sm">
-              Promedio diario: {Math.round(totalesSemana.calorias / totalesSemana.diasConDieta)} kcal
+              Promedio diario: {formatoKcal(totalesSemana.calorias / totalesSemana.diasConDieta)} kcal
             </div>
           )}
         </div>
@@ -287,7 +296,7 @@ function PlanificadorSemanal() {
                         </div>
                         {dietaAsignada ? (
                           <p className="text-gray-400 text-sm">
-                            {dietaAsignada.nombre} · {Math.round(dietaAsignada.calorias_totales || 0)} kcal
+                            {dietaAsignada.nombre} · {formatoKcal(dietaAsignada.calorias_totales)} kcal
                           </p>
                         ) : (
                           <p className="text-gray-500 text-sm">Sin dieta asignada</p>
@@ -330,7 +339,7 @@ function PlanificadorSemanal() {
                         {/* MACROS */}
                         <div className="grid grid-cols-4 gap-2 text-sm">
                           <div className="text-center bg-gray-800 rounded p-2">
-                            <div className="font-bold text-white">{Math.round(dietaAsignada.calorias_totales || 0)}</div>
+                            <div className="font-bold text-white">{formatoKcal(dietaAsignada.calorias_totales)}</div>
                             <div className="text-gray-500 text-xs">kcal</div>
                           </div>
                           <div className="text-center bg-gray-800 rounded p-2">

@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Usuario;
+use App\Service\Progresion;
 use Doctrine\DBAL\Connection;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -19,7 +20,7 @@ class ProgresoController extends AbstractController
 {
     private const MAX_SERIES = 20;
 
-    public function __construct(private Connection $conn)
+    public function __construct(private Connection $conn, private Progresion $progresion)
     {
     }
 
@@ -91,21 +92,22 @@ class ProgresoController extends AbstractController
             }
         });
 
-        return $this->json(['success' => true] + $this->historial((int) $usuario->getId(), $ejercicioId));
+        return $this->json(['success' => true] + $this->historial((int) $usuario->getId(), $ejercicioId, $this->plan($data['plan'] ?? null)));
     }
 
     // ============================================
     // HISTORIAL DE UN EJERCICIO
     // ============================================
     #[Route('/ejercicio/{id}', name: 'progreso_ejercicio', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function ejercicio(int $id): JsonResponse
+    public function ejercicio(int $id, Request $request): JsonResponse
     {
         $usuario = $this->getUser();
         if (!$usuario instanceof Usuario) {
             return $this->json(['success' => false, 'error' => 'No autenticado'], Response::HTTP_UNAUTHORIZED);
         }
 
-        return $this->json(['success' => true] + $this->historial((int) $usuario->getId(), $id));
+        $plan = $this->plan(['series' => $request->query->get('series'), 'repeticiones' => $request->query->get('repeticiones')]);
+        return $this->json(['success' => true] + $this->historial((int) $usuario->getId(), $id, $plan));
     }
 
     // ============================================
@@ -339,6 +341,12 @@ class ProgresoController extends AbstractController
                 'mejora' => $primera && $ultima && \count($lista) > 1 && $primera['e1rm'] > 0
                     ? round(($ultima['e1rm'] - $primera['e1rm']) / $primera['e1rm'] * 100, 1)
                     : null,
+                // Qué hacer en la próxima sesión (entrenador inteligente)
+                'siguiente' => $this->progresion->sugerir(
+                    array_reverse($lista),
+                    ['series' => (int) $p['series'], 'repeticiones' => (int) $p['repeticiones']],
+                    $p['grupo_muscular']
+                ),
                 'evolucion' => array_map(fn ($x) => [
                     'fecha' => $x['fecha'],
                     'pesoMax' => $x['pesoMax'],
@@ -373,7 +381,7 @@ class ProgresoController extends AbstractController
     // ============================================
 
     /** Sesiones de un ejercicio (más recientes primero) y sus récords */
-    private function historial(int $usuarioId, int $ejercicioId): array
+    private function historial(int $usuarioId, int $ejercicioId, ?array $plan = null): array
     {
         $filas = $this->conn->fetchAllAssociative(
             'SELECT fecha, serie, repeticiones, peso_kg FROM registros_series
@@ -405,11 +413,28 @@ class ProgresoController extends AbstractController
             }
         }
 
+        $grupo = $this->conn->fetchOne('SELECT grupo_muscular FROM ejercicios WHERE id = ?', [$ejercicioId]);
+
         return [
             'sesiones' => $sesiones,
             'record' => $record,
             'mejor1rm' => $sesiones ? max(array_column($sesiones, 'e1rm')) : null,
+            'sugerencia' => $this->progresion->sugerir($sesiones, $plan, $grupo !== false ? $grupo : null),
         ];
+    }
+
+    /** Plan de series y repeticiones recibido del cliente (o null si no es válido) */
+    private function plan(mixed $valor): ?array
+    {
+        if (!\is_array($valor)) {
+            return null;
+        }
+        $series = (int) ($valor['series'] ?? 0);
+        $reps = (int) ($valor['repeticiones'] ?? 0);
+        if ($series < 1 || $series > 20 || $reps < 1 || $reps > 200) {
+            return null;
+        }
+        return ['series' => $series, 'repeticiones' => $reps];
     }
 
     private function ejercicioVisible(int $id, int $usuarioId): bool

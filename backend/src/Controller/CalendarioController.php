@@ -34,6 +34,8 @@ class CalendarioController extends AbstractController
         $connection = $entityManager->getConnection();
 
         $sql = 'SELECT cu.*, d.nombre as dieta_nombre, d.descripcion as dieta_descripcion,
+                       d.calorias_totales AS dieta_calorias, d.proteinas_totales AS dieta_proteinas,
+                       d.carbohidratos_totales AS dieta_carbohidratos, d.grasas_totales AS dieta_grasas,
                        d.valoracion_promedio, d.total_valoraciones
                 FROM calendario_usuario cu
                 LEFT JOIN dietas d ON cu.dieta_id = d.id

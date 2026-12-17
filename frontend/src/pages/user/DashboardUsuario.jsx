@@ -6,6 +6,7 @@ import solicitudesService from '../../services/solicitudesService';
 import { useToast } from '../../context/ToastContext';
 import { EntrenadorCard } from '../../components/user/EntrenadorCard';
 import PanelSocial from '../../components/social/PanelSocial';
+import BienvenidaPlan from '../../components/user/BienvenidaPlan';
 import { ENTRENADORES, PAGOS } from '../../config/funciones';
 import {
   User,
@@ -29,7 +30,9 @@ import {
   Loader,
   Crown,
   Search,
-  X
+  X,
+  Sparkles,
+  ArrowRight
 } from 'lucide-react';
 
 function DashboardUsuario() {
@@ -135,6 +138,7 @@ function DashboardUsuario() {
         {/* Glow Effects */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-uf-gold/5 rounded-full blur-[100px] pointer-events-none"></div>
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <BienvenidaPlan usuarioId={user?.id} />
 
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Header */}
@@ -155,6 +159,8 @@ function DashboardUsuario() {
           <div className="bg-uf-card p-8 rounded-b-2xl border-x border-b border-uf-line shadow-2xl">
 
             <PanelSocial />
+
+            <BannerPlan />
 
             {/* Banner Objetivo */}
             <div className="bg-gradient-to-r from-blue-900/40 to-black border border-blue-500/30 p-8 rounded-2xl mb-8 flex flex-col md:flex-row items-center justify-between gap-6 hover:border-blue-500/50 transition">
@@ -210,6 +216,7 @@ function DashboardUsuario() {
       {/* Background glow effects for Premium */}
       <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-red-600/10 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-uf-gold/10 rounded-full blur-[100px] pointer-events-none"></div>
+      <BienvenidaPlan usuarioId={user?.id} />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
@@ -331,6 +338,8 @@ function DashboardUsuario() {
             </div>
           </div>
 
+          <BannerPlan />
+
           {/* Quick Actions */}
           <div className="grid md:grid-cols-3 gap-6">
             <Quick to="/mis-entrenamientos" icon={<Dumbbell className="w-8 h-8 text-blue-400 mb-3" />} title="Rutinas" hoverColor="hover:border-blue-500/50 hover:shadow-blue-500/10" />
@@ -392,5 +401,26 @@ const Quick = ({ to, icon, title, hoverColor }) => (
     <h4 className="font-bold text-white tracking-wide uppercase text-sm mt-2">{title}</h4>
   </Link>
 );
+
+/** Acceso al plan automático (gratis para todos) */
+function BannerPlan() {
+  return (
+    <Link
+      to="/mi-plan-automatico"
+      className="group relative mb-6 flex flex-col gap-4 overflow-hidden rounded-2xl border border-uf-gold/40 bg-gradient-to-r from-uf-gold/15 to-black p-6 transition hover:border-uf-gold sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div className="flex items-center gap-4 min-w-0">
+        <Sparkles className="w-10 h-10 shrink-0 text-uf-gold" aria-hidden="true" />
+        <div className="min-w-0">
+          <h3 className="font-anton text-2xl uppercase text-white">Tu plan a medida, gratis</h3>
+          <p className="text-gray-400">Rutina y dieta de 7 días según tu cuerpo, tu tiempo, tu material y lo que comes.</p>
+        </div>
+      </div>
+      <span className="uf-btn uf-btn-primary shrink-0 inline-flex items-center justify-center gap-2">
+        Crear mi plan <ArrowRight className="w-4 h-4" aria-hidden="true" />
+      </span>
+    </Link>
+  );
+}
 
 export default DashboardUsuario;

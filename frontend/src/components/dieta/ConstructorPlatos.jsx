@@ -6,7 +6,7 @@ import { useState, useEffect } from "react";
 import api from "../../services/api";
 import { useToast } from "../../context/ToastContext";
 import Icono from '../common/Icono';
-import { Apple, Beef, BicepsFlexed, Carrot, Coffee, Milk, Moon, Nut, Sunrise, UtensilsCrossed, Wheat } from 'lucide-react';
+import { Apple, Bean, Beef, BicepsFlexed, Carrot, Coffee, CupSoda, Milk, Moon, Nut, Sunrise, UtensilsCrossed, Wheat } from 'lucide-react';
 
 function ConstructorPlatos({ onGuardarPlato, onCerrar }) {
   const toast = useToast();
@@ -26,6 +26,8 @@ function ConstructorPlatos({ onGuardarPlato, onCerrar }) {
     verdura: [],
     fruta: [],
     lacteo: [],
+    legumbre: [],
+    otro: [],
   });
 
   const [cargando, setCargando] = useState(true);
@@ -43,6 +45,8 @@ function ConstructorPlatos({ onGuardarPlato, onCerrar }) {
     verdura: { nombre: "Verduras", icon: Carrot, color: "emerald" },
     fruta: { nombre: "Frutas", icon: Apple, color: "orange" },
     lacteo: { nombre: "Lácteos", icon: Milk, color: "purple" },
+    legumbre: { nombre: "Legumbres", icon: Bean, color: "amber" },
+    otro: { nombre: "Bebidas y otros", icon: CupSoda, color: "sky" },
   };
 
   const tiposComida = {
@@ -94,6 +98,12 @@ function ConstructorPlatos({ onGuardarPlato, onCerrar }) {
           lacteo: alimentos.filter(
             (a) => a.tipo_alimento === "lacteo" || a.categoria === "lacteo"
           ),
+          legumbre: alimentos.filter(
+            (a) => a.tipo_alimento === "legumbre" || a.categoria === "legumbre"
+          ),
+          otro: alimentos.filter((a) =>
+            ["bebida", "otro"].includes(a.tipo_alimento || a.categoria)
+          ),
         };
 
         setAlimentosPorCategoria(agrupados);
@@ -114,7 +124,7 @@ function ConstructorPlatos({ onGuardarPlato, onCerrar }) {
       proteinas: alimento.proteinas,
       carbohidratos: alimento.carbohidratos,
       grasas: alimento.grasas,
-      categoria: alimento.tipoAlimento,
+      categoria: alimento.tipo_alimento || alimento.categoria,
     };
 
     setIngredientesSeleccionados([
@@ -174,7 +184,7 @@ function ConstructorPlatos({ onGuardarPlato, onCerrar }) {
         nombre: nombrePlato,
         descripcion: descripcionPlato || "Plato personalizado",
         tipo_comida: tipoComida,
-        ingredientes: ingredientesSeleccionados.map((ing, index) => ({
+        ingredientes: ingredientesSeleccionados.map((ing) => ({
           alimento_id: ing.alimentoId,
           cantidad_gramos: ing.cantidad,
         })),

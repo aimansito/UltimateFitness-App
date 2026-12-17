@@ -55,6 +55,7 @@ const CrearEntrenamiento = lazy(() => import("./pages/user/CrearEntrenamiento"))
 const Calculadora = lazy(() => import("./pages/user/Calculadora"));
 const MiProgreso = lazy(() => import("./pages/user/MiProgreso"));
 const MisDietas = lazy(() => import("./pages/user/MisDietas"));
+const GenerarPlan = lazy(() => import("./pages/user/GenerarPlan"));
 const MisPlatos = lazy(() => import("./pages/user/MisPlatos"));
 const CrearPlatoUsuario = lazy(() => import("./pages/user/CrearPlato"));
 const DetalleDieta = lazy(() => import("./pages/user/DetalleDieta"));
@@ -334,6 +335,15 @@ function App() {
               element={
                 <ProtectedRoute requireAuth={true}>
                   <DetalleEntrenamiento />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/mi-plan-automatico"
+              element={
+                <ProtectedRoute requireAuth={true}>
+                  <GenerarPlan />
                 </ProtectedRoute>
               }
             />

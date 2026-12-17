@@ -7,6 +7,7 @@ use App\Entity\PlatoAlimento;
 use App\Entity\Alimento;
 use App\Entity\Entrenador;
 use App\Entity\Usuario;
+use App\Service\Nutricion;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -24,6 +25,10 @@ use Symfony\Component\Routing\Annotation\Route;
 #[Route('/api/platos')]
 class PlatoController extends AbstractController
 {
+    public function __construct(private Nutricion $nutricion)
+    {
+    }
+
     // ============================================
     // LISTAR PLATOS PÚBLICOS
     // ============================================
@@ -250,6 +255,8 @@ public function crear(
         }
 
         $entityManager->flush();
+        // Las dietas que usan este plato cambian sus totales
+        $this->nutricion->recalcularDietasConPlatos([$id]);
 
         return $this->json([
             'success' => true,
@@ -280,8 +287,16 @@ public function crear(
             ], Response::HTTP_NOT_FOUND);
         }
 
+        // Dietas que lo usaban: se recalculan cuando ya no está
+        $dietas = array_map('intval', $entityManager->getConnection()->fetchFirstColumn(
+            'SELECT DISTINCT dieta_id FROM dieta_platos WHERE plato_id = ?', [$id]
+        ));
+
         $entityManager->remove($plato);
         $entityManager->flush();
+        if ($dietas) {
+            $this->nutricion->recalcularDietas($dietas);
+        }
 
         return $this->json([
             'success' => true,

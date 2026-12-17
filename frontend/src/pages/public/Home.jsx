@@ -6,7 +6,7 @@ import CalculadoraNutricional from '../../components/dieta/CalculadoraNutriciona
 import { guardarPendiente } from '../../utils/calculoNutricional';
 import {
   Salad, Dumbbell, Star, Zap, ArrowRight, ArrowUpRight, Check,
-  CalendarDays, BookOpen, Layers, Flame, Quote, Mail, Sparkles, Clock,
+  CalendarDays, BookOpen, Layers, Flame, Quote, Mail, Sparkles, Clock, Gift, TrendingUp, Users,
 } from 'lucide-react';
 import SEO from '../../components/common/SEO';
 import MuscleMap from '../../components/common/MuscleMap';
@@ -60,9 +60,33 @@ const SERVICIOS = [
 
 const STATS = [
   { value: '140+', label: 'Ejercicios' },
+  { value: '250+', label: 'Platos con sus macros' },
+  { value: '100+', label: 'Dietas completas' },
   { value: '8', label: 'Grupos musculares' },
-  { value: '35+', label: 'Platos y recetas' },
-  { value: '24/7', label: 'Acceso a tu plan' },
+];
+
+// Lo que se lleva al registrarse: la razón principal para crear la cuenta
+const RAZONES = [
+  {
+    icon: Salad,
+    titulo: 'Tu dieta de 7 días',
+    texto: 'Cada plato con sus alimentos en gramos y tus calorías y macros ya sumados.',
+  },
+  {
+    icon: Dumbbell,
+    titulo: 'Tu rutina',
+    texto: 'Según los días que puedes, tu tiempo y tu material: gimnasio o casa.',
+  },
+  {
+    icon: TrendingUp,
+    titulo: 'Entrenador inteligente',
+    texto: 'Apunta tus series y en cada sesión te dice si toca subir peso, repetir o descargar.',
+  },
+  {
+    icon: Users,
+    titulo: 'Comunidad',
+    texto: 'Publica tus entrenos en tu perfil y sigue el progreso de otros.',
+  },
 ];
 
 const BLOG = [
@@ -111,6 +135,8 @@ const TESTIMONIOS = [
 ];
 
 const PLAN_GRATIS = [
+  'Tu dieta y tu rutina a tu medida',
+  'Entrenador inteligente en cada sesión',
   'Biblioteca completa de ejercicios',
   'Crea tus rutinas y tus dietas',
   'Rutinas y dietas listas del equipo',
@@ -121,7 +147,7 @@ const PLAN_GRATIS = [
 const PLAN_PREMIUM = [
   'Todo lo del plan gratuito',
   'Entrenador personal asignado',
-  'Rutinas y dietas a tu medida',
+  'Revisión de tu plan con tu entrenador',
   'Videos de técnica en HD',
   'Seguimiento semanal',
   'Acceso anticipado a novedades',
@@ -178,7 +204,7 @@ function Home() {
     <div className="min-h-screen overflow-x-hidden bg-uf-darker">
       <SEO
         title="Inicio"
-        description="Únete a Ultimate Fitness y transforma tu cuerpo con rutinas de entrenamiento, planes de dieta personalizados y seguimiento de tu progreso."
+        description="Regístrate gratis en Ultimate Fitness y consigue tu dieta y tu rutina a tu medida, con un entrenador inteligente que ajusta tus pesos en cada sesión."
       />
 
       {/* ============================================ */}
@@ -199,8 +225,8 @@ function Home() {
           {/* Texto */}
           <div className="text-center lg:text-left">
             <span className="uf-chip mb-6 border-uf-gold/40 bg-uf-gold/10 text-uf-gold">
-              <Sparkles className="h-3.5 w-3.5" />
-              {PAGOS ? 'Premium gratis durante el lanzamiento' : 'Gratis durante el lanzamiento'}
+              <Gift className="h-3.5 w-3.5" />
+              Tu plan a medida, gratis al registrarte
             </span>
 
             <h1 className="font-anton text-[3.4rem] uppercase leading-[0.95] text-white sm:text-7xl xl:text-[6.5rem]">
@@ -210,14 +236,28 @@ function Home() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-gray-300 lg:mx-0 lg:text-xl">
-              La plataforma de entrenamiento y nutrición online. Consulta ejercicios por grupo muscular,
-              sigue dietas equilibradas y crea tu propia rutina.
+              Crea tu cuenta gratis y te preparamos <strong className="font-semibold text-white">tu dieta y tu rutina a tu medida</strong>,
+              con tu peso, tu altura, tu trabajo, tus pasos y tu objetivo.
             </p>
 
+            <ul className="mx-auto mt-7 grid max-w-xl gap-x-6 gap-y-4 text-left sm:grid-cols-2 lg:mx-0">
+              {RAZONES.map((razon) => (
+                <li key={razon.titulo} className="flex gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-uf-gold/30 bg-uf-gold/10 text-uf-gold">
+                    <razon.icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-bold uppercase tracking-wide text-white">{razon.titulo}</span>
+                    <span className="mt-0.5 block text-sm leading-snug text-gray-400">{razon.texto}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
-              <Link to="/register" className="uf-btn uf-btn-primary w-full sm:w-auto">
-                <Zap className="h-4 w-4" />
-                Comenzar ahora
+              <Link to={isAuthenticated ? '/mi-plan-automatico' : '/register'} className="uf-btn uf-btn-primary w-full sm:w-auto">
+                <Sparkles className="h-4 w-4" />
+                {isAuthenticated ? 'Crear mi plan' : 'Crear mi plan gratis'}
               </Link>
               <Link to="/gym" className="uf-btn uf-btn-ghost w-full sm:w-auto">
                 Ver ejercicios
@@ -225,7 +265,11 @@ function Home() {
               </Link>
             </div>
 
-            <dl className="mx-auto mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-uf-line pt-8 lg:mx-0">
+            {!isAuthenticated && (
+              <p className="mt-3 text-center text-xs text-uf-muted lg:text-left">Sin tarjeta y listo en un par de minutos.</p>
+            )}
+
+            <dl className="mx-auto mt-10 grid max-w-xl grid-cols-3 gap-6 border-t border-uf-line pt-8 lg:mx-0">
               {STATS.slice(0, 3).map((s) => (
                 <div key={s.label}>
                   <dt className="font-anton text-3xl text-white md:text-4xl">{s.value}</dt>
@@ -577,7 +621,7 @@ function Home() {
               ¿Listo para <span className="uf-text-gold">transformarte</span>?
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-gray-300">
-              Únete a Ultimate Fitness y da el primer paso hacia tu mejor versión. Empezar es completamente gratis.
+              Crea tu cuenta gratis y llévate desde el primer día tu dieta y tu rutina a tu medida.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link to="/register" className="uf-btn uf-btn-primary w-full sm:w-auto">

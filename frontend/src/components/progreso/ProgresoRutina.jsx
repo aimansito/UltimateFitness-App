@@ -8,6 +8,7 @@ import { ArrowDownRight, ArrowUpRight, Dumbbell } from 'lucide-react';
 import progresoService from '../../services/progresoService';
 import MuscleMap from '../common/MuscleMap';
 import GraficoProgreso from './GraficoProgreso';
+import { ObjetivoProximo } from './SugerenciaProxima';
 import { ultimaSesion } from './formato';
 
 const DIA = ['', 'L', 'M', 'X', 'J', 'V', 'S', 'D'];
@@ -152,6 +153,7 @@ function ProgresoRutina({ entrenamientoId, recarga = 0, onRegistrar }) {
                 </span>
                 {e.mejorPeso > 0 && <span className="shrink-0 font-bold text-uf-gold">Récord {e.mejorPeso} kg</span>}
               </div>
+              {e.siguiente && e.sesiones > 0 && <ObjetivoProximo sugerencia={e.siguiente} />}
               {onRegistrar && (
                 <button type="button" onClick={() => onRegistrar(e)} className="mt-3 w-full rounded-full border border-uf-gold/40 py-2 text-[11px] font-bold uppercase tracking-wider text-uf-gold transition hover:bg-uf-gold hover:text-black">
                   Registrar series

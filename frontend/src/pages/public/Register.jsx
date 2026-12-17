@@ -3,7 +3,7 @@ import { EDAD_MINIMA } from "../../config/legal";
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { datosARegistro, leerPendiente } from '../../utils/calculoNutricional';
 import api from '../../services/api';
-import { ChevronLeft, ChevronRight, Check, User, Activity, Target, Calculator } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Check, User, Activity, Target, Calculator, Gift } from 'lucide-react';
 import SEO from '../../components/common/SEO';
 
 function Register() {
@@ -181,7 +181,7 @@ function Register() {
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-uf-darker to-black px-4 py-12">
             <SEO
                 title="Crear Cuenta"
-                description="Regístrate gratis en Ultimate Fitness. Accede a rutinas de gimnasio, planes de dieta y a la comunidad."
+                description="Regístrate gratis en Ultimate Fitness y recibe una rutina y una dieta hechas a tu medida, además de acceso a la comunidad."
                 keywords="registro fitness, crear cuenta fitness, entrenamiento online gratis"
             />
             <div className="w-full max-w-3xl">
@@ -207,6 +207,15 @@ function Register() {
 
                 {/* Form */}
                 <div className="bg-gray-800 rounded-b-lg shadow-2xl p-8">
+                    {!desdeCalculadora && step === 1 && (
+                        <div className="mb-6 flex items-start gap-3 rounded-xl border border-uf-gold/40 bg-uf-gold/10 px-4 py-3 text-sm text-gray-100">
+                            <Gift className="mt-0.5 h-5 w-5 shrink-0 text-uf-gold" aria-hidden="true" />
+                            <span>
+                                <strong className="text-white">Regalo de bienvenida:</strong> al crear tu cuenta te preparamos gratis una rutina y
+                                una dieta según tu peso, tu altura, tu objetivo, tu tiempo y lo que comes.
+                            </span>
+                        </div>
+                    )}
                     {desdeCalculadora && (
                         <div role="status" className="mb-6 flex items-start gap-3 rounded-xl border border-uf-gold/40 bg-uf-gold/10 px-4 py-3 text-sm text-gray-100">
                             <Calculator className="mt-0.5 h-5 w-5 shrink-0 text-uf-gold" aria-hidden="true" />

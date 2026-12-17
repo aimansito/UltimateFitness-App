@@ -1,279 +1,149 @@
-import { useState, useEffect } from 'react';
-import { ENTRENADORES } from "../../config/funciones";
-import { useAuth } from '../../context/AuthContext';
+// ============================================
+// MIS DIETAS - Las dietas del usuario (creadas, asignadas por su entrenador) y el catálogo público
+// ============================================
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { Globe, Plus, Sparkles, User, Utensils } from 'lucide-react';
+import { ENTRENADORES } from '../../config/funciones';
+import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
-import {
-  Utensils,
-  ChevronRight,
-  Calendar,
-  Apple,
-  User,
-  Globe
-} from 'lucide-react';
+import CatalogoDietas, { TarjetaDieta } from '../../components/dieta/CatalogoDietas';
+
+const PESTANAS = [
+  ...(ENTRENADORES ? [{ id: 'asignadas', nombre: 'De mi entrenador', icono: User }] : []),
+  { id: 'creadas', nombre: 'Mis dietas', icono: Utensils },
+  { id: 'publicas', nombre: 'Catálogo', icono: Globe },
+];
+
+function Vacio({ titulo, texto, children }) {
+  return (
+    <div className="uf-card px-6 py-14 text-center">
+      <Utensils className="mx-auto h-10 w-10 text-gray-600" aria-hidden="true" />
+      <h3 className="mt-4 font-anton text-2xl uppercase text-white">{titulo}</h3>
+      <p className="mx-auto mt-2 max-w-md text-sm text-gray-400">{texto}</p>
+      {children && <div className="mt-6 flex flex-wrap justify-center gap-3">{children}</div>}
+    </div>
+  );
+}
+
+function Rejilla({ dietas, autor }) {
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {dietas.map((d) => (
+        <TarjetaDieta key={d.id} dieta={{ ...d, autor: autor(d) }} to={`/mis-dietas/${d.id}`} />
+      ))}
+    </div>
+  );
+}
 
 function MisDietas() {
   const { user } = useAuth();
-  const [searchParams] = useSearchParams();
-  const [dietasAsignadas, setDietasAsignadas] = useState([]);
-  const [dietasCreadas, setDietasCreadas] = useState([]);
-  const [dietasPublicas, setDietasPublicas] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [asignadas, setAsignadas] = useState([]);
+  const [creadas, setCreadas] = useState([]);
+  const [publicas, setPublicas] = useState([]);
+  const [cargandoMias, setCargandoMias] = useState(true);
+  const [cargandoPublicas, setCargandoPublicas] = useState(true);
 
-  // Leer pestaña de URL o usar default
-  const tabFromUrl = searchParams.get('tab');
-  const getInitialTab = () => {
-    if (tabFromUrl && ['asignadas', 'creadas', 'publicas'].includes(tabFromUrl) && (ENTRENADORES || tabFromUrl !== 'asignadas')) {
-      return tabFromUrl;
-    }
-    return 'creadas';
-  };
+  // La pestaña vive en la URL (?tab=...), así funcionan los enlaces del menú
+  const pedida = searchParams.get('tab');
+  const tab = PESTANAS.some((p) => p.id === pedida) ? pedida : 'creadas';
+  const cambiarTab = (id) => setSearchParams(id === 'creadas' ? {} : { tab: id }, { replace: true });
 
-  const [tabActivo, setTabActivo] = useState(getInitialTab());
-
+  const userId = user?.id;
   useEffect(() => {
-    if (user) {
-      fetchMisDietas();
-      fetchDietasPublicas();
-    }
-  }, [user]);
+    if (!userId) return;
+    api.get(`/usuario/mis-dietas/${userId}`)
+      .then((r) => {
+        setAsignadas(r.data?.dietasAsignadas || []);
+        setCreadas(r.data?.dietasCreadas || []);
+      })
+      .catch(() => {})
+      .finally(() => setCargandoMias(false));
+    api.get('/custom/dietas/publicas')
+      .then((r) => setPublicas(r.data?.dietas || []))
+      .catch(() => {})
+      .finally(() => setCargandoPublicas(false));
+  }, [userId]);
 
-  // Actualizar pestaña cuando cambia el parámetro de URL
-  useEffect(() => {
-    if (tabFromUrl && ['asignadas', 'creadas', 'publicas'].includes(tabFromUrl) && (ENTRENADORES || tabFromUrl !== 'asignadas')) {
-      setTabActivo(tabFromUrl);
-    }
-  }, [tabFromUrl]);
-
-  const fetchMisDietas = async () => {
-    try {
-      const response = await api.get(`/usuario/mis-dietas/${user.id}`);
-        console.log('Respuesta dietas usuario:', response.data);
-
-      if (response.data.success) {
-        setDietasAsignadas(response.data.dietasAsignadas || []);
-        setDietasCreadas(response.data.dietasCreadas || []);
-      }
-    } catch (error) {
-      console.error('Error al cargar dietas:', error);
-      console.error('Detalle del error:', error.response?.data);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchDietasPublicas = async () => {
-    try {
-      const response = await api.get('/custom/dietas/publicas');
-      console.log('Respuesta dietas públicas:', response.data);
-
-      if (response.data.success) {
-        setDietasPublicas(response.data.dietas || []);
-      }
-    } catch (error) {
-      console.error('Error al cargar dietas públicas:', error);
-      console.error('Detalle del error:', error.response?.data);
-    }
-  };
-
-  const renderDietas = (dietas, tipo) => {
-    if (dietas.length === 0) {
-      const mensajes = {
-        asignadas: {
-          titulo: 'No tienes dietas asignadas',
-          descripcion: 'Tu entrenador aún no te ha asignado ningún plan nutricional'
-        },
-        creadas: {
-          titulo: 'No has creado dietas',
-          descripcion: 'Aún no has creado ninguna dieta personalizada'
-        },
-        publicas: {
-          titulo: 'No hay dietas públicas disponibles',
-          descripcion: 'Próximamente habrá más dietas disponibles'
-        }
-      };
-
-      return (
-        <div className="text-center py-16">
-          <Apple className="w-24 h-24 text-gray-600 mx-auto mb-4" />
-          <h3 className="text-2xl font-bold text-white mb-2">
-            {mensajes[tipo].titulo}
-          </h3>
-          <p className="text-gray-400">
-            {mensajes[tipo].descripcion}
-          </p>
-        </div>
-      );
-    }
-
-    return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {dietas.map((dieta) => (
-          <Link
-            key={dieta.id}
-            to={`/mis-dietas/${dieta.id}`}
-            className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg border-2 border-gray-700 hover:border-orange-500 transition-all duration-300 overflow-hidden group"
-          >
-            <div className="bg-orange-900/30 border-b-2 border-orange-500/30 p-4">
-              <h3 className="text-xl font-bold text-white mb-2">{dieta.nombre}</h3>
-              <p className="text-gray-400 text-sm line-clamp-2">
-                {dieta.descripcion || 'Sin descripción'}
-              </p>
-              {tipo === 'asignadas' && dieta.entrenador_nombre && (
-                <div className="flex items-center gap-2 mt-2 text-orange-300 text-sm">
-                  <User className="w-4 h-4" />
-                  <span>{dieta.entrenador_nombre} {dieta.entrenador_apellidos}</span>
-                </div>
-              )}
-            </div>
-
-            <div className="p-4">
-              {/* Macros */}
-              <div className="grid grid-cols-2 gap-3 mb-4">
-                <div className="bg-gray-900 rounded-lg p-3 text-center">
-                  <p className="text-xs text-gray-400 mb-1">Calorías</p>
-                  <p className="text-lg font-bold text-orange-400">
-                    {dieta.calorias_totales ? Math.round(dieta.calorias_totales) : '-'}
-                  </p>
-                </div>
-                <div className="bg-gray-900 rounded-lg p-3 text-center">
-                  <p className="text-xs text-gray-400 mb-1">Proteínas</p>
-                  <p className="text-lg font-bold text-blue-400">
-                    {dieta.proteinas_totales ? `${Math.round(dieta.proteinas_totales)}g` : '-'}
-                  </p>
-                </div>
-                <div className="bg-gray-900 rounded-lg p-3 text-center">
-                  <p className="text-xs text-gray-400 mb-1">Carbos</p>
-                  <p className="text-lg font-bold text-green-400">
-                    {dieta.carbohidratos_totales ? `${Math.round(dieta.carbohidratos_totales)}g` : '-'}
-                  </p>
-                </div>
-                <div className="bg-gray-900 rounded-lg p-3 text-center">
-                  <p className="text-xs text-gray-400 mb-1">Grasas</p>
-                  <p className="text-lg font-bold text-yellow-400">
-                    {dieta.grasas_totales ? `${Math.round(dieta.grasas_totales)}g` : '-'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Footer */}
-              <div className="flex items-center justify-between text-sm">
-                <div className="flex items-center gap-2 text-gray-400">
-                  <Calendar className="w-4 h-4" />
-                  {tipo === 'asignadas' ? dieta.fecha_asignacion : dieta.fecha_creacion}
-                </div>
-                <ChevronRight className="w-5 h-5 text-orange-500 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </div>
-          </Link>
-        ))}
-      </div>
-    );
-  };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-uf-darker via-gray-900 to-black py-12 px-4 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-uf-gold mx-auto mb-4"></div>
-          <p className="text-white text-xl">Cargando dietas...</p>
-        </div>
-      </div>
-    );
-  }
-
-  const totalDietas = dietasAsignadas.length + dietasCreadas.length + dietasPublicas.length;
+  const cuenta = { asignadas: asignadas.length, creadas: creadas.length, publicas: publicas.length };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-uf-darker via-gray-900 to-black py-12 px-4">
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen bg-uf-darker">
+      <div className="container mx-auto px-4 py-10 sm:py-12">
+        <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="uf-eyebrow">Nutrición</span>
+            <h1 className="mt-3 font-anton text-4xl uppercase text-white md:text-5xl">
+              Mis <span className="uf-text-gold">dietas</span>
+            </h1>
+            <p className="mt-2 max-w-xl text-sm text-gray-400">
+              Cada dieta con sus 7 días, sus platos y los gramos de cada alimento, con las calorías y los macros ya sumados.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/mi-plan-automatico" className="uf-btn uf-btn-primary inline-flex items-center gap-2">
+              <Sparkles className="h-4 w-4" aria-hidden="true" /> Plan a tu medida
+            </Link>
+            <Link to="/crear-dieta" className="uf-btn uf-btn-ghost inline-flex items-center gap-2">
+              <Plus className="h-4 w-4" aria-hidden="true" /> Crear dieta
+            </Link>
+          </div>
+        </header>
 
-        {/* Header */}
-        <div className="bg-gradient-to-r from-orange-600 to-orange-700 py-6 px-8 rounded-t-lg shadow-lg">
-          <div className="flex items-center justify-between flex-wrap gap-4">
-            <div>
-              <h1 className="text-3xl font-bold text-white uppercase tracking-wider flex items-center gap-3">
-                <Utensils className="w-8 h-8" />
-                Mis Dietas
-              </h1>
-              <p className="text-orange-100 mt-1">Gestiona tus planes nutricionales</p>
-            </div>
-            <div className="flex items-center gap-4">
-              <Link
-                to="/crear-dieta"
-                className="bg-white text-orange-700 font-bold px-5 py-2.5 rounded-lg hover:bg-orange-50 transition"
+        <div className="mt-8 flex gap-2 overflow-x-auto border-b border-uf-line" role="tablist" aria-label="Tipos de dietas">
+          {PESTANAS.map(({ id, nombre, icono }) => {
+            const Icono = icono;
+            const activa = tab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={activa}
+                onClick={() => cambiarTab(id)}
+                className={`-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-bold uppercase tracking-wider transition ${
+                  activa ? 'border-uf-gold text-white' : 'border-transparent text-gray-500 hover:text-gray-300'
+                }`}
               >
-                + Crear Dieta
-              </Link>
-              <div className="bg-white/20 px-4 py-2 rounded-lg">
-                <span className="text-white font-bold text-2xl">{totalDietas}</span>
-                <span className="text-orange-100 text-sm ml-2">Total</span>
-              </div>
+                <Icono className="h-4 w-4" aria-hidden="true" />
+                {nombre}
+                <span className={`rounded-full px-2 py-0.5 text-[11px] tabular-nums ${activa ? 'bg-uf-gold text-black' : 'bg-white/5 text-gray-400'}`}>
+                  {cuenta[id]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-6" role="tabpanel">
+          {tab === 'publicas' ? (
+            <CatalogoDietas dietas={publicas} cargando={cargandoPublicas} enlace={(id) => `/mis-dietas/${id}`} />
+          ) : cargandoMias ? (
+            <div className="flex justify-center py-20" role="status">
+              <div className="h-14 w-14 animate-spin rounded-full border-b-4 border-t-4 border-uf-gold" />
+              <span className="sr-only">Cargando dietas</span>
             </div>
-          </div>
-        </div>
-
-        {/* Tabs */}
-        <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-b-2 border-gray-700">
-          <div className="flex gap-1 p-2">
-            {ENTRENADORES && (
-            <button
-              onClick={() => setTabActivo('asignadas')}
-              className={`min-w-0 flex-1 py-3 px-2 sm:px-6 text-sm sm:text-base rounded-lg font-semibold transition-all duration-200 ${tabActivo === 'asignadas'
-                  ? 'bg-orange-500 text-white shadow-lg'
-                  : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
-                }`}
+          ) : tab === 'asignadas' ? (
+            asignadas.length ? (
+              <Rejilla
+                dietas={asignadas}
+                autor={(d) => ({ tipo: 'entrenador', nombre: [d.entrenador_nombre, d.entrenador_apellidos].filter(Boolean).join(' ') })}
+              />
+            ) : (
+              <Vacio titulo="Sin dietas de tu entrenador" texto="Cuando tu entrenador te asigne una dieta aparecerá aquí." />
+            )
+          ) : creadas.length ? (
+            <Rejilla dietas={creadas} autor={() => ({ tipo: 'propia' })} />
+          ) : (
+            <Vacio
+              titulo="Aún no tienes dietas"
+              texto="Pide tu plan a tu medida con tu peso, tu altura y tu día a día, copia una del catálogo o crea la tuya desde cero."
             >
-              <div className="flex items-center justify-center gap-2">
-                <User className="w-5 h-5" />
-                <span>Dietas de mi Entrenador</span>
-                <span className={`ml-2 px-2 py-1 rounded-full text-xs ${tabActivo === 'asignadas' ? 'bg-white/20' : 'bg-gray-900'
-                  }`}>
-                  {dietasAsignadas.length}
-                </span>
-              </div>
-            </button>
-            )}
-            <button
-              onClick={() => setTabActivo('creadas')}
-              className={`min-w-0 flex-1 py-3 px-2 sm:px-6 text-sm sm:text-base rounded-lg font-semibold transition-all duration-200 ${tabActivo === 'creadas'
-                  ? 'bg-orange-500 text-white shadow-lg'
-                  : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
-                }`}
-            >
-              <div className="flex items-center justify-center gap-2">
-                <Utensils className="w-5 h-5" />
-                <span>Mis Dietas Creadas</span>
-                <span className={`ml-2 px-2 py-1 rounded-full text-xs ${tabActivo === 'creadas' ? 'bg-white/20' : 'bg-gray-900'
-                  }`}>
-                  {dietasCreadas.length}
-                </span>
-              </div>
-            </button>
-            <button
-              onClick={() => setTabActivo('publicas')}
-              className={`min-w-0 flex-1 py-3 px-2 sm:px-6 text-sm sm:text-base rounded-lg font-semibold transition-all duration-200 ${tabActivo === 'publicas'
-                  ? 'bg-orange-500 text-white shadow-lg'
-                  : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
-                }`}
-            >
-              <div className="flex items-center justify-center gap-2">
-                <Globe className="w-5 h-5" />
-                <span>Dietas Públicas</span>
-                <span className={`ml-2 px-2 py-1 rounded-full text-xs ${tabActivo === 'publicas' ? 'bg-white/20' : 'bg-gray-900'
-                  }`}>
-                  {dietasPublicas.length}
-                </span>
-              </div>
-            </button>
-          </div>
-        </div>
-
-        {/* Contenido */}
-        <div className="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-b-lg shadow-2xl border border-gray-700">
-          {ENTRENADORES && tabActivo === 'asignadas' && renderDietas(dietasAsignadas, 'asignadas')}
-          {tabActivo === 'creadas' && renderDietas(dietasCreadas, 'creadas')}
-          {tabActivo === 'publicas' && renderDietas(dietasPublicas, 'publicas')}
+              <Link to="/mi-plan-automatico" className="uf-btn uf-btn-primary inline-flex">Plan a tu medida</Link>
+              <button type="button" onClick={() => cambiarTab('publicas')} className="uf-btn uf-btn-ghost inline-flex">Ver el catálogo</button>
+            </Vacio>
+          )}
         </div>
       </div>
     </div>

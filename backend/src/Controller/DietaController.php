@@ -2,12 +2,16 @@
 
 namespace App\Controller;
 
+use App\Command\CargarContenidoCommand;
 use App\Entity\Alimento;
 use App\Entity\Dieta;
 use App\Entity\DietaPlato;
 use App\Entity\Entrenador;
 use App\Entity\Plato;
 use App\Entity\Usuario;
+use App\Service\Nutricion;
+use App\Service\VisibilidadService;
+use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -18,52 +22,33 @@ use Symfony\Component\Routing\Annotation\Route;
 #[Route('/api/custom')]
 class DietaController extends AbstractController
 {
-    // ============================================
-    // DIETAS POPULARES
-    // ============================================
-    #[Route('/dietas/populares', name: 'dietas_populares', methods: ['GET'])]
-    public function populares(
-        Request $request,
-        EntityManagerInterface $entityManager
-    ): JsonResponse {
-        $limit = $request->query->get('limit', 10);
-
-        $dietas = $entityManager->getRepository(Dieta::class)
-            ->createQueryBuilder('d')
-            ->where('d.esPublica = true')
-            ->andWhere('d.totalValoraciones > 0')
-            ->orderBy('d.valoracionPromedio', 'DESC')
-            ->addOrderBy('d.totalValoraciones', 'DESC')
-            ->setMaxResults($limit)
-            ->getQuery()
-            ->getResult();
-
-        return $this->json([
-            'success' => true,
-            'total' => count($dietas),
-            'dietas' => array_map(function($dieta) {
-                return $this->serializeDieta($dieta);
-            }, $dietas)
-        ]);
+    public function __construct(
+        private Nutricion $nutricion,
+        private VisibilidadService $visibilidad,
+        private Connection $conn,
+    ) {
     }
 
     // ============================================
-    // DIETAS PÚBLICAS (todas)
+    // DIETAS POPULARES (las mejor valoradas)
+    // ============================================
+    #[Route('/dietas/populares', name: 'dietas_populares', methods: ['GET'])]
+    public function populares(Request $request): JsonResponse
+    {
+        $dietas = $this->dietasVisibles(true, max(1, min(50, $request->query->getInt('limit', 10))));
+
+        return $this->json(['success' => true, 'total' => \count($dietas), 'dietas' => $dietas]);
+    }
+
+    // ============================================
+    // DIETAS PÚBLICAS (todas), con sus macros medios por día
     // ============================================
     #[Route('/dietas/publicas', name: 'dietas_publicas', methods: ['GET'])]
-    public function publicas(
-        EntityManagerInterface $entityManager
-    ): JsonResponse {
-        $dietas = $entityManager->getRepository(Dieta::class)
-            ->findBy(['esPublica' => true], ['valoracionPromedio' => 'DESC']);
+    public function publicas(): JsonResponse
+    {
+        $dietas = $this->dietasVisibles(false, null);
 
-        return $this->json([
-            'success' => true,
-            'total' => count($dietas),
-            'dietas' => array_map(function($dieta) {
-                return $this->serializeDieta($dieta);
-            }, $dietas)
-        ]);
+        return $this->json(['success' => true, 'total' => \count($dietas), 'dietas' => $dietas]);
     }
 
     // ============================================
@@ -156,6 +141,10 @@ class DietaController extends AbstractController
         $entityManager->persist($dieta);
         $entityManager->flush();
 
+        // Los totales de la dieta salen de sus platos, no de lo que envíe el cliente
+        $this->nutricion->recalcularDietas([(int) $dieta->getId()]);
+        $entityManager->refresh($dieta);
+
         return $this->json([
             'success' => true,
             'message' => 'Dieta creada exitosamente',
@@ -164,211 +153,43 @@ class DietaController extends AbstractController
     }
 
     // ============================================
-    // OBTENER DIETA CON COMIDAS ORGANIZADAS
+    // SEMANA COMPLETA DE UNA DIETA: días, comidas, platos e ingredientes con sus macros
     // ============================================
-    #[Route('/dietas/{id}/plan-diario', name: 'dieta_plan_diario', methods: ['GET'])]
-    public function planDiario(
-        int $id,
-        Request $request,
-        EntityManagerInterface $entityManager
-    ): JsonResponse {
+    #[Route('/dietas/{id}/semana', name: 'dieta_semana', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function semana(int $id, EntityManagerInterface $entityManager): JsonResponse
+    {
         $dieta = $entityManager->getRepository(Dieta::class)->find($id);
-        
-        if (!$dieta) {
-            return $this->json([
-                'success' => false,
-                'error' => 'Dieta no encontrada'
-            ], Response::HTTP_NOT_FOUND);
+        if (!$dieta || !$this->puedeVer($dieta)) {
+            return $this->json(['success' => false, 'error' => 'Dieta no encontrada'], Response::HTTP_NOT_FOUND);
         }
 
-        // Las dietas no públicas solo las ve su dueño, su creador o un admin
-        if (!$dieta->isEsPublica()) {
-            $actual = $this->getUser();
-            $esDueno = $actual instanceof Usuario
-                && ($dieta->getAsignadoAUsuario()?->getId() === $actual->getId() || $actual->getRol() === 'admin');
-            $esCreador = $actual instanceof Entrenador && $dieta->getCreador()?->getId() === $actual->getId();
-            if (!$esDueno && !$esCreador) {
-                return $this->json(['success' => false, 'error' => 'Dieta no encontrada'], Response::HTTP_NOT_FOUND);
-            }
-        }
-
-        // Obtener día específico del query param (por defecto 'lunes')
-        $diaSeleccionado = $request->query->get('dia', 'lunes');
-
-        // Obtener platos de la dieta para el día seleccionado
-        $connection = $entityManager->getConnection();
-        
-        $sql = 'SELECT 
-                    dp.id as dieta_plato_id,
-                    dp.tipo_comida,
-                    dp.dia_semana,
-                    dp.orden,
-                    dp.notas,
-                    p.id as plato_id,
-                    p.nombre as plato_nombre,
-                    p.descripcion as plato_descripcion,
-                    p.instrucciones as plato_instrucciones,
-                    p.imagen_url as plato_imagen,
-                    p.tiempo_preparacion,
-                    p.dificultad,
-                    p.calorias_totales,
-                    p.proteinas_totales,
-                    p.carbohidratos_totales,
-                    p.grasas_totales,
-                    p.valoracion_promedio as plato_valoracion,
-                    p.total_valoraciones as plato_total_valoraciones
-                FROM dieta_platos dp
-                INNER JOIN platos p ON dp.plato_id = p.id
-                WHERE dp.dieta_id = :dietaId AND dp.dia_semana = :dia
-                ORDER BY 
-                    FIELD(dp.tipo_comida,  "desayuno", "media_manana", "almuerzo", "merienda", "cena", "post_entreno"),
-                    dp.orden ASC';
-        
-        $stmt = $connection->prepare($sql);
-        $result = $stmt->executeQuery([
-            'dietaId' => $id,
-            'dia' => $diaSeleccionado
-        ]);
-        $dietaPlatos = $result->fetchAllAssociative();
-
-        // Agrupar por momento del día
-        $planDiario = [
-            'desayuno' => [],
-            'media_mañana' => [],
-            'comida' => [],
-            'merienda' => [],
-            'cena' => []
-        ];
-
-        $totalesDia = [
-            'calorias' => 0,
-            'proteinas' => 0,
-            'carbohidratos' => 0,
-            'grasas' => 0
-        ];
-
-        // Mapeo de nombres de comidas
-        $mapeoComidas = [
-            'desayuno' => 'desayuno',
-            'media_manana' => 'media_mañana',
-            'almuerzo' => 'comida',
-            'merienda' => 'merienda',
-            'cena' => 'cena',
-            'post_entreno' => 'post_entreno'
-        ];
-
-        // Procesar cada plato
-        foreach ($dietaPlatos as $dp) {
-            $platoId = $dp['plato_id'];
-            
-            // Obtener ingredientes del plato
-            $sqlIngredientes = 'SELECT 
-                    pa.cantidad_gramos,
-                    a.id as alimento_id,
-                    a.nombre as alimento_nombre,
-                    a.calorias,
-                    a.proteinas,
-                    a.carbohidratos,
-                    a.grasas
-                FROM plato_alimentos pa
-                JOIN alimentos a ON pa.alimento_id = a.id
-                WHERE pa.plato_id = :platoId
-                ORDER BY pa.orden ASC';
-            
-            $stmtIng = $connection->prepare($sqlIngredientes);
-            $resultIng = $stmtIng->executeQuery(['platoId' => $platoId]);
-            $ingredientes = $resultIng->fetchAllAssociative();
-
-            // Calcular totales del plato
-            $platoTotales = [
-                'calorias' => 0,
-                'proteinas' => 0,
-                'carbohidratos' => 0,
-                'grasas' => 0
-            ];
-
-            $ingredientesFormateados = [];
-            foreach ($ingredientes as $ing) {
-                $cantidad = (float)$ing['cantidad_gramos'];
-                
-                $caloriasIng = round(((float)$ing['calorias'] * $cantidad) / 100, 2);
-                $proteinasIng = round(((float)$ing['proteinas'] * $cantidad) / 100, 2);
-                $carbohidratosIng = round(((float)$ing['carbohidratos'] * $cantidad) / 100, 2);
-                $grasasIng = round(((float)$ing['grasas'] * $cantidad) / 100, 2);
-
-                $ingredientesFormateados[] = [
-                    'id' => $ing['alimento_id'],
-                    'nombre' => $ing['alimento_nombre'],
-                    'cantidad' => $cantidad,
-                    'calorias' => $caloriasIng,
-                    'proteinas' => $proteinasIng,
-                    'carbohidratos' => $carbohidratosIng,
-                    'grasas' => $grasasIng
-                ];
-
-                $platoTotales['calorias'] += $caloriasIng;
-                $platoTotales['proteinas'] += $proteinasIng;
-                $platoTotales['carbohidratos'] += $carbohidratosIng;
-                $platoTotales['grasas'] += $grasasIng;
-            }
-
-            // Formatear plato completo
-            $platoData = [
-                'id' => $platoId,
-                'nombre' => $dp['plato_nombre'],
-                'descripcion' => $dp['plato_descripcion'],
-                'instrucciones' => $dp['plato_instrucciones'],
-                'imagen_url' => $dp['plato_imagen'],
-                'tiempo_preparacion' => $dp['tiempo_preparacion'],
-                'dificultad' => $dp['dificultad'],
-                'valoracion_promedio' => (float)$dp['plato_valoracion'],
-                'total_valoraciones' => (int)$dp['plato_total_valoraciones'],
-                'ingredientes' => $ingredientesFormateados,
-                'totales' => [
-                    'calorias' => round($platoTotales['calorias'], 2),
-                    'proteinas' => round($platoTotales['proteinas'], 2),
-                    'carbohidratos' => round($platoTotales['carbohidratos'], 2),
-                    'grasas' => round($platoTotales['grasas'], 2)
-                ]
-            ];
-
-            // Añadir al momento correspondiente
-            $tipoComida = $dp['tipo_comida'];
-            $momento = $mapeoComidas[$tipoComida] ?? 'comida';
-            
-            if (isset($planDiario[$momento])) {
-                $planDiario[$momento][] = $platoData;
-            }
-
-            // Sumar a totales del día
-            $totalesDia['calorias'] += $platoTotales['calorias'];
-            $totalesDia['proteinas'] += $platoTotales['proteinas'];
-            $totalesDia['carbohidratos'] += $platoTotales['carbohidratos'];
-            $totalesDia['grasas'] += $platoTotales['grasas'];
-        }
-
-        // Obtener días disponibles para esta dieta
-        $sqlDias = 'SELECT DISTINCT dia_semana FROM dieta_platos WHERE dieta_id = :dietaId ORDER BY FIELD(dia_semana, "lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo")';
-        $stmtDias = $connection->prepare($sqlDias);
-        $resultDias = $stmtDias->executeQuery(['dietaId' => $id]);
-        $diasDisponibles = array_column($resultDias->fetchAllAssociative(), 'dia_semana');
+        $yo = $this->getUser();
+        $creador = $dieta->getCreador();
+        $asignado = $dieta->getAsignadoAUsuario();
+        $oficial = $creador === null && $asignado?->getEmail() === CargarContenidoCommand::EMAIL_OFICIAL;
+        $clase = Nutricion::clasificar((string) $dieta->getNombre(), $dieta->getDescripcion());
 
         return $this->json([
             'success' => true,
             'dieta' => [
                 'id' => $dieta->getId(),
                 'nombre' => $dieta->getNombre(),
-                'descripcion' => $dieta->getDescripcion()
+                'descripcion' => $dieta->getDescripcion(),
+                'esPublica' => $dieta->isEsPublica(),
+                'valoracionPromedio' => (float) $dieta->getValoracionPromedio(),
+                'totalValoraciones' => $dieta->getTotalValoraciones(),
+                'objetivo' => $clase['objetivo'],
+                'estilo' => $clase['estilo'],
+                'autor' => match (true) {
+                    $oficial => ['tipo' => 'oficial', 'nombre' => 'Ultimate Fitness'],
+                    $creador !== null => ['tipo' => 'entrenador', 'nombre' => $creador->getNombreCompleto()],
+                    default => ['tipo' => 'usuario', 'nombre' => null],
+                },
+                // Es suya: la tiene asignada o la creó quien la mira
+                'esMia' => ($yo instanceof Usuario && $asignado?->getId() === $yo->getId())
+                    || ($yo instanceof Entrenador && $creador?->getId() === $yo->getId()),
             ],
-            'diaActual' => $diaSeleccionado,
-            'diasDisponibles' => $diasDisponibles,
-            'planDiario' => $planDiario,
-            'totales' => [
-                'calorias' => round($totalesDia['calorias'], 2),
-                'proteinas' => round($totalesDia['proteinas'], 2),
-                'carbohidratos' => round($totalesDia['carbohidratos'], 2),
-                'grasas' => round($totalesDia['grasas'], 2)
-            ]
+            'semana' => $this->nutricion->semana($id),
         ]);
     }
 
@@ -554,6 +375,111 @@ class DietaController extends AbstractController
     // ============================================
     // HELPERS
     // ============================================
+
+    /**
+     * Quién puede abrir una dieta: la misma regla que el resto de la red social (es suya, es admin,
+     * o es pública y su autor deja ver sus dietas) y, además, el entrenador del cliente que la tiene.
+     */
+    private function puedeVer(Dieta $dieta): bool
+    {
+        $yo = $this->getUser();
+        if ($this->visibilidad->itemVisible($this->visibilidad->actor($yo), 'dieta', (int) $dieta->getId()) !== null) {
+            return true;
+        }
+
+        return $yo instanceof Entrenador
+            && $dieta->getAsignadoAUsuario()?->getEntrenadorAsignado()?->getId() === $yo->getId();
+    }
+
+    /**
+     * Dietas públicas que puede ver quien consulta, con sus macros medios calculados en el momento.
+     * Misma regla que VisibilidadService::itemVisible, en SQL: la dieta que un entrenador hizo para un
+     * cliente concreto no es pública, y la de un usuario o entrenador solo sale si su perfil lo permite.
+     */
+    private function dietasVisibles(bool $soloValoradas, ?int $limite): array
+    {
+        $actor = $this->visibilidad->actor($this->getUser());
+        $filas = $this->conn->fetchAllAssociative(
+            "SELECT d.id, d.nombre, d.descripcion, d.valoracion_promedio, d.total_valoraciones, d.es_publica,
+                    d.fecha_creacion, d.creador_id, e.nombre AS entrenador_nombre, e.apellidos AS entrenador_apellidos,
+                    COALESCE(u.email = :oficial, 0) AS oficial
+             FROM dietas d
+             LEFT JOIN entrenadores e ON e.id = d.creador_id
+             LEFT JOIN usuarios u ON u.id = d.asignado_a_usuario_id
+             WHERE d.es_publica = 1
+               AND NOT (d.creador_id IS NOT NULL AND d.asignado_a_usuario_id IS NOT NULL)"
+            . ($soloValoradas ? ' AND d.total_valoraciones > 0' : '') . "
+               AND (
+                    :admin = 1
+                    OR (d.creador_id IS NULL AND d.asignado_a_usuario_id IS NULL)
+                    OR (d.creador_id IS NOT NULL AND (
+                        e.id = :miEntrenador
+                        OR (e.activo = 1 AND e.estado_aplicacion = 'aprobado' AND e.perfil_publico = 1 AND (
+                            e.privacidad_dietas = 'publico'
+                            OR (e.privacidad_dietas = 'seguidores' AND EXISTS (
+                                SELECT 1 FROM seguimientos s
+                                WHERE s.seguidor_tipo = :actorTipoE AND s.seguidor_id = :actorIdE
+                                  AND s.seguido_tipo = 'entrenador' AND s.seguido_id = e.id
+                            ))
+                        ))
+                    ))
+                    OR (d.creador_id IS NULL AND d.asignado_a_usuario_id IS NOT NULL AND (
+                        u.id = :miUsuario
+                        OR (u.perfil_publico = 1 AND (
+                            u.privacidad_dietas = 'publico'
+                            OR (u.privacidad_dietas = 'seguidores' AND EXISTS (
+                                SELECT 1 FROM seguimientos s
+                                WHERE s.seguidor_tipo = :actorTipoU AND s.seguidor_id = :actorIdU
+                                  AND s.seguido_tipo = 'usuario' AND s.seguido_id = u.id
+                            ))
+                        ))
+                    ))
+               )
+             ORDER BY oficial DESC, d.valoracion_promedio DESC, d.total_valoraciones DESC, d.id"
+            . ($limite ? ' LIMIT ' . $limite : ''),
+            [
+                'oficial' => CargarContenidoCommand::EMAIL_OFICIAL,
+                'admin' => ($actor['admin'] ?? false) ? 1 : 0,
+                'miEntrenador' => ($actor['tipo'] ?? '') === 'entrenador' ? $actor['id'] : 0,
+                'miUsuario' => ($actor['tipo'] ?? '') === 'usuario' ? $actor['id'] : 0,
+                'actorTipoE' => $actor['tipo'] ?? '',
+                'actorIdE' => $actor['id'] ?? 0,
+                'actorTipoU' => $actor['tipo'] ?? '',
+                'actorIdU' => $actor['id'] ?? 0,
+            ]
+        );
+        $resumenes = $this->nutricion->resumenes(array_column($filas, 'id'));
+
+        return array_map(function (array $f) use ($resumenes) {
+            $r = $resumenes[(int) $f['id']] ?? null;
+            $clase = Nutricion::clasificar((string) $f['nombre'], $f['descripcion']);
+
+            return [
+                'id' => (int) $f['id'],
+                'nombre' => $f['nombre'],
+                'descripcion' => $f['descripcion'],
+                'valoracionPromedio' => (float) $f['valoracion_promedio'],
+                'totalValoraciones' => (int) $f['total_valoraciones'],
+                'esPublica' => (bool) $f['es_publica'],
+                'fechaCreacion' => $f['fecha_creacion'],
+                // Media diaria de sus platos
+                'calorias_totales' => $r['calorias'] ?? 0,
+                'proteinas_totales' => $r['proteinas'] ?? 0,
+                'carbohidratos_totales' => $r['carbohidratos'] ?? 0,
+                'grasas_totales' => $r['grasas'] ?? 0,
+                'dias' => $r['dias'] ?? 0,
+                'platos' => $r['platos'] ?? 0,
+                'objetivo' => $clase['objetivo'],
+                'estilo' => $clase['estilo'],
+                'autor' => match (true) {
+                    (bool) $f['oficial'] => ['tipo' => 'oficial', 'nombre' => 'Ultimate Fitness'],
+                    $f['creador_id'] !== null => ['tipo' => 'entrenador', 'nombre' => trim($f['entrenador_nombre'] . ' ' . $f['entrenador_apellidos'])],
+                    default => ['tipo' => 'comunidad', 'nombre' => null],
+                },
+            ];
+        }, $filas);
+    }
+
     private function serializeDieta(Dieta $dieta): array
     {
         return [
@@ -563,7 +489,11 @@ class DietaController extends AbstractController
             'valoracionPromedio' => $dieta->getValoracionPromedio(),
             'totalValoraciones' => $dieta->getTotalValoraciones(),
             'esPublica' => $dieta->isEsPublica(),
-            'fechaCreacion' => $dieta->getFechaCreacion()?->format('Y-m-d H:i:s')
+            'fechaCreacion' => $dieta->getFechaCreacion()?->format('Y-m-d H:i:s'),
+            'calorias_totales' => $dieta->getCaloriasTotales(),
+            'proteinas_totales' => (float) $dieta->getProteinasTotales(),
+            'carbohidratos_totales' => (float) $dieta->getCarbohidratosTotales(),
+            'grasas_totales' => (float) $dieta->getGrasasTotales(),
         ];
     }
 

@@ -1,223 +1,203 @@
 // ============================================
-// SELECTOR DE DIETA PARA DÍA ESPECÍFICO
-// Permite elegir entre: Mis Dietas, Del Entrenador, Públicas
+// SELECTOR DE DIETA PARA UN DÍA DE LA SEMANA
+// Permite elegir entre: Mis dietas, Del entrenador y el catálogo público
 // ============================================
-import { ENTRENADORES } from "../../config/funciones";
-import { useState, useEffect } from 'react';
+import { ENTRENADORES } from '../../config/funciones';
+import { useEffect, useMemo, useState } from 'react';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
-import Icono from '../common/Icono';
-import { Globe, GraduationCap, Star, User } from 'lucide-react';
+import { Check, Globe, GraduationCap, Search, Star, User, Utensils, X } from 'lucide-react';
+import { LineaMacros } from '../dieta/SemanaDieta';
+import { OBJETIVOS_DIETA, formatoKcal, normalizar } from '../dieta/etiquetas';
 
+const CATEGORIAS = {
+  mis_dietas: { nombre: 'Mis dietas', icon: User, descripcion: 'Las que has creado o te hemos preparado' },
+  ...(ENTRENADORES ? { entrenador: { nombre: 'De mi entrenador', icon: GraduationCap, descripcion: 'Recomendadas por tu entrenador' } } : {}),
+  publicas: { nombre: 'Catálogo', icon: Globe, descripcion: 'Dietas completas de 7 días' },
+};
+
+const DIAS_NOMBRES = {
+  lunes: 'Lunes', martes: 'Martes', miercoles: 'Miércoles', jueves: 'Jueves', viernes: 'Viernes', sabado: 'Sábado', domingo: 'Domingo',
+};
 
 function SelectorDietaDia({ dia, onSeleccionar, onCerrar }) {
   const { user } = useAuth();
   const [categoriaActiva, setCategoriaActiva] = useState('mis_dietas');
-  const [dietas, setDietas] = useState([]);
+  const [listas, setListas] = useState({});
   const [dietaSeleccionada, setDietaSeleccionada] = useState(null);
-  const [cargando, setCargando] = useState(true);
+  const [texto, setTexto] = useState('');
 
-  const categorias = {
-    mis_dietas: { nombre: 'Mis Dietas', icon: User, descripcion: 'Dietas que has creado' },
-    ...(ENTRENADORES ? { entrenador: { nombre: 'De Mi Entrenador', icon: GraduationCap, descripcion: 'Recomendadas por tu entrenador' } } : {}),
-    publicas: { nombre: 'Públicas', icon: Globe, descripcion: 'Dietas de la comunidad' }
-  };
-
-  const diasNombres = {
-    lunes: 'Lunes',
-    martes: 'Martes',
-    miercoles: 'Miércoles',
-    jueves: 'Jueves',
-    viernes: 'Viernes',
-    sabado: 'Sábado',
-    domingo: 'Domingo'
-  };
-
+  const userId = user?.id;
   useEffect(() => {
-    cargarDietas();
-  }, [categoriaActiva]);
+    if (listas[categoriaActiva]) return undefined;
+    let vigente = true;
+    const peticion = categoriaActiva === 'publicas' || !userId
+      ? api.get('/custom/dietas/publicas').then(({ data }) => data?.dietas || [])
+      : api.get(`/usuario/mis-dietas/${userId}`).then(({ data }) => (
+        categoriaActiva === 'entrenador'
+          ? data?.dietasAsignadas || []
+          : [...(data?.dietasCreadas || []), ...(data?.dietasAsignadas || [])]
+      ));
+    peticion
+      .catch(() => [])
+      .then((dietas) => {
+        if (vigente) setListas((prev) => ({ ...prev, [categoriaActiva]: dietas }));
+      });
+    return () => {
+      vigente = false;
+    };
+  }, [categoriaActiva, userId, listas]);
 
-  const cargarDietas = async () => {
-    try {
-      setCargando(true);
-      if (categoriaActiva === 'publicas' || !user?.id) {
-        const { data } = await api.get('/custom/dietas/publicas');
-        setDietas(data.success ? data.dietas || [] : []);
-      } else {
-        const { data } = await api.get(`/usuario/mis-dietas/${user.id}`);
-        if (!data.success) setDietas([]);
-        else if (categoriaActiva === 'entrenador') setDietas(data.dietasAsignadas || []);
-        else setDietas([...(data.dietasCreadas || []), ...(data.dietasAsignadas || [])]);
-      }
-    } catch (error) {
-      console.error('Error cargando dietas:', error);
-      setDietas([]);
-    } finally {
-      setCargando(false);
-    }
-  };
+  const cargando = !listas[categoriaActiva];
+  const dietas = useMemo(() => {
+    const q = normalizar(texto.trim());
+    return (listas[categoriaActiva] || []).filter((d) => !q || normalizar(`${d.nombre} ${d.descripcion || ''}`).includes(q));
+  }, [listas, categoriaActiva, texto]);
 
-  const seleccionarDieta = (dieta) => {
-    setDietaSeleccionada(dieta);
-  };
-
-  const confirmarSeleccion = () => {
-    if (dietaSeleccionada) {
-      onSeleccionar(dietaSeleccionada);
-    }
+  const cambiarCategoria = (clave) => {
+    setCategoriaActiva(clave);
+    setTexto('');
   };
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-gradient-to-br from-gray-900 to-black max-w-5xl w-full max-h-[95vh] overflow-y-auto rounded-2xl border-2 border-uf-gold shadow-2xl">
-        
-        {/* HEADER */}
-        <div className="sticky top-0 bg-gradient-to-r from-uf-gold to-yellow-600 p-6 z-10">
-          <div className="flex items-start justify-between">
-            <div>
-              <h2 className="text-3xl font-anton font-bold text-black mb-2 uppercase">
-                Seleccionar Dieta para {diasNombres[dia]}
-              </h2>
-              <p className="text-gray-800 text-sm">
-                Elige una dieta para asignar a este día de la semana
-              </p>
-            </div>
-            <button
-              onClick={onCerrar}
-              className="bg-black/20 hover:bg-black/40 text-black rounded-full p-2 transition"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm">
+      <div
+        className="flex max-h-[95vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-uf-gold/60 bg-uf-darker shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-selector-dieta"
+      >
+        {/* CABECERA */}
+        <div className="flex items-start justify-between gap-4 border-b border-uf-line p-5 sm:p-6">
+          <div>
+            <span className="uf-eyebrow">Plan semanal</span>
+            <h2 id="titulo-selector-dieta" className="mt-2 font-anton text-2xl uppercase text-white sm:text-3xl">
+              Dieta para el <span className="uf-text-gold">{DIAS_NOMBRES[dia]?.toLowerCase()}</span>
+            </h2>
           </div>
+          <button type="button" onClick={onCerrar} className="rounded-full p-2 text-gray-400 transition hover:bg-white/10 hover:text-white" aria-label="Cerrar">
+            <X className="h-6 w-6" aria-hidden="true" />
+          </button>
         </div>
 
-        <div className="p-6">
-          
-          {/* TABS DE CATEGORÍAS */}
-          <div className="grid grid-cols-3 gap-2 mb-6">
-            {Object.entries(categorias).map(([key, cat]) => (
-              <button
-                key={key}
-                onClick={() => setCategoriaActiva(key)}
-                className={`p-4 rounded-xl border-2 transition ${
-                  categoriaActiva === key
-                    ? 'bg-uf-gold text-black border-uf-gold'
-                    : 'bg-gray-800 text-white border-gray-700 hover:border-gray-600'
-                }`}
-              >
-                <div className="text-3xl mb-2"><Icono de={cat.icon} className="w-6 h-6 inline-block" /></div>
-                <div className="font-bold text-sm">{cat.nombre}</div>
-                <div className={`text-xs mt-1 ${categoriaActiva === key ? 'text-gray-800' : 'text-gray-500'}`}>
-                  {cat.descripcion}
-                </div>
-              </button>
-            ))}
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6">
+          {/* CATEGORÍAS */}
+          <div className={`mb-4 grid gap-2 ${Object.keys(CATEGORIAS).length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+            {Object.entries(CATEGORIAS).map(([clave, cat]) => {
+              const activa = categoriaActiva === clave;
+              const IconoCat = cat.icon;
+              return (
+                <button
+                  key={clave}
+                  type="button"
+                  onClick={() => cambiarCategoria(clave)}
+                  aria-pressed={activa}
+                  className={`rounded-xl border p-3 text-left transition sm:p-4 ${
+                    activa ? 'border-uf-gold bg-uf-gold text-black' : 'border-uf-line bg-white/[0.03] text-white hover:border-uf-gold/60'
+                  }`}
+                >
+                  <IconoCat className="h-5 w-5" aria-hidden="true" />
+                  <div className="mt-2 text-sm font-bold">{cat.nombre}</div>
+                  <div className={`mt-0.5 hidden text-xs sm:block ${activa ? 'text-black/70' : 'text-gray-500'}`}>{cat.descripcion}</div>
+                </button>
+              );
+            })}
           </div>
+
+          <label className="relative mb-4 block">
+            <span className="sr-only">Buscar dieta</span>
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" aria-hidden="true" />
+            <input
+              type="search"
+              value={texto}
+              onChange={(e) => setTexto(e.target.value)}
+              placeholder="Buscar por nombre..."
+              className="w-full rounded-full border border-gray-700 bg-gray-900 py-2.5 pl-11 pr-4 text-sm text-white placeholder:text-gray-500 focus:border-uf-gold focus:outline-none"
+            />
+          </label>
 
           {/* LISTA DE DIETAS */}
           {cargando ? (
-            <div className="text-center py-12">
-              <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-uf-gold mx-auto mb-4"></div>
+            <div className="py-12 text-center" role="status">
+              <div className="mx-auto mb-4 h-14 w-14 animate-spin rounded-full border-b-4 border-t-4 border-uf-gold" />
               <p className="text-gray-400">Cargando dietas...</p>
             </div>
           ) : dietas.length > 0 ? (
-            <div className="space-y-3 mb-6">
-              {dietas.map((dieta) => (
-                <div
-                  key={dieta.id}
-                  onClick={() => seleccionarDieta(dieta)}
-                  className={`cursor-pointer bg-gray-800 rounded-xl p-4 border-2 transition ${
-                    dietaSeleccionada?.id === dieta.id
-                      ? 'border-uf-gold bg-gray-700'
-                      : 'border-gray-700 hover:border-gray-600'
-                  }`}
-                >
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        {dietaSeleccionada?.id === dieta.id && (
-                          <div className="w-6 h-6 bg-uf-gold rounded-full flex items-center justify-center">
-                            <svg className="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 20 20">
-                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                            </svg>
-                          </div>
-                        )}
-                        <h4 className="text-lg font-bold text-white">{dieta.nombre}</h4>
-                      </div>
-                      <p className="text-gray-400 text-sm mb-3">{dieta.descripcion}</p>
-                      
-                      <div className="flex items-center gap-4">
-                        {Number(dieta.totalValoraciones) > 0 && (
-                          <div className="flex items-center gap-2">
-                            <span className="text-uf-gold font-bold">{Number(dieta.valoracionPromedio).toFixed(1)}</span>
-                            <Star className="inline-block w-4 h-4 -mt-0.5 text-uf-gold fill-uf-gold" aria-hidden="true" />
-                            <span className="text-gray-500 text-sm">({dieta.totalValoraciones})</span>
-                          </div>
-                        )}
-                        <div className="text-gray-500 text-sm">
-                          {dieta.fechaCreacion && new Date(dieta.fechaCreacion).toLocaleDateString()}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* VISTA PREVIA DE MACROS */}
-                    <div className="ml-4 grid grid-cols-2 gap-2 text-sm">
-                      <div className="text-center bg-gray-900 rounded p-2">
-                        <div className="font-bold text-white">2500</div>
-                        <div className="text-gray-500 text-xs">kcal</div>
-                      </div>
-                      <div className="text-center bg-gray-900 rounded p-2">
-                        <div className="font-bold text-red-400">180g</div>
-                        <div className="text-gray-500 text-xs">P</div>
-                      </div>
-                      <div className="text-center bg-gray-900 rounded p-2">
-                        <div className="font-bold text-blue-400">280g</div>
-                        <div className="text-gray-500 text-xs">C</div>
-                      </div>
-                      <div className="text-center bg-gray-900 rounded p-2">
-                        <div className="font-bold text-yellow-400">80g</div>
-                        <div className="text-gray-500 text-xs">G</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ul className="space-y-2">
+              {dietas.map((dieta) => {
+                const elegida = dietaSeleccionada?.id === dieta.id;
+                const totales = {
+                  proteinas: dieta.proteinas_totales,
+                  carbohidratos: dieta.carbohidratos_totales,
+                  grasas: dieta.grasas_totales,
+                };
+                return (
+                  <li key={dieta.id}>
+                    <button
+                      type="button"
+                      onClick={() => setDietaSeleccionada(dieta)}
+                      aria-pressed={elegida}
+                      className={`flex w-full items-center gap-4 rounded-xl border p-4 text-left transition ${
+                        elegida ? 'border-uf-gold bg-uf-gold/[0.08]' : 'border-uf-line bg-white/[0.02] hover:border-gray-600'
+                      }`}
+                    >
+                      <span
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                          elegida ? 'border-uf-gold bg-uf-gold text-black' : 'border-gray-600'
+                        }`}
+                      >
+                        {elegida && <Check className="h-4 w-4" aria-hidden="true" />}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-bold text-white">{dieta.nombre}</span>
+                        <span className="mt-0.5 block text-xs text-gray-500">
+                          {[OBJETIVOS_DIETA[dieta.objetivo], dieta.platos ? `${dieta.platos} platos` : 'Sin platos'].filter(Boolean).join(' · ')}
+                          {Number(dieta.totalValoraciones) > 0 && (
+                            <span className="ml-2 inline-flex items-center gap-1 text-uf-gold">
+                              <Star className="h-3 w-3 fill-uf-gold" aria-hidden="true" />
+                              {Number(dieta.valoracionPromedio).toFixed(1)}
+                            </span>
+                          )}
+                        </span>
+                        <LineaMacros totales={totales} sinCalorias className="mt-1.5" />
+                      </span>
+                      <span className="shrink-0 text-right">
+                        <span className="block font-anton text-2xl text-uf-gold tabular-nums">{formatoKcal(dieta.calorias_totales)}</span>
+                        <span className="text-[11px] text-gray-500">kcal/día</span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           ) : (
-            <div className="text-center py-12 text-gray-500">
-              <svg className="w-20 h-20 mx-auto mb-4 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <p className="text-xl mb-2">No hay dietas disponibles</p>
+            <div className="py-12 text-center text-gray-500">
+              <Utensils className="mx-auto mb-4 h-14 w-14 opacity-40" aria-hidden="true" />
+              <p className="mb-2 text-lg text-gray-300">No hay dietas aquí</p>
               <p className="text-sm">
-                {categoriaActiva === 'mis_dietas' && 'Crea tu primera dieta personalizada'}
-                {categoriaActiva === 'entrenador' && 'Tu entrenador aún no te ha asignado dietas'}
-                {categoriaActiva === 'publicas' && 'No hay dietas públicas disponibles'}
+                {texto.trim() && 'Prueba con otra búsqueda.'}
+                {!texto.trim() && categoriaActiva === 'mis_dietas' && 'Pide tu plan a tu medida o copia una del catálogo.'}
+                {!texto.trim() && categoriaActiva === 'entrenador' && 'Tu entrenador aún no te ha asignado dietas.'}
+                {!texto.trim() && categoriaActiva === 'publicas' && 'No hay dietas públicas disponibles.'}
               </p>
             </div>
           )}
+        </div>
 
-          {/* BOTONES */}
-          <div className="flex gap-4">
-            <button
-              onClick={onCerrar}
-              className="flex-1 bg-gray-700 text-white font-bold py-3 rounded-lg hover:bg-gray-600 transition"
-            >
-              Cancelar
-            </button>
-            <button
-              onClick={confirmarSeleccion}
-              disabled={!dietaSeleccionada}
-              className="flex-1 bg-gradient-to-r from-uf-gold to-yellow-600 text-black font-bold py-3 rounded-lg hover:from-yellow-600 hover:to-uf-gold transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-              Asignar a {diasNombres[dia]}
-            </button>
-          </div>
+        {/* BOTONES */}
+        <div className="flex gap-3 border-t border-uf-line p-4 sm:p-5">
+          <button type="button" onClick={onCerrar} className="uf-btn uf-btn-ghost flex-1 justify-center">
+            Cancelar
+          </button>
+          <button
+            type="button"
+            onClick={() => dietaSeleccionada && onSeleccionar(dietaSeleccionada)}
+            disabled={!dietaSeleccionada}
+            className="uf-btn uf-btn-primary flex flex-1 items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Check className="h-5 w-5" aria-hidden="true" />
+            Asignar al {DIAS_NOMBRES[dia]?.toLowerCase()}
+          </button>
         </div>
       </div>
     </div>

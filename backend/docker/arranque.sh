@@ -28,12 +28,13 @@ composer run-script post-install-cmd
 php bin/console app:sincronizar-migraciones --no-interaction
 php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
 
-# Tareas puntuales, activadas con una variable en Render y retiradas después
-if [ "$REPARAR_DATOS" = "1" ]; then
-  php bin/console app:reparar-datos
-fi
+# Tareas puntuales, activadas con una variable en Render y retiradas después.
+# app:cargar-contenido ya incluye la reparación de datos (antes y después de cargar),
+# así que con CARGAR_CONTENIDO=1 no hace falta REPARAR_DATOS.
 if [ "$CARGAR_CONTENIDO" = "1" ]; then
   php bin/console app:cargar-contenido
+elif [ "$REPARAR_DATOS" = "1" ]; then
+  php bin/console app:reparar-datos
 fi
 
 chown -R www-data:www-data var

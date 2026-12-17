@@ -12,7 +12,7 @@ const MENSAJES = [
   { desde: 30000, texto: "Ya casi está. Gracias por la paciencia." },
 ];
 
-function PantallaCarga({ visible, titulo = "Accediendo a tu cuenta" }) {
+function PantallaCarga({ visible, titulo = "Accediendo a tu cuenta", mensajes = MENSAJES }) {
   const [transcurrido, setTranscurrido] = useState(0);
 
   useEffect(() => {
@@ -24,7 +24,7 @@ function PantallaCarga({ visible, titulo = "Accediendo a tu cuenta" }) {
   }, [visible]);
 
   if (!visible) return null;
-  const mensaje = [...MENSAJES].reverse().find((m) => transcurrido >= m.desde)?.texto;
+  const mensaje = [...mensajes].reverse().find((m) => transcurrido >= m.desde)?.texto;
 
   return (
     <div

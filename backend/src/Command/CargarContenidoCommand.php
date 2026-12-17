@@ -3,10 +3,13 @@
 namespace App\Command;
 
 use App\Entity\Usuario;
+use App\Service\GeneradorPlan;
+use App\Service\Nutricion;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -14,8 +17,13 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 /**
- * Carga el contenido inicial (datos/contenido_inicial.php): alimentos, ejercicios, platos,
- * y rutinas y dietas publicadas por la cuenta oficial "Ultimate Fitness".
+ * Carga el contenido de datos/contenido_inicial.php y datos/contenido_ampliado.php: alimentos, ejercicios,
+ * platos, y rutinas y dietas publicadas por la cuenta oficial "Ultimate Fitness". Además genera las dietas
+ * oficiales de 'dietas_generadas' (objetivo × calorías × estilo) eligiendo, con el mismo planificador que el
+ * plan personalizado, la semana de platos del catálogo que mejor se ajusta a cada combinación.
+ *
+ * Antes y después ejecuta app:reparar-datos, así los valores de los alimentos están corregidos al planificar
+ * y todos los totales quedan recalculados al terminar.
  *
  * Es idempotente: lo que ya existe (mismo nombre, sin distinguir mayúsculas ni tildes) se reutiliza
  * y no se duplica. Valida todo antes de escribir y lo guarda en una sola transacción.
@@ -35,6 +43,7 @@ class CargarContenidoCommand extends Command
         private Connection $conn,
         private EntityManagerInterface $em,
         private UserPasswordHasherInterface $hasher,
+        private GeneradorPlan $generador,
         #[Autowire('%kernel.project_dir%')] private string $raiz,
     ) {
         parent::__construct();
@@ -43,22 +52,33 @@ class CargarContenidoCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
-        $datos = require $this->raiz . '/datos/contenido_inicial.php';
+        $datos = $this->leerDatos();
 
         $oficial = $this->cuentaOficial();
         $io->text('Cuenta oficial: ' . self::EMAIL_OFICIAL . ' (id ' . $oficial . ')');
 
+        // Primero se reparan los datos que ya hay (alimentos duplicados o con valores fuera de criterio)
+        if ($this->reparar($output) !== Command::SUCCESS) {
+            return Command::FAILURE;
+        }
+
         try {
-            $this->conn->transactional(function () use ($datos, $oficial) {
+            $this->conn->transactional(function () use ($datos, $oficial, $io) {
                 $alimentos = $this->cargarAlimentos($datos['alimentos']);
                 $ejercicios = $this->cargarEjercicios($datos['ejercicios']);
                 $this->validar($datos, $alimentos, $ejercicios);
                 $platos = $this->cargarPlatos($datos['platos'], $alimentos);
                 $this->cargarRutinas($datos['rutinas'], $ejercicios, $oficial);
                 $this->cargarDietas($datos['dietas'], $platos, $oficial);
+                $this->generarDietas($datos['dietas_generadas'], $oficial, $io);
             });
         } catch (\RuntimeException $e) {
             $io->error($e->getMessage());
+            return Command::FAILURE;
+        }
+
+        // Y al final se recalculan todos los totales y se completan las dietas que estuvieran vacías
+        if ($this->reparar($output) !== Command::SUCCESS) {
             return Command::FAILURE;
         }
 
@@ -70,6 +90,24 @@ class CargarContenidoCommand extends Command
         $io->success('Contenido cargado.');
 
         return Command::SUCCESS;
+    }
+
+    /** Une los dos ficheros de contenido (el ampliado añade alimentos, platos y las dietas generadas) */
+    private function leerDatos(): array
+    {
+        $datos = require $this->raiz . '/datos/contenido_inicial.php';
+        $ampliado = is_file($this->raiz . '/datos/contenido_ampliado.php') ? require $this->raiz . '/datos/contenido_ampliado.php' : [];
+        foreach (['alimentos', 'ejercicios', 'platos', 'rutinas', 'dietas'] as $seccion) {
+            $datos[$seccion] = ($datos[$seccion] ?? []) + ($ampliado[$seccion] ?? []);
+        }
+        $datos['dietas_generadas'] = $ampliado['dietas_generadas'] ?? ['objetivos' => [], 'estilos' => []];
+
+        return $datos;
+    }
+
+    private function reparar(OutputInterface $output): int
+    {
+        return $this->getApplication()->find('app:reparar-datos')->run(new ArrayInput([]), $output);
     }
 
     /** Cuenta "Ultimate Fitness" con perfil público. Sin contraseña conocida: no se usa para iniciar sesión. */
@@ -106,7 +144,7 @@ class CargarContenidoCommand extends Command
                 continue;
             }
             $this->conn->insert('alimentos', [
-                'nombre' => $nombre, 'tipo_alimento' => $tipo, 'descripcion' => $desc,
+                'nombre' => $nombre, 'tipo_alimento' => Nutricion::categoria($tipo, $nombre), 'descripcion' => $desc,
                 'calorias' => $kcal, 'proteinas' => $p, 'carbohidratos' => $c, 'grasas' => $g, 'precio_kg' => $precio,
             ]);
             $this->contar('Alimentos', true);
@@ -162,7 +200,7 @@ class CargarContenidoCommand extends Command
         foreach ($datos['platos'] as $plato => $d) {
             foreach (array_keys($d[6]) as $ing) {
                 if (!isset($alimentos[self::norm($ing)])) {
-                    $faltan[] = "alimento «$ing» (plato «$plato»)";
+                    $faltan[] = "alimento «{$ing}» (plato «{$plato}»)";
                 }
             }
         }
@@ -170,7 +208,7 @@ class CargarContenidoCommand extends Command
             foreach ($r[4] as [, $ejs]) {
                 foreach ($ejs as [$ej]) {
                     if (!isset($ejercicios[self::norm($ej)])) {
-                        $faltan[] = "ejercicio «$ej» (rutina «$rutina»)";
+                        $faltan[] = "ejercicio «{$ej}» (rutina «{$rutina}»)";
                     }
                 }
             }
@@ -183,7 +221,7 @@ class CargarContenidoCommand extends Command
             foreach ($comidas as $lista) {
                 foreach ($lista as $p) {
                     if (!\in_array(self::norm($p), $platosConocidos, true)) {
-                        $faltan[] = "plato «$p» (dieta «$dieta»)";
+                        $faltan[] = "plato «{$p}» (dieta «{$dieta}»)";
                     }
                 }
             }
@@ -325,6 +363,78 @@ class CargarContenidoCommand extends Command
         }
     }
 
+    /**
+     * Dietas oficiales para cada objetivo, nivel de calorías y estilo de alimentación. Solo se publican
+     * las que con los platos del catálogo se quedan a menos de un 8 % de sus calorías.
+     */
+    private function generarDietas(array $spec, int $oficial, SymfonyStyle $io): void
+    {
+        $descartadas = [];
+        foreach ($spec['objetivos'] as $objetivo => [$nombreObjetivo, $niveles, $pctProteina, $textoObjetivo]) {
+            foreach ($niveles as $kcal) {
+                foreach ($spec['estilos'] as [$nombreEstilo, $alimentacion, $intolerancias, $textoEstilo]) {
+                    $nombre = sprintf('%s %s kcal · %s', $nombreObjetivo, number_format($kcal, 0, ',', '.'), $nombreEstilo);
+                    $ya = $this->conn->fetchOne(
+                        'SELECT id FROM dietas WHERE nombre = ? AND asignado_a_usuario_id = ? AND creador_id IS NULL',
+                        [$nombre, $oficial]
+                    );
+                    if ($ya) {
+                        $this->contar('Dietas generadas', false);
+                        continue;
+                    }
+
+                    $proteina = (int) round($kcal * $pctProteina / 4);
+                    try {
+                        $plan = $this->generador->planificarDieta($kcal, $proteina, [
+                            'alimentacion' => $alimentacion, 'intolerancias' => $intolerancias,
+                            'comidas' => $kcal < 1900 ? 4 : 5, 'objetivo' => $objetivo,
+                        ]);
+                    } catch (\RuntimeException) {
+                        $descartadas[] = "$nombre (sin platos suficientes)";
+                        continue;
+                    }
+
+                    $semana = 0.0;
+                    foreach ($plan['dias'] as $elegidos) {
+                        foreach ($elegidos as [$plato]) {
+                            $semana += (float) $plato->getCaloriasTotales();
+                        }
+                    }
+                    $media = $semana / 7;
+                    if (abs($media - $kcal) / $kcal > 0.08) {
+                        $descartadas[] = sprintf('%s (los platos suman %d kcal de media)', $nombre, round($media));
+                        continue;
+                    }
+
+                    $this->conn->insert('dietas', [
+                        'creador_id' => null, 'asignado_a_usuario_id' => $oficial, 'nombre' => $nombre,
+                        'descripcion' => trim("$textoObjetivo $textoEstilo " . self::PIE_DIETA),
+                        'es_publica' => 1, 'valoracion_promedio' => 0, 'total_valoraciones' => 0,
+                        'calorias_totales' => (int) round($media), 'fecha_creacion' => date('Y-m-d H:i:s'),
+                    ]);
+                    $dietaId = (int) $this->conn->lastInsertId();
+                    $orden = 1;
+                    foreach ($plan['dias'] as $dia => $elegidos) {
+                        foreach ($elegidos as [$plato, $comida, $nota]) {
+                            $this->conn->insert('dieta_platos', [
+                                'dieta_id' => $dietaId, 'plato_id' => $plato->getId(), 'dia_semana' => $dia,
+                                'tipo_comida' => $comida, 'orden' => $orden++,
+                                'notas' => $nota ? 'Extra para llegar a las calorías del plan' : null,
+                            ]);
+                        }
+                    }
+                    $this->contar('Dietas generadas', true);
+                }
+            }
+        }
+        if ($descartadas) {
+            $io->note("No se publican (no encajan bien con los platos actuales):\n- " . implode("\n- ", $descartadas));
+        }
+    }
+
+    private const PIE_DIETA = 'Cada plato lleva sus ingredientes pesados en crudo y sus macros calculados. '
+        . 'Es una guía orientativa: ajusta las raciones a tu hambre y a tu actividad.';
+
     private function contar(string $tipo, bool $creado): void
     {
         $this->resumen[$tipo][$creado ? 'creados' : 'existentes'] = ($this->resumen[$tipo][$creado ? 'creados' : 'existentes'] ?? 0) + 1;
@@ -333,8 +443,6 @@ class CargarContenidoCommand extends Command
     /** Minúsculas, sin tildes y sin espacios repetidos: "Jalón al Pecho" = "jalon al pecho" */
     public static function norm(string $texto): string
     {
-        $t = mb_strtolower(trim($texto), 'UTF-8');
-        $t = strtr($t, ['á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n', '×' => 'x']);
-        return preg_replace('/\s+/', ' ', $t);
+        return Nutricion::norm($texto);
     }
 }

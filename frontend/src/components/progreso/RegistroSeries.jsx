@@ -4,6 +4,7 @@
 // ============================================
 import { useEffect, useState } from 'react';
 import { Minus, Plus, Save, Trash2, Trophy, X } from 'lucide-react';
+import SugerenciaProxima from './SugerenciaProxima';
 import progresoService from '../../services/progresoService';
 import { mensajeError } from '../../services/socialService';
 import { useToast } from '../../context/ToastContext';
@@ -28,18 +29,27 @@ function RegistroSeries({ ejercicio, plan, entrenamientoId, onClose, onGuardado 
   const [series, setSeries] = useState([]);
   const [guardando, setGuardando] = useState(false);
 
-  // Series iniciales: las de la última sesión, o las que marca la rutina
+  // Series de la sugerencia del entrenador inteligente
+  const seriesSugeridas = (sug) =>
+    Array.from({ length: Math.min(Math.max(sug.series, 1), 10) }, () => ({ repeticiones: sug.repeticiones, peso: sug.peso ?? '' }));
+
+  // Series iniciales: lo que propone la sugerencia; si no hay, la última sesión o lo que marca la rutina
   const prepararSeries = (h) => {
+    if (h?.sugerencia && h.sugerencia.accion !== 'empezar') return seriesSugeridas(h.sugerencia);
     const ultima = h?.sesiones?.[0];
     if (ultima) return ultima.series.map((s) => ({ repeticiones: s.repeticiones, peso: s.peso ?? '' }));
     const n = Math.min(Math.max(parseInt(plan?.series, 10) || 3, 1), 10);
     return Array.from({ length: n }, () => ({ repeticiones: parseInt(plan?.repeticiones, 10) || 10, peso: '' }));
   };
+  const usarUltima = () => {
+    const ultima = historial?.sesiones?.[0];
+    if (ultima) setSeries(ultima.series.map((s) => ({ repeticiones: s.repeticiones, peso: s.peso ?? '' })));
+  };
 
   useEffect(() => {
     let vigente = true;
     progresoService
-      .historial(ejercicio.id)
+      .historial(ejercicio.id, plan)
       .then((h) => {
         if (!vigente) return;
         setHistorial(h);
@@ -78,7 +88,7 @@ function RegistroSeries({ ejercicio, plan, entrenamientoId, onClose, onGuardado 
     setGuardando(true);
     try {
       const anteriorRecord = historial?.record?.peso ?? 0;
-      const h = await progresoService.guardar({ ejercicioId: ejercicio.id, entrenamientoId, fecha, series: limpias });
+      const h = await progresoService.guardar({ ejercicioId: ejercicio.id, entrenamientoId, fecha, series: limpias, plan });
       setHistorial(h);
       const maxHoy = Math.max(0, ...limpias.map((s) => s.peso || 0));
       if (anteriorRecord > 0 && maxHoy > anteriorRecord) toast.success(`Nuevo récord en ${ejercicio.nombre}: ${kg(maxHoy)}`);
@@ -128,6 +138,15 @@ function RegistroSeries({ ejercicio, plan, entrenamientoId, onClose, onGuardado 
               <Dato titulo="1RM estimado" valor={kg(historial.mejor1rm)} detalle="mejor marca" />
               <Dato titulo="Sesiones" valor={sesiones.length} detalle="registradas" />
             </div>
+          )}
+
+          {/* Entrenador inteligente: qué hacer hoy según las últimas sesiones */}
+          {historial?.sugerencia && (
+            <SugerenciaProxima
+              sugerencia={historial.sugerencia}
+              onAplicar={historial.sugerencia.accion !== 'empezar' ? () => setSeries(seriesSugeridas(historial.sugerencia)) : undefined}
+              onUltima={sesiones.length > 0 && historial.sugerencia.accion !== 'empezar' ? usarUltima : undefined}
+            />
           )}
 
           {/* Formulario */}

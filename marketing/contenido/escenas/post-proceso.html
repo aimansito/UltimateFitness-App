@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Post: del registro de series a la foto del entreno</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Audiowide&family=Inter:wght@400;600;700;800&display=swap">
+<style>
+  /* Sistema de SOCIAL_POSTS.md: 1080x1350, fondo #0a0a0a, blobs tenues, Anton/Audiowide/Inter, dorado */
+  :root { --oro: #CC941A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; background: #0a0a0a; overflow: hidden; -webkit-font-smoothing: antialiased; }
+  .slide { position: relative; width: 1080px; height: 1350px; padding: 60px 64px 52px; display: flex; flex-direction: column; overflow: hidden; }
+  .blob { position: absolute; border-radius: 9999px; background: var(--oro); }
+  .cabecera { position: relative; display: flex; align-items: center; gap: 18px; }
+  .logo { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; align-self: flex-start; }
+  .eyebrow { font-family: 'Audiowide', sans-serif; font-size: 22px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--oro); align-self: center; }
+  h1 { position: relative; margin: 30px 0 10px; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 84px; line-height: 1; text-transform: uppercase; color: #fff; }
+  h1 em { font-style: normal; color: var(--oro); }
+  .intro { position: relative; font-family: 'Inter', sans-serif; font-size: 28px; line-height: 1.45; color: #c7c7c7; max-width: 880px; }
+
+  .pasos { position: relative; margin-top: 38px; display: flex; align-items: flex-start; justify-content: space-between; }
+  .paso { width: 276px; display: flex; flex-direction: column; align-items: center; }
+  .movil { position: relative; width: 276px; height: 500px; border-radius: 38px; border: 7px solid #1b1b1b; outline: 2px solid #333; overflow: hidden; background: #0a0a0a; box-shadow: 0 24px 70px rgba(0,0,0,0.7), 0 0 50px rgba(204,148,26,0.14); }
+  .movil img { position: absolute; left: 0; width: 100%; }
+  .movil.foto img { top: 0; height: 100%; object-fit: cover; }
+  .movil.destacado { outline-color: var(--oro); box-shadow: 0 24px 70px rgba(0,0,0,0.7), 0 0 70px rgba(204,148,26,0.32); }
+  .num { margin-top: 22px; font-family: 'Anton', sans-serif; font-size: 50px; line-height: 1; color: var(--oro); }
+  .paso h2 { margin-top: 8px; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 38px; line-height: 1.05; text-transform: uppercase; color: #fff; text-align: center; }
+  .paso p { margin-top: 10px; font-family: 'Inter', sans-serif; font-size: 22px; line-height: 1.4; color: #9a9a9a; text-align: center; }
+  .flecha { margin-top: 233px; flex-shrink: 0; }
+
+  .pie { position: relative; margin-top: auto; padding-top: 26px; border-top: 1px solid #232323; display: flex; align-items: center; justify-content: space-between; }
+  .pie strong { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 36px; text-transform: uppercase; color: #fff; }
+  .pie strong em { font-style: normal; color: var(--oro); }
+  .redes { display: flex; align-items: center; gap: 12px; }
+  .redes span { font-family: 'Inter', sans-serif; color: #c7c7c7; font-size: 24px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="blob" style="top:-240px;right:-220px;width:620px;height:620px;opacity:0.06"></div>
+    <div class="blob" style="bottom:-280px;left:-220px;width:560px;height:560px;opacity:0.04"></div>
+
+    <div class="cabecera">
+      <img class="logo" src="../assets/logo-small.png" alt="Ultimate Fitness">
+      <span class="eyebrow">Tu progreso, paso a paso</span>
+    </div>
+    <h1>De tus series<br>a tu <em>foto</em></h1>
+    <p class="intro">Apunta lo que levantas, mira cómo subes cada semana y compártelo al terminar.</p>
+
+    <div class="pasos">
+      <div class="paso">
+        <div class="movil"><img src="../assets/app/progreso.png" alt="" style="top:-20px"></div>
+        <div class="num">01</div>
+        <h2>Apunta<br>tus series</h2>
+        <p>Reps y peso de cada serie, en segundos.</p>
+      </div>
+
+      <svg class="flecha" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#CC941A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+
+      <div class="paso">
+        <div class="movil"><img src="../assets/app/progreso-grafica.png" alt="" style="top:-92px"></div>
+        <div class="num">02</div>
+        <h2>Mira tu<br>gráfica</h2>
+        <p>Tu evolución semana a semana y tu récord.</p>
+      </div>
+
+      <svg class="flecha" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#CC941A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+
+      <div class="paso">
+        <div class="movil foto destacado"><img src="../assets/app/historia.png" alt=""></div>
+        <div class="num">03</div>
+        <h2>Comparte<br>tu foto</h2>
+        <p>Tu entreno con tiempo, ejercicios y series.</p>
+      </div>
+    </div>
+
+    <div class="pie">
+      <strong>Gratis · <em>link en la bio</em></strong>
+      <div class="redes">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#CC941A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="#CC941A" stroke="none"/></svg>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#CC941A" aria-hidden="true"><path d="M14 3c0 2.8 2.2 5 5 5v3c-1.8 0-3.5-.6-5-1.6v6.1c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.3 0 .7 0 1 .1v3.1c-.3-.1-.7-.2-1-.2-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V3h3z"/></svg>
+        <span>@ultimatefitness.utf</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
