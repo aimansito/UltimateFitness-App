@@ -12,6 +12,12 @@ const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(file
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   plugins: [react()],
+  server: {
+    // Solo en desarrollo: transforma de antemano la portada y la navegación para que la primera carga no espere
+    warmup: {
+      clientFiles: ['./src/main.jsx', './src/App.jsx', './src/pages/public/Home.jsx', './src/components/layout/*.jsx'],
+    },
+  },
   build: {
     rollupOptions: {
       output: {
