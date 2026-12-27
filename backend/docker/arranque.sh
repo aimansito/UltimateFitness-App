@@ -28,14 +28,30 @@ composer run-script post-install-cmd
 php bin/console app:sincronizar-migraciones --no-interaction
 php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
 
+chown -R www-data:www-data var
+
 # Tareas puntuales, activadas con una variable en Render y retiradas después.
 # app:cargar-contenido ya incluye la reparación de datos (antes y después de cargar),
 # así que con CARGAR_CONTENIDO=1 no hace falta REPARAR_DATOS.
-if [ "$CARGAR_CONTENIDO" = "1" ]; then
-  php bin/console app:cargar-contenido
-elif [ "$REPARAR_DATOS" = "1" ]; then
-  php bin/console app:reparar-datos
+# Corren en segundo plano, con la web ya arrancada: si tardan o fallan, la nueva versión
+# se publica igual (antes bloqueaban el arranque y Render se quedaba con la versión vieja).
+# Son idempotentes, así que repetirlas en cada reinicio no duplica nada.
+if [ "$CARGAR_CONTENIDO" = "1" ] || [ "$REPARAR_DATOS" = "1" ]; then
+  (
+    sleep 5
+    if [ "$CARGAR_CONTENIDO" = "1" ]; then
+      tarea="app:cargar-contenido"
+    else
+      tarea="app:reparar-datos"
+    fi
+    echo "Tarea puntual: $tarea"
+    if php bin/console "$tarea" --no-interaction; then
+      echo "Tarea puntual terminada: $tarea"
+    else
+      echo "ERROR en la tarea puntual $tarea (la web sigue funcionando)"
+    fi
+    chown -R www-data:www-data var
+  ) &
 fi
 
-chown -R www-data:www-data var
 exec apache2-foreground

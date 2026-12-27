@@ -1,6 +1,7 @@
 // ============================================
-// WORKOUT - Entrenamiento funcional y calistenia
+// WORKOUT - Entrenamiento funcional y calistenia: rutinas para casa y la biblioteca de ejercicios
 // ============================================
+import SeccionRutinas from '../../components/rutina/SeccionRutinas';
 import BibliotecaEjercicios from '../../components/gym/BibliotecaEjercicios';
 
 const EJERCICIOS_MUESTRA = [
@@ -64,6 +65,7 @@ function Workout() {
       highlight="Exercises"
       subtitle="Rutinas de entrenamiento funcional y calistenia para entrenar donde quieras."
       ejerciciosMuestra={EJERCICIOS_MUESTRA}
+      intro={<SeccionRutinas lugarInicial="casa" volver={{ to: '/workout', texto: 'Volver a las rutinas' }} />}
     />
   );
 }

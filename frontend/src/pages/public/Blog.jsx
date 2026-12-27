@@ -4,9 +4,10 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 import BlogCard from '../../components/blog/BlogCard';
-import { Search, Filter, Loader, ChevronLeft, ChevronRight, Lock, Star, UserPlus } from 'lucide-react';
+import { Search, Filter, Loader, ChevronLeft, ChevronRight, Lock, Star } from 'lucide-react';
 import SEO from '../../components/common/SEO';
 import PageHeader from '../../components/common/PageHeader';
+import AvisoPlanGratis from '../../components/common/AvisoPlanGratis';
 
 function Blog() {
   const { isAuthenticated, accesoCompleto: isPremium } = useAuth();
@@ -16,7 +17,6 @@ function Blog() {
   const [pagination, setPagination] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [categoriaActual, setCategoriaActual] = useState('todas');
-  const [showRegistrationBanner, setShowRegistrationBanner] = useState(false);
 
   const categorias = [
     { value: 'todas', label: 'Todas', color: 'uf-gold', requiresPremium: false },
@@ -45,22 +45,20 @@ function Blog() {
 
       let url;
 
-      // Usuario NO autenticado - Usar endpoint público
+      // Sin cuenta: el endpoint público, con la misma búsqueda y las mismas categorías
       if (!isAuthenticated) {
-        url = `/public/blog/posts?page=${page}&limit=12`;
-        const response = await api.get(url);
+        const params = new URLSearchParams({ page, limit: 12 });
+        if (categoria !== 'todas') params.set('categoria', categoria);
+        if (search) params.set('q', search);
+        const response = await api.get(`/public/blog/posts?${params}`);
 
         if (response.data.success) {
           setPosts(response.data.posts);
-          setShowRegistrationBanner(true);
           setPagination(response.data.pagination || null);
         }
         setLoading(false);
         return;
       }
-
-      // Usuario autenticado
-      setShowRegistrationBanner(false);
 
       // Categoría Premium
       if (categoria === 'premium') {
@@ -146,28 +144,10 @@ function Blog() {
       />
       <div className="mx-auto max-w-7xl px-4 py-12">
 
-        {/* Banner de registro (solo para no autenticados) */}
-        {showRegistrationBanner && (
-          <div className="uf-card mb-10 border-uf-gold/40 p-8 text-center">
-            <UserPlus className="mx-auto mb-4 h-10 w-10 text-uf-gold" />
-            <h2 className="text-3xl font-bold text-white mb-3">
-              Regístrate para Acceder a Todo el Contenido
-            </h2>
-            <p className="text-gray-300 text-lg mb-6 max-w-2xl mx-auto">
-              Únete a nuestra comunidad y accede a cientos de artículos sobre fitness, nutrición y bienestar
-            </p>
-            <Link
-              to="/login"
-              className="uf-btn uf-btn-primary"
-            >
-              <UserPlus className="w-5 h-5" />
-              Registrarse Gratis
-            </Link>
-          </div>
-        )}
+        {/* Todo el blog se lee sin cuenta: solo una invitación suave al plan */}
+        <AvisoPlanGratis className="mb-10" />
 
-        {/* Buscador (solo para autenticados) */}
-        {isAuthenticated && (
+        {/* Buscador */}
           <div className="mb-8 max-w-2xl mx-auto">
             <form onSubmit={handleSearch} className="relative">
               <input
@@ -185,10 +165,8 @@ function Blog() {
               </button>
             </form>
           </div>
-        )}
 
-        {/* Filtros de categoría (solo para autenticados) */}
-        {isAuthenticated && (
+        {/* Filtros de categoría */}
           <div className="mb-8">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="w-5 h-5 text-uf-gold" />
@@ -224,7 +202,6 @@ function Blog() {
               })}
             </div>
           </div>
-        )}
 
         {/* Mensaje para usuarios gratuitos intentando ver premium */}
         {isAuthenticated && !isPremium && categoriaActual === 'premium' && (

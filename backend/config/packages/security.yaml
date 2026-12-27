@@ -65,6 +65,9 @@ security:
         - { path: ^/api/public, roles: PUBLIC_ACCESS }
         - { path: ^/api/custom/dietas/publicas, roles: PUBLIC_ACCESS }
         - { path: ^/api/custom/dietas/\d+/semana$, roles: PUBLIC_ACCESS, methods: [GET] }
+        # Rutinas: catálogo y semana completa visibles sin cuenta (el controlador filtra según quién mira)
+        - { path: ^/api/custom/rutinas/publicas$, roles: PUBLIC_ACCESS, methods: [GET] }
+        - { path: ^/api/custom/rutinas/\d+/semana$, roles: PUBLIC_ACCESS, methods: [GET] }
         - { path: ^/api/health$, roles: PUBLIC_ACCESS }
         - { path: ^/api/forgot-password$, roles: PUBLIC_ACCESS }
         - { path: ^/api/reset-password$, roles: PUBLIC_ACCESS }

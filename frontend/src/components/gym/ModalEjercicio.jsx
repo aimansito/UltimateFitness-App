@@ -71,6 +71,7 @@ function ModalEjercicio({ ejercicio, onClose, isPremium }) {
               </span>
             </div>
 
+            {ejercicio.totalValoraciones > 0 && (
             <div className="mb-6 flex items-center gap-2">
               <div className="flex items-center gap-0.5">
                 {[...Array(5)].map((_, i) => (
@@ -84,6 +85,7 @@ function ModalEjercicio({ ejercicio, onClose, isPremium }) {
               <span className="font-bold text-white">{ejercicio.valoracionPromedio || '0.00'}</span>
               <span className="text-sm text-uf-muted">({ejercicio.totalValoraciones || 0} valoraciones)</span>
             </div>
+            )}
 
             <h3 className="font-audiowide text-xs uppercase tracking-widest text-uf-gold">Descripción</h3>
             <p className="mt-2 leading-relaxed text-gray-300">

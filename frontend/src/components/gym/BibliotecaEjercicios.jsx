@@ -1,15 +1,18 @@
 // ============================================
 // BIBLIOTECA DE EJERCICIOS - Vista compartida por /gym y /workout
+// Se ve entera sin cuenta: la técnica de cada ejercicio también. `intro` va antes de la biblioteca
+// (en /gym y /workout, el catálogo de rutinas).
 // ============================================
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Lock, Sparkles, X, Zap } from 'lucide-react';
-import api from '../../services/api';
+import { ArrowRight, Sparkles, Zap } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useCatalogo } from '../../services/datosPublicos';
 import SEO from '../common/SEO';
 import PageHeader from '../common/PageHeader';
 import MuscleMap, { normalizarGrupo } from '../common/MuscleMap';
 import Reveal from '../common/Reveal';
+import AvisoPlanGratis from '../common/AvisoPlanGratis';
 import TarjetaEjercicio from './TarjetaEjercicio';
 import ModalEjercicio from './ModalEjercicio';
 import BarraFiltros from './BarraFiltros';
@@ -26,39 +29,20 @@ const GRUPOS_MUSCULARES = [
   { id: 'gluteos', nombre: 'Glúteos' },
 ];
 
-function BibliotecaEjercicios({ seo, eyebrow, title, highlight, subtitle, ejerciciosMuestra }) {
-  const { accesoCompleto: isPremium, isAuthenticated } = useAuth();
+function BibliotecaEjercicios({ seo, eyebrow, title, highlight, subtitle, ejerciciosMuestra, intro = null }) {
+  const { accesoCompleto, verTodo: isPremium, isAuthenticated } = useAuth();
   const [searchParams] = useSearchParams();
   const grupoInicial = GRUPOS_MUSCULARES.find((g) => g.id === normalizarGrupo(searchParams.get('grupo')))?.id || 'TODOS';
 
-  const [ejercicios, setEjercicios] = useState([]);
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState(null);
+  // Al momento con la última copia guardada; se actualiza cuando responde el servidor
+  const { datos: catalogo, cargando, error: errorCarga, recargar: cargarEjercicios } = useCatalogo('ejercicios');
+  // Sin conexión con la API y sin copia: se enseña la muestra para que la página no quede vacía
+  const usarMuestra = errorCarga && !isAuthenticated && ejerciciosMuestra?.length > 0;
+  const ejercicios = usarMuestra ? ejerciciosMuestra : catalogo;
+  const error = usarMuestra ? null : errorCarga;
   const [ejercicioSeleccionado, setEjercicioSeleccionado] = useState(null);
   const [musculoSeleccionado, setMusculoSeleccionado] = useState(grupoInicial);
   const [nivelSeleccionado, setNivelSeleccionado] = useState('');
-  const [pedirCuenta, setPedirCuenta] = useState(null);
-
-  const cargarEjercicios = async () => {
-    try {
-      setCargando(true);
-      setError(null);
-
-      const response = await api.get('/custom/ejercicios?limit=300');
-      setEjercicios(response.data?.ejercicios ?? []);
-    } catch (err) {
-      // Sin conexión con la API: se enseña la muestra para que la página no quede vacía
-      if (!isAuthenticated && ejerciciosMuestra?.length) setEjercicios(ejerciciosMuestra);
-      else setError(err.message);
-    } finally {
-      setCargando(false);
-    }
-  };
-
-  useEffect(() => {
-    cargarEjercicios();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthenticated]);
 
   const ejerciciosFiltrados = useMemo(
     () =>
@@ -80,27 +64,27 @@ function BibliotecaEjercicios({ seo, eyebrow, title, highlight, subtitle, ejerci
 
       <PageHeader eyebrow={eyebrow} title={title} highlight={highlight} subtitle={subtitle} />
 
-      <div className="container mx-auto px-4 py-12">
-        {/* Aviso de acceso */}
-        {!isAuthenticated && (
-          <div className="uf-card mx-auto mb-10 flex max-w-4xl flex-col items-center gap-5 border-uf-gold/40 p-6 text-center md:flex-row md:text-left">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-uf-gold text-black">
-              <Lock className="h-5 w-5" />
-            </span>
-            <div className="flex-1">
-              <h2 className="font-anton text-xl uppercase text-white">Explora todos los ejercicios</h2>
-              <p className="mt-1 text-sm text-uf-muted">
-                Crea tu cuenta gratis para ver la técnica de cada uno, guardarlos en favoritos y montar tu rutina.
-              </p>
-            </div>
-            <div className="flex shrink-0 gap-3">
-              <Link to="/register" className="uf-btn uf-btn-primary !px-5 !py-3">Registrarse gratis</Link>
-              <Link to="/login" className="uf-btn uf-btn-ghost !px-5 !py-3">Entrar</Link>
-            </div>
+      <div className="container mx-auto px-4 py-10 sm:py-12">
+        <AvisoPlanGratis
+          titulo="¿Prefieres una rutina hecha para ti?"
+          texto="Regístrate gratis y te preparamos tu rutina y tu dieta con tus días, tu nivel, dónde entrenas y tu objetivo."
+        />
+
+        {intro}
+
+        {intro && (
+          <div className="mb-6 mt-16">
+            <span className="uf-eyebrow">Biblioteca</span>
+            <h2 className="mt-3 font-anton text-3xl uppercase text-white md:text-4xl">
+              Todos los <span className="uf-text-gold">ejercicios</span>
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-uf-muted">
+              Por grupo muscular y nivel, con la zona trabajada marcada. Toca uno para ver cómo se hace.
+            </p>
           </div>
         )}
 
-        {isAuthenticated && !isPremium && (
+        {isAuthenticated && !accesoCompleto && (
           <div className="uf-card mx-auto mb-10 flex max-w-4xl flex-col items-center gap-4 border-uf-gold/40 p-5 text-center sm:flex-row sm:text-left">
             <Sparkles className="h-6 w-6 shrink-0 text-uf-gold" />
             <p className="flex-1 text-sm text-gray-300">
@@ -136,15 +120,17 @@ function BibliotecaEjercicios({ seo, eyebrow, title, highlight, subtitle, ejerci
         )}
 
         {cargando && (
-          <div className="flex flex-col items-center justify-center py-20" role="status">
-            <div className="mb-4 h-14 w-14 animate-spin rounded-full border-b-4 border-t-4 border-uf-gold" />
-            <p className="text-uf-muted">Cargando ejercicios...</p>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" role="status" aria-label="Cargando ejercicios">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="uf-card h-36 animate-pulse bg-white/[0.02]" />
+            ))}
           </div>
         )}
 
         {error && (
           <div className="py-20 text-center">
-            <p className="mb-4 text-xl text-red-400">No se pudieron cargar los ejercicios</p>
+            <p className="mb-2 text-xl text-red-400">No se pudieron cargar los ejercicios</p>
+            <p className="mb-4 text-sm text-uf-muted">El servidor puede tardar unos segundos en despertar.</p>
             <button type="button" onClick={cargarEjercicios} className="uf-btn uf-btn-primary">Reintentar</button>
           </div>
         )}
@@ -156,7 +142,7 @@ function BibliotecaEjercicios({ seo, eyebrow, title, highlight, subtitle, ejerci
                 key={ejercicio.id}
                 ejercicio={ejercicio}
                 isPremium={isPremium}
-                onClick={() => (isAuthenticated ? setEjercicioSeleccionado(ejercicio) : setPedirCuenta(ejercicio))}
+                onClick={() => setEjercicioSeleccionado(ejercicio)}
               />
             ))}
           </div>
@@ -188,39 +174,6 @@ function BibliotecaEjercicios({ seo, eyebrow, title, highlight, subtitle, ejerci
           </section>
         )}
       </div>
-
-      {pedirCuenta && (
-        <div
-          className="animate-fadeIn fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          onClick={() => setPedirCuenta(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="titulo-pedir-cuenta"
-        >
-          <div className="uf-card animate-scaleIn relative w-full max-w-md p-8 text-center" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              onClick={() => setPedirCuenta(null)}
-              aria-label="Cerrar"
-              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-uf-line text-gray-400 hover:border-uf-gold hover:text-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            <MuscleMap grupo={pedirCuenta.grupoMuscular} vista="ambas" className="mx-auto h-36" />
-            <h2 id="titulo-pedir-cuenta" className="mt-5 font-anton text-3xl uppercase text-white">{pedirCuenta.nombre}</h2>
-            <p className="mt-3 text-gray-300">
-              Crea tu cuenta gratis para ver la técnica de este ejercicio, guardarlo en favoritos y añadirlo a tu rutina.
-            </p>
-            <div className="mt-7 flex flex-col gap-3">
-              <Link to="/register" className="uf-btn uf-btn-primary w-full">
-                <Zap className="h-4 w-4" />
-                Crear cuenta gratis
-              </Link>
-              <Link to="/login" className="uf-btn uf-btn-ghost w-full">Ya tengo cuenta</Link>
-            </div>
-          </div>
-        </div>
-      )}
 
       {ejercicioSeleccionado && (
         <ModalEjercicio

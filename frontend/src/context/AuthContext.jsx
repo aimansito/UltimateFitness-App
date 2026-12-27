@@ -3,37 +3,36 @@ import { useNavigate } from "react-router-dom";
 import authService from "../services/authService";
 import api from "../services/api";
 import { PAGOS } from "../config/funciones";
+import { limpiarDatosGuardados, precargarCatalogos } from "../services/datosPublicos";
 
 export const AuthContext = createContext();
 
+// La sesión guardada se lee al crear el contexto: la web se pinta ya con la cuenta, sin pantalla de carga
+function usuarioGuardado() {
+  try {
+    const storedUser = authService.getUser();
+    return storedUser && authService.getToken() ? storedUser : null;
+  } catch (error) {
+    console.error("Error cargando usuario:", error);
+    return null;
+  }
+}
+
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(usuarioGuardado);
+  const loading = false;
   const navigate = useNavigate();
 
   // ================================
-  // CARGAR USUARIO AL INICIAR LA APP
+  // AL ABRIR LA WEB
   // ================================
   // Render (plan gratuito) apaga el servidor sin tráfico: se le da un toque al abrir la web
-  // para que, cuando la persona llegue al login, ya esté despierto.
+  // para que, cuando la persona llegue al login, ya esté despierto. Y, sin estorbar a la
+  // primera pantalla, se traen los catálogos (dietas, rutinas, ejercicios) para que se vean al momento.
   useEffect(() => {
     api.get("/health").catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    try {
-      const storedUser = authService.getUser();
-      const token = authService.getToken();
-
-      if (storedUser && token) {
-        setUser(storedUser);
-      }
-    } catch (error) {
-      console.error("Error cargando usuario:", error);
-      setUser(null);
-    } finally {
-      setLoading(false);
-    }
+    const cuando = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
+    cuando(() => precargarCatalogos());
   }, []);
 
   // ================================
@@ -61,6 +60,7 @@ export function AuthProvider({ children }) {
   // ================================
   const logout = () => {
     authService.logout();
+    limpiarDatosGuardados();
     setUser(null);
     navigate("/login");
   };
@@ -116,23 +116,15 @@ export function AuthProvider({ children }) {
     isPremium,
     // Acceso a todo el contenido: sin pagos activos basta con tener cuenta
     accesoCompleto: PAGOS ? isPremium : !!user,
+    // Ver el contenido (técnica y videos de ejercicios, posts, suplementos): sin pagos activos,
+    // todo el mundo, también sin cuenta. Lo que guarda cosas (copiar, favoritos) sigue pidiendo cuenta.
+    verTodo: PAGOS ? isPremium : true,
     isAdmin,
     isTrainer,
     isUser,
     hasRole,
     loading,
   };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="text-white text-xl">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-uf-gold mx-auto mb-4"></div>
-          Cargando...
-        </div>
-      </div>
-    );
-  }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

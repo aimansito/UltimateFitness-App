@@ -7,6 +7,7 @@ import { Globe, Plus, Sparkles, User, Utensils } from 'lucide-react';
 import { ENTRENADORES } from '../../config/funciones';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
+import { useCatalogo } from '../../services/datosPublicos';
 import CatalogoDietas, { TarjetaDieta } from '../../components/dieta/CatalogoDietas';
 
 const PESTANAS = [
@@ -41,9 +42,8 @@ function MisDietas() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [asignadas, setAsignadas] = useState([]);
   const [creadas, setCreadas] = useState([]);
-  const [publicas, setPublicas] = useState([]);
   const [cargandoMias, setCargandoMias] = useState(true);
-  const [cargandoPublicas, setCargandoPublicas] = useState(true);
+  const { datos: publicas, cargando: cargandoPublicas } = useCatalogo('dietas');
 
   // La pestaña vive en la URL (?tab=...), así funcionan los enlaces del menú
   const pedida = searchParams.get('tab');
@@ -60,10 +60,6 @@ function MisDietas() {
       })
       .catch(() => {})
       .finally(() => setCargandoMias(false));
-    api.get('/custom/dietas/publicas')
-      .then((r) => setPublicas(r.data?.dietas || []))
-      .catch(() => {})
-      .finally(() => setCargandoPublicas(false));
   }, [userId]);
 
   const cuenta = { asignadas: asignadas.length, creadas: creadas.length, publicas: publicas.length };

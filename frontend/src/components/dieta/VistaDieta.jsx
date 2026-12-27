@@ -3,10 +3,11 @@
 // acciones (copiar a mis dietas, compartir) y la semana completa día a día.
 // La usan la página pública (/dieta/:id) y la de Mis dietas (/mis-dietas/:id).
 // ============================================
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, BadgeCheck, CopyPlus, Share2, User, Users, UtensilsCrossed } from 'lucide-react';
 import api from '../../services/api';
+import { useDatosApi } from '../../services/datosPublicos';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import SEO from '../common/SEO';
@@ -40,19 +41,9 @@ export default function VistaDieta({ dietaId, volver }) {
   const { isAuthenticated } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
-  const [datos, setDatos] = useState(null);
-  const [error, setError] = useState(false);
+  // Al momento con la última copia guardada; se actualiza cuando responde el servidor
+  const { datos, error, recargar } = useDatosApi(`dieta:${dietaId}`, `/custom/dietas/${dietaId}/semana`);
   const [copiando, setCopiando] = useState(false);
-
-  useEffect(() => {
-    let vigente = true;
-    api.get(`/custom/dietas/${dietaId}/semana`)
-      .then((r) => vigente && setDatos(r.data))
-      .catch(() => vigente && setError(true));
-    return () => {
-      vigente = false;
-    };
-  }, [dietaId]);
 
   const copiar = async () => {
     setCopiando(true);
@@ -82,13 +73,21 @@ export default function VistaDieta({ dietaId, volver }) {
   };
 
   if (error) {
+    const noExiste = [403, 404].includes(error.response?.status);
     return (
       <div className="flex min-h-[70vh] items-center justify-center bg-uf-darker px-4">
         <div className="text-center">
           <UtensilsCrossed className="mx-auto h-14 w-14 text-gray-700" aria-hidden="true" />
-          <h1 className="mt-4 font-anton text-3xl uppercase text-white">Dieta no encontrada</h1>
-          <p className="mt-2 text-gray-400">No existe o es privada.</p>
-          <Link to={volver.to} className="uf-btn uf-btn-primary mt-6 inline-flex">{volver.texto}</Link>
+          <h1 className="mt-4 font-anton text-3xl uppercase text-white">{noExiste ? 'Dieta no encontrada' : 'No se pudo cargar'}</h1>
+          <p className="mt-2 text-gray-400">
+            {noExiste ? 'No existe o es privada.' : 'El servidor puede tardar unos segundos en despertar. Prueba otra vez.'}
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {!noExiste && (
+              <button type="button" onClick={recargar} className="uf-btn uf-btn-primary inline-flex">Reintentar</button>
+            )}
+            <Link to={volver.to} className={`uf-btn inline-flex ${noExiste ? 'uf-btn-primary' : 'uf-btn-ghost'}`}>{volver.texto}</Link>
+          </div>
         </div>
       </div>
     );

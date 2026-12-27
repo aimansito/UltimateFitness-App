@@ -1,301 +1,185 @@
-import { useState, useEffect } from 'react';
-import { ENTRENADORES } from "../../config/funciones";
+// ============================================
+// MIS ENTRENAMIENTOS - Las rutinas del usuario (creadas, copiadas, su plan a medida, las de su
+// entrenador) y el catálogo público. Cada rutina propia abre su seguimiento (/mis-entrenamientos/:id).
+// ============================================
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Award, Dumbbell, Globe, Plus, Sparkles, User } from 'lucide-react';
+import { ENTRENADORES, PAGOS } from '../../config/funciones';
 import { useAuth } from '../../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
-import {
-  Dumbbell,
-  Calendar,
-  Clock,
-  TrendingUp,
-  CheckCircle,
-  XCircle,
-  ChevronRight,
-  Activity,
-  Target,
-  Award,
-  Plus,
-  User,
-  UserCheck,
-  Eye
-} from 'lucide-react';
+import { useCatalogo } from '../../services/datosPublicos';
+import CatalogoRutinas, { TarjetaRutina } from '../../components/rutina/CatalogoRutinas';
+import { resumenDeDias } from '../../components/rutina/etiquetas';
+
+const PESTANAS = [
+  ...(ENTRENADORES ? [{ id: 'asignados', nombre: 'De mi entrenador', icono: User }] : []),
+  { id: 'creados', nombre: 'Mis rutinas', icono: Dumbbell },
+  { id: 'publicas', nombre: 'Catálogo', icono: Globe },
+];
+
+function Vacio({ titulo, texto, children }) {
+  return (
+    <div className="uf-card px-6 py-14 text-center">
+      <Dumbbell className="mx-auto h-10 w-10 text-gray-600" aria-hidden="true" />
+      <h3 className="mt-4 font-anton text-2xl uppercase text-white">{titulo}</h3>
+      <p className="mx-auto mt-2 max-w-md text-sm text-gray-400">{texto}</p>
+      {children && <div className="mt-6 flex flex-wrap justify-center gap-3">{children}</div>}
+    </div>
+  );
+}
+
+// La lista trae cada rutina con sus días completos: de ahí salen los mismos datos que en el catálogo
+const comoTarjeta = (e, autor) => ({
+  ...e,
+  nivel: e.nivelDificultad,
+  duracion: e.duracionMinutos,
+  ...resumenDeDias(e.dias),
+  autor,
+});
+
+function Rejilla({ rutinas, autor }) {
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {rutinas.map((e) => (
+        <TarjetaRutina key={e.id} rutina={comoTarjeta(e, autor(e))} to={`/mis-entrenamientos/${e.id}`} />
+      ))}
+    </div>
+  );
+}
 
 function MisEntrenamientos() {
-  const { user, accesoCompleto: isPremium } = useAuth();
-  const navigate = useNavigate();
-  const [entrenamientosCreados, setEntrenamientosCreados] = useState([]);
-  const [entrenamientosAsignados, setEntrenamientosAsignados] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedEntrenamiento, setSelectedEntrenamiento] = useState(null);
-  const [activeTab, setActiveTab] = useState(ENTRENADORES ? 'asignados' : 'creados'); // 'asignados' | 'creados'
+  const { user, accesoCompleto } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [creados, setCreados] = useState([]);
+  const [asignados, setAsignados] = useState([]);
+  const [cargandoMias, setCargandoMias] = useState(true);
+  const { datos: publicas, cargando: cargandoPublicas, error: errorPublicas, recargar } = useCatalogo('rutinas');
 
-  // ============================================
-  // CARGAR ENTRENAMIENTOS DEL USUARIO
-  // ============================================
+  // La pestaña vive en la URL (?tab=...), así se puede volver a ella desde una rutina del catálogo
+  const pedida = searchParams.get('tab');
+  const tab = PESTANAS.some((p) => p.id === pedida) ? pedida : 'creados';
+  const cambiarTab = (id) => setSearchParams(id === 'creados' ? {} : { tab: id }, { replace: true });
+
+  const userId = user?.id;
   useEffect(() => {
-    const fetchEntrenamientos = async () => {
-      try {
-        console.log('Cargando entrenamientos...');
+    if (!userId) return;
+    api.get('/custom/mis-entrenamientos')
+      .then((r) => {
+        setCreados(r.data?.creados || []);
+        setAsignados(r.data?.asignados || []);
+      })
+      .catch(() => {})
+      .finally(() => setCargandoMias(false));
+  }, [userId]);
 
-        // ✅ USAR api SERVICE QUE YA INCLUYE EL TOKEN AUTOMÁTICAMENTE
-        const response = await api.get('/custom/mis-entrenamientos');
+  const cuenta = useMemo(
+    () => ({ asignados: asignados.length, creados: creados.length, publicas: publicas.length }),
+    [asignados, creados, publicas]
+  );
 
-        if (response.data.success) {
-          console.log('Entrenamientos cargados:', response.data);
-          setEntrenamientosCreados(response.data.creados);
-          setEntrenamientosAsignados(response.data.asignados);
-
-          // Si no tiene asignados pero sí creados, mostrar creados por defecto
-          if (response.data.asignados.length === 0 && response.data.creados.length > 0) {
-            setActiveTab('creados');
-          }
-        }
-      } catch (error) {
-        console.error('Error al cargar entrenamientos:', error);
-        if (error.response?.status === 401) {
-          console.error('Token inválido o expirado');
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    if (user) {
-      fetchEntrenamientos();
-    }
-  }, [user]);
-
-  const marcarCompletado = async (id) => {
-    // TODO: Implementar lógica de completado real en backend
-    // Por ahora solo actualizamos estado local
-    const toggleCompletion = (list) => list.map(e => e.id === id ? { ...e, completado: !e.completado } : e);
-
-    setEntrenamientosAsignados(prev => toggleCompletion(prev));
-    setEntrenamientosCreados(prev => toggleCompletion(prev));
-  };
-
-  const getNivelColor = (nivel) => {
-    switch (nivel) {
-      case 'principiante':
-        return 'bg-green-500/20 text-green-400 border-green-500';
-      case 'intermedio':
-        return 'bg-yellow-500/20 text-yellow-400 border-yellow-500';
-      case 'avanzado':
-        return 'bg-red-500/20 text-red-400 border-red-500';
-      default:
-        return 'bg-gray-500/20 text-gray-400 border-gray-500';
-    }
-  };
-
-  const getTipoIcon = (tipo) => {
-    switch (tipo) {
-      case 'fuerza':
-        return <Dumbbell className="w-5 h-5" />;
-      case 'cardio':
-        return <Activity className="w-5 h-5" />;
-      case 'flexibilidad':
-        return <Target className="w-5 h-5" />;
-      default:
-        return <Dumbbell className="w-5 h-5" />;
-    }
-  };
-
-  if (!isPremium) {
+  if (PAGOS && !accesoCompleto) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-uf-darker via-gray-900 to-black py-12 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="bg-gradient-to-br from-gray-800 to-gray-900 p-12 rounded-lg shadow-2xl border border-gray-700">
-            <Award className="w-20 h-20 text-uf-gold mx-auto mb-6" />
-
-            <h1 className="text-3xl font-bold text-white mb-4">
-              Función Premium
-            </h1>
-
-            <p className="text-gray-300 mb-8 text-lg">
-              Los entrenamientos personalizados están disponibles solo para usuarios Premium.
-            </p>
-
-            <a
-              href="/upgrade-premium"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-uf-gold to-yellow-600 text-black font-bold px-8 py-4 rounded-lg uppercase tracking-wider hover:from-yellow-600 hover:to-uf-gold transition-all duration-300 transform hover:scale-105"
-            >
-              <Award className="w-5 h-5" />
-              Ver Planes Premium
-            </a>
+      <div className="min-h-screen bg-uf-darker px-4 py-12">
+        <div className="uf-card mx-auto max-w-2xl p-10 text-center">
+          <Award className="mx-auto h-16 w-16 text-uf-gold" aria-hidden="true" />
+          <h1 className="mt-5 font-anton text-3xl uppercase text-white">Función Premium</h1>
+          <p className="mt-3 text-gray-300">Guardar y seguir tus rutinas está incluido en Premium. El catálogo de rutinas se puede ver gratis.</p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link to="/upgrade-premium" className="uf-btn uf-btn-primary inline-flex">Ver Premium</Link>
+            <Link to="/gym" className="uf-btn uf-btn-ghost inline-flex">Ver el catálogo</Link>
           </div>
         </div>
       </div>
     );
   }
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-uf-darker via-gray-900 to-black py-12 px-4 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-uf-gold mx-auto mb-4"></div>
-          <p className="text-white text-xl">Cargando entrenamientos...</p>
-        </div>
-      </div>
-    );
-  }
-
-  const entrenamientosMostrados = activeTab === 'asignados' ? entrenamientosAsignados : entrenamientosCreados;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-uf-darker via-gray-900 to-black py-12 px-4">
-      <div className="max-w-6xl mx-auto">
-
-        {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+    <div className="min-h-screen bg-uf-darker">
+      <div className="container mx-auto px-4 py-10 sm:py-12">
+        <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-              <Dumbbell className="w-8 h-8 text-uf-gold" />
-              Mis Entrenamientos
+            <span className="uf-eyebrow">Entrenamiento</span>
+            <h1 className="mt-3 font-anton text-4xl uppercase text-white md:text-5xl">
+              Mis <span className="uf-text-gold">entrenamientos</span>
             </h1>
-            <p className="text-gray-400 mt-1">{ENTRENADORES ? "Gestiona tus rutinas y entrenamientos asignados" : "Gestiona tus rutinas"}</p>
+            <p className="mt-2 max-w-xl text-sm text-gray-400">
+              Cada rutina con su semana, sus ejercicios, sus series y sus descansos. Ábrela para entrenar y apuntar tu progreso.
+            </p>
           </div>
-          <button
-            onClick={() => navigate('/crear-entrenamiento')}
-            className="bg-uf-gold text-black px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-yellow-500 transition-all"
-          >
-            <Plus className="w-5 h-5" />
-            Crear Nueva Rutina
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/mi-plan-automatico" className="uf-btn uf-btn-primary inline-flex items-center gap-2">
+              <Sparkles className="h-4 w-4" aria-hidden="true" /> Plan a tu medida
+            </Link>
+            <Link to="/crear-entrenamiento" className="uf-btn uf-btn-ghost inline-flex items-center gap-2">
+              <Plus className="h-4 w-4" aria-hidden="true" /> Crear rutina
+            </Link>
+          </div>
+        </header>
+
+        <div className="mt-8 flex gap-2 overflow-x-auto border-b border-uf-line" role="tablist" aria-label="Tipos de rutinas">
+          {PESTANAS.map(({ id, nombre, icono }) => {
+            const Icono = icono;
+            const activa = tab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={activa}
+                onClick={() => cambiarTab(id)}
+                className={`-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-bold uppercase tracking-wider transition ${
+                  activa ? 'border-uf-gold text-white' : 'border-transparent text-gray-500 hover:text-gray-300'
+                }`}
+              >
+                <Icono className="h-4 w-4" aria-hidden="true" />
+                {nombre}
+                <span className={`rounded-full px-2 py-0.5 text-[11px] tabular-nums ${activa ? 'bg-uf-gold text-black' : 'bg-white/5 text-gray-400'}`}>
+                  {cuenta[id]}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Tabs */}
-        <div className="flex gap-4 mb-6 border-b border-gray-700 pb-1">
-          {ENTRENADORES && (
-          <button
-            onClick={() => setActiveTab('asignados')}
-            className={`pb-3 px-4 font-bold flex items-center gap-2 transition-all ${activeTab === 'asignados'
-              ? 'text-uf-gold border-b-2 border-uf-gold'
-              : 'text-gray-400 hover:text-white'
-              }`}
-          >
-            <UserCheck className="w-5 h-5" />
-            Asignados por Entrenador
-            <span className="bg-gray-800 text-xs px-2 py-0.5 rounded-full ml-1 text-gray-300">
-              {entrenamientosAsignados.length}
-            </span>
-          </button>
-          )}
-          <button
-            onClick={() => setActiveTab('creados')}
-            className={`pb-3 px-4 font-bold flex items-center gap-2 transition-all ${activeTab === 'creados'
-              ? 'text-uf-gold border-b-2 border-uf-gold'
-              : 'text-gray-400 hover:text-white'
-              }`}
-          >
-            <User className="w-5 h-5" />
-            Mis Rutinas Creadas
-            <span className="bg-gray-800 text-xs px-2 py-0.5 rounded-full ml-1 text-gray-300">
-              {entrenamientosCreados.length}
-            </span>
-          </button>
-        </div>
-
-        {/* Contenido */}
-        <div className="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-lg shadow-2xl border border-gray-700">
-
-          {/* Lista de entrenamientos */}
-          {entrenamientosMostrados.length === 0 ? (
-            <div className="text-center py-12">
-              <Dumbbell className="w-16 h-16 text-gray-600 mx-auto mb-4" />
-              <p className="text-gray-400 text-lg">
-                {activeTab === 'asignados'
-                  ? 'No tienes entrenamientos asignados por tu entrenador.'
-                  : 'No has creado ninguna rutina personalizada todavía.'}
-              </p>
-              {activeTab === 'creados' && (
-                <button
-                  onClick={() => navigate('/crear-entrenamiento')}
-                  className="mt-4 text-uf-gold hover:underline font-bold"
-                >
-                  ¡Crea tu primera rutina ahora!
-                </button>
-              )}
+        <div className="mt-6" role="tabpanel">
+          {tab === 'publicas' ? (
+            <CatalogoRutinas
+              rutinas={publicas}
+              cargando={cargandoPublicas}
+              error={errorPublicas}
+              onReintentar={recargar}
+              enlace={(id) => `/rutina/${id}`}
+              estadoEnlace={{ volver: { to: '/mis-entrenamientos?tab=publicas', texto: 'Volver al catálogo' } }}
+            />
+          ) : cargandoMias ? (
+            <div className="flex justify-center py-20" role="status">
+              <div className="h-14 w-14 animate-spin rounded-full border-b-4 border-t-4 border-uf-gold" />
+              <span className="sr-only">Cargando rutinas</span>
             </div>
+          ) : tab === 'asignados' ? (
+            asignados.length ? (
+              <Rejilla
+                rutinas={asignados}
+                autor={(e) => ({ tipo: 'entrenador', nombre: [e.creador?.nombre, e.creador?.apellidos].filter(Boolean).join(' ') })}
+              />
+            ) : (
+              <Vacio titulo="Sin rutinas de tu entrenador" texto="Cuando tu entrenador te asigne una rutina aparecerá aquí." />
+            )
+          ) : creados.length ? (
+            <Rejilla rutinas={creados} autor={() => ({ tipo: 'propia' })} />
           ) : (
-            <div className="space-y-4">
-              {entrenamientosMostrados.map((entrenamiento) => (
-                <div
-                  key={entrenamiento.id}
-                  className={`bg-gradient-to-r from-gray-900 to-gray-800 border-2 rounded-lg p-6 transition-all duration-300 hover:shadow-xl ${entrenamiento.completado
-                    ? 'border-green-700 bg-green-900/10'
-                    : 'border-gray-700 hover:border-uf-gold'
-                    }`}
-                >
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 bg-uf-gold/20 rounded-lg">
-                          {getTipoIcon(entrenamiento.tipo)}
-                        </div>
-                        <div>
-                          <h3 className="text-xl font-bold text-white">
-                            {entrenamiento.nombre}
-                          </h3>
-                          <p className="text-gray-400 text-sm">
-                            {entrenamiento.descripcion}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap gap-3 mt-4">
-                        <span className={`px-3 py-1 rounded-full text-xs font-bold border ${getNivelColor(entrenamiento.nivelDificultad)}`}>
-                          {entrenamiento.nivelDificultad?.toUpperCase()}
-                        </span>
-                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500">
-                          <Clock className="w-3 h-3 inline mr-1" />
-                          {entrenamiento.duracionMinutos} min
-                        </span>
-                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-400 border border-purple-500">
-                          <Calendar className="w-3 h-3 inline mr-1" />
-                          {new Date(entrenamiento.fechaCreacion).toLocaleDateString('es-ES')}
-                        </span>
-                        {ENTRENADORES && entrenamiento.creador && (
-                          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-500/20 text-orange-400 border border-orange-500">
-                            <UserCheck className="w-3 h-3 inline mr-1" />
-                            Entrenador: {entrenamiento.creador.nombre}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col gap-2 ml-4">
-                      <button
-                        onClick={() => navigate(`/mis-entrenamientos/${entrenamiento.id}`)}
-                        className="p-2 bg-uf-gold text-black rounded-lg hover:bg-yellow-500 transition-all flex items-center justify-center gap-2 font-bold text-sm min-w-[100px]"
-                        title="Ver Rutina Completa"
-                      >
-                        <Eye className="w-4 h-4" />
-                        Ver
-                      </button>
-
-                      <button
-                        onClick={() => marcarCompletado(entrenamiento.id)}
-                        className={`p-2 rounded-lg transition-all flex items-center justify-center ${entrenamiento.completado
-                          ? 'bg-green-700 hover:bg-green-600'
-                          : 'bg-gray-700 hover:bg-gray-600'
-                          }`}
-                        title={entrenamiento.completado ? "Marcar como pendiente" : "Marcar como completado"}
-                      >
-                        {entrenamiento.completado ? (
-                          <CheckCircle className="w-5 h-5 text-white" />
-                        ) : (
-                          <XCircle className="w-5 h-5 text-gray-400" />
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <Vacio
+              titulo="Aún no tienes rutinas"
+              texto="Pide tu plan a tu medida con tus días, tu nivel y dónde entrenas, copia una del catálogo o crea la tuya desde cero."
+            >
+              <Link to="/mi-plan-automatico" className="uf-btn uf-btn-primary inline-flex">Plan a tu medida</Link>
+              <button type="button" onClick={() => cambiarTab('publicas')} className="uf-btn uf-btn-ghost inline-flex">Ver el catálogo</button>
+            </Vacio>
           )}
         </div>
       </div>
-    </div >
+    </div>
   );
 }
 

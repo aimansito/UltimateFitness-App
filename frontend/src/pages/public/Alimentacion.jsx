@@ -1,14 +1,12 @@
 // ============================================
 // ALIMENTACIÓN - Catálogo de dietas completas (7 días, platos e ingredientes con sus macros)
 // ============================================
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, FlaskConical, Gift, Lock } from 'lucide-react';
+import { FlaskConical, Lock } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import api from '../../services/api';
+import { useCatalogo } from '../../services/datosPublicos';
 import SEO from '../../components/common/SEO';
 import PageHeader from '../../components/common/PageHeader';
-import Reveal from '../../components/common/Reveal';
+import AvisoPlanGratis from '../../components/common/AvisoPlanGratis';
 import CatalogoDietas from '../../components/dieta/CatalogoDietas';
 
 const SUPLEMENTOS = [
@@ -18,16 +16,9 @@ const SUPLEMENTOS = [
 ];
 
 function Alimentacion() {
-  const { accesoCompleto: isPremium, isAuthenticated } = useAuth();
-  const [dietas, setDietas] = useState([]);
-  const [cargando, setCargando] = useState(true);
-
-  useEffect(() => {
-    api.get('/custom/dietas/publicas')
-      .then((r) => setDietas(r.data?.dietas || []))
-      .catch(() => setDietas([]))
-      .finally(() => setCargando(false));
-  }, []);
+  const { verTodo } = useAuth();
+  // Al momento con la última copia guardada; se actualiza cuando responde el servidor
+  const { datos: dietas, cargando } = useCatalogo('dietas');
 
   return (
     <div className="min-h-screen bg-uf-darker">
@@ -45,27 +36,7 @@ function Alimentacion() {
       />
 
       <div className="container mx-auto px-4 py-10 sm:py-12">
-        {!isAuthenticated && (
-          <Reveal className="mb-8">
-            <Link
-              to="/register"
-              className="group flex flex-col gap-3 rounded-2xl border border-uf-gold/50 bg-uf-gold/[0.07] p-5 transition hover:bg-uf-gold/[0.12] sm:flex-row sm:items-center sm:p-6"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-uf-gold text-black">
-                <Gift className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="flex-1">
-                <span className="block font-anton text-xl uppercase text-white">¿Prefieres una dieta hecha para ti?</span>
-                <span className="mt-1 block text-sm text-gray-300">
-                  Regístrate gratis y te preparamos tu dieta y tu rutina con tu peso, tu altura, tu día a día y tu objetivo.
-                </span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-uf-gold">
-                Quiero mi plan <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
-              </span>
-            </Link>
-          </Reveal>
-        )}
+        <AvisoPlanGratis titulo="¿Prefieres una dieta hecha para ti?" />
 
         <section className="mb-20" aria-labelledby="catalogo-dietas">
           <div className="mb-6">
@@ -88,7 +59,7 @@ function Alimentacion() {
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {SUPLEMENTOS.map((suplemento) => {
-              const bloqueado = suplemento.premium && !isPremium;
+              const bloqueado = suplemento.premium && !verTodo;
               return (
                 <div key={suplemento.nombre} className="uf-card flex items-start gap-4 p-6">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-uf-gold/30 bg-uf-gold/10 text-uf-gold">

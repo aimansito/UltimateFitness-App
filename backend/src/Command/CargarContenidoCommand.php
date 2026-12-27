@@ -71,6 +71,7 @@ class CargarContenidoCommand extends Command
                 $this->cargarRutinas($datos['rutinas'], $ejercicios, $oficial);
                 $this->cargarDietas($datos['dietas'], $platos, $oficial);
                 $this->generarDietas($datos['dietas_generadas'], $oficial, $io);
+                $this->generarRutinas($datos['rutinas_generadas'], $oficial);
             });
         } catch (\RuntimeException $e) {
             $io->error($e->getMessage());
@@ -101,6 +102,7 @@ class CargarContenidoCommand extends Command
             $datos[$seccion] = ($datos[$seccion] ?? []) + ($ampliado[$seccion] ?? []);
         }
         $datos['dietas_generadas'] = $ampliado['dietas_generadas'] ?? ['objetivos' => [], 'estilos' => []];
+        $datos['rutinas_generadas'] = $ampliado['rutinas_generadas'] ?? ['objetivos' => [], 'lugares' => [], 'enfoques' => []];
 
         return $datos;
     }
@@ -434,6 +436,100 @@ class CargarContenidoCommand extends Command
 
     private const PIE_DIETA = 'Cada plato lleva sus ingredientes pesados en crudo y sus macros calculados. '
         . 'Es una guía orientativa: ajusta las raciones a tu hambre y a tu actividad.';
+
+    /**
+     * Rutinas oficiales para cada lugar, objetivo, número de días y nivel (y unas variantes con más volumen
+     * de pierna o de torso). El reparto y los ejercicios los elige el mismo planificador que el plan
+     * personalizado. Una rutina ya existe si coincide el nombre y el nivel.
+     */
+    private function generarRutinas(array $spec, int $oficial): void
+    {
+        $combos = [];
+        foreach ($spec['lugares'] ?? [] as $lugar => [, , $objetivos, $listaDias, $niveles]) {
+            foreach ($objetivos as $objetivo) {
+                foreach ($listaDias as $dias) {
+                    foreach (array_keys($niveles) as $nivel) {
+                        // Seis días seguidos no es una buena forma de empezar
+                        if ($dias === 6 && $nivel === 'principiante') {
+                            continue;
+                        }
+                        $combos[] = [$lugar, $objetivo, 'equilibrado', $dias, $nivel];
+                    }
+                }
+            }
+        }
+        foreach ($spec['enfoques'] ?? [] as [$lugar, $objetivo, $enfoque, $listaDias, $nivel]) {
+            foreach ($listaDias as $dias) {
+                $combos[] = [$lugar, $objetivo, $enfoque, $dias, $nivel];
+            }
+        }
+
+        $vistos = [];
+        foreach ($combos as [$lugar, $objetivo, $enfoque, $dias, $nivel]) {
+            [$sufijoLugar, $textoLugar, , , $niveles] = $spec['lugares'][$lugar];
+            [$nombreObjetivo, $textoObjetivo] = $spec['objetivos'][$objetivo];
+            $minutos = $niveles[$nivel];
+
+            $plan = $this->generador->planificarRutina([
+                'dias' => $dias, 'nivel' => $nivel, 'objetivo' => $objetivo, 'lugar' => $lugar,
+                'minutos' => $minutos, 'enfoque' => $enfoque,
+            ]);
+            // "Fullbody 3 días", "Torso / Pierna / Fullbody" → siempre con los días al final
+            $reparto = preg_replace('/\s+\d+\s+días$/u', '', $plan['nombre']) . " $dias días";
+            $nombre = trim("$nombreObjetivo $sufijoLugar") . " · $reparto";
+
+            $clave = "$nombre|$nivel";
+            if (isset($vistos[$clave])) {
+                continue; // El enfoque eligió el mismo reparto que la versión equilibrada
+            }
+            $vistos[$clave] = true;
+
+            $ya = $this->conn->fetchOne(
+                'SELECT id FROM entrenamientos WHERE nombre = ? AND nivel_dificultad = ? AND creador_usuario_id = ?',
+                [$nombre, $nivel, $oficial]
+            );
+            if ($ya) {
+                $this->contar('Rutinas generadas', false);
+                continue;
+            }
+
+            $diasEntreno = array_keys(array_filter($plan['dias'], fn ($d) => !$d['descanso']));
+            $nombresDias = array_map(fn ($n) => self::NOMBRE_DIA[$n], $diasEntreno);
+            $ultimo = array_pop($nombresDias);
+            $listaDias = $nombresDias ? implode(', ', $nombresDias) . " y $ultimo" : $ultimo;
+            $descripcion = sprintf(
+                '%s Nivel %s: %d días por semana (%s), sesiones de unos %d minutos. %s',
+                $textoLugar, $nivel, $dias, $listaDias, $plan['duracion'], $textoObjetivo
+            );
+
+            $this->conn->insert('entrenamientos', [
+                'creador_id' => null, 'creador_usuario_id' => $oficial, 'asignado_ausuario_id' => null,
+                'nombre' => $nombre, 'descripcion' => $descripcion, 'tipo' => $lugar === 'gym' ? 'gym' : 'casa',
+                'duracion_minutos' => $plan['duracion'], 'nivel_dificultad' => $nivel, 'es_publico' => 1,
+                'valoracion_promedio' => 0, 'total_valoraciones' => 0, 'fecha_creacion' => date('Y-m-d H:i:s'),
+            ]);
+            $rutinaId = (int) $this->conn->lastInsertId();
+
+            foreach ($plan['dias'] as $dia => ['concepto' => $concepto, 'descanso' => $descansa, 'ejercicios' => $ejercicios]) {
+                $this->conn->insert('dias_entrenamiento', [
+                    'entrenamiento_id' => $rutinaId, 'dia_semana' => $dia, 'concepto' => $concepto,
+                    'es_descanso' => $descansa ? 1 : 0, 'orden' => $dia,
+                ]);
+                $diaId = (int) $this->conn->lastInsertId();
+                $orden = 1;
+                foreach ($ejercicios as [$ejercicio, $series, $reps, $descanso, $nota]) {
+                    $this->conn->insert('dias_ejercicios', [
+                        'dia_entrenamiento_id' => $diaId, 'ejercicio_id' => $ejercicio->getId(),
+                        'series' => $series, 'repeticiones' => $reps, 'descanso_segundos' => $descanso,
+                        'notas' => $nota, 'orden' => $orden++,
+                    ]);
+                }
+            }
+            $this->contar('Rutinas generadas', true);
+        }
+    }
+
+    private const NOMBRE_DIA = [1 => 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
 
     private function contar(string $tipo, bool $creado): void
     {

@@ -1,7 +1,7 @@
 // ============================================
-// GYM - Biblioteca de ejercicios de gimnasio
+// GYM - Catálogo de rutinas completas y biblioteca de ejercicios (todo visible sin cuenta)
 // ============================================
-import RutinasOficiales from '../../components/social/RutinasOficiales';
+import SeccionRutinas from '../../components/rutina/SeccionRutinas';
 import BibliotecaEjercicios from '../../components/gym/BibliotecaEjercicios';
 
 const EJERCICIOS_MUESTRA = [
@@ -75,23 +75,21 @@ const EJERCICIOS_MUESTRA = [
 
 function Gym() {
   return (
-    <>
     <BibliotecaEjercicios
       seo={{
-        title: 'Gimnasio y Ejercicios',
+        title: 'Rutinas de gimnasio y ejercicios',
         description:
-          'Biblioteca completa de ejercicios de gimnasio, clasificados por grupo muscular y nivel. Domina la técnica perfecta.',
+          'Rutinas completas de 2 a 6 días para ganar músculo, perder grasa o ganar fuerza, con cada ejercicio, sus series, repeticiones y descansos. Y la biblioteca de ejercicios por grupo muscular.',
         keywords:
-          'ejercicios gimnasio, cómo hacer press de banca, rutinas gym, ejercicios pecho, ejercicios espalda, fitness',
+          'rutinas gimnasio, rutina fullbody, rutina torso pierna, ejercicios gimnasio, rutina ganar musculo, rutina perder grasa',
       }}
       eyebrow="Gym training"
-      title="Biblioteca de"
+      title="Rutinas y"
       highlight="Ejercicios"
-      subtitle="Explora los ejercicios por grupo muscular y nivel, con la zona trabajada marcada en cada uno."
+      subtitle="Rutinas completas para el gimnasio y en casa, con cada día, cada ejercicio y sus series. Y todos los ejercicios con la zona que trabajan."
       ejerciciosMuestra={EJERCICIOS_MUESTRA}
+      intro={<SeccionRutinas volver={{ to: '/gym', texto: 'Volver a las rutinas' }} />}
     />
-    <RutinasOficiales />
-    </>
   );
 }
 

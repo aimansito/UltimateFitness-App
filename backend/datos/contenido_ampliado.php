@@ -1027,4 +1027,36 @@ return [
             'sin_gluten' => ['Sin gluten', 'omnivora', ['gluten'], 'Sin gluten: sin trigo, cebada ni centeno. Si lleva avena, usa avena certificada sin gluten.'],
         ],
     ],
+
+    // Rutinas oficiales: para cada lugar, objetivo, días y nivel, el mismo planificador que el plan
+    // personalizado elige el reparto y los ejercicios que mejor encajan.
+    // objetivo => [nombre, texto]; lugar => [nombre en el título, texto, objetivos, días, niveles, minutos por nivel]
+    'rutinas_generadas' => [
+        'objetivos' => [
+            'ganancia_muscular' => ['Ganar músculo',
+                'Para ganar músculo: series de 8 a 12 repeticiones cerca del fallo. Cuando completes todas las series con buena técnica, sube un poco el peso.'],
+            'perdida_peso' => ['Perder grasa',
+                'Para perder grasa sin perder músculo: más repeticiones, descansos cortos y un bloque de cardio. Acompáñala de una dieta con un déficit moderado.'],
+            'rendimiento' => ['Ganar fuerza',
+                'Para ganar fuerza: los básicos primero, pocas repeticiones con más peso y descansos largos para rendir en cada serie.'],
+        ],
+        'lugares' => [
+            'gym' => ['', 'En el gimnasio, con máquinas, barras y mancuernas.',
+                ['ganancia_muscular', 'perdida_peso', 'rendimiento'], [2, 3, 4, 5, 6],
+                ['principiante' => 50, 'intermedio' => 60, 'avanzado' => 75]],
+            'mancuernas' => ['con mancuernas', 'En casa con un par de mancuernas.',
+                ['ganancia_muscular', 'perdida_peso'], [2, 3, 4, 5],
+                ['principiante' => 45, 'intermedio' => 50, 'avanzado' => 60]],
+            'casa' => ['en casa', 'En casa sin material: solo tu peso corporal.',
+                ['ganancia_muscular', 'perdida_peso'], [2, 3, 4, 5],
+                ['principiante' => 35, 'intermedio' => 45]],
+        ],
+        // Variantes con más volumen para una zona: [lugar, objetivo, enfoque, días, nivel]
+        'enfoques' => [
+            ['gym', 'ganancia_muscular', 'pierna_gluteo', [3, 4, 5], 'intermedio'],
+            ['gym', 'perdida_peso', 'pierna_gluteo', [3, 4], 'intermedio'],
+            ['gym', 'ganancia_muscular', 'tren_superior', [4, 5], 'intermedio'],
+            ['mancuernas', 'ganancia_muscular', 'pierna_gluteo', [3, 4], 'intermedio'],
+        ],
+    ],
 ];

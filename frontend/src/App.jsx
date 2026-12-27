@@ -20,6 +20,7 @@ const Gym = lazy(() => import("./pages/public/Gym"));
 const Workout = lazy(() => import("./pages/public/Workout"));
 const Alimentacion = lazy(() => import("./pages/public/Alimentacion"));
 const DetalleDietaPublica = lazy(() => import("./pages/public/DetalleDieta"));
+const DetalleRutinaPublica = lazy(() => import("./pages/public/DetalleRutina"));
 const CrearDieta = lazy(() => import("./pages/public/CrearDieta"));
 const Suplementos = lazy(() => import("./pages/public/Suplementos"));
 const Blog = lazy(() => import("./pages/public/Blog"));
@@ -114,6 +115,7 @@ function App() {
             <Route path="/workout" element={<Workout />} />
             <Route path="/alimentacion" element={<Alimentacion />} />
             <Route path="/dieta/:id" element={<DetalleDietaPublica />} />
+            <Route path="/rutina/:id" element={<DetalleRutinaPublica />} />
             <Route path="/crear-dieta" element={<CrearDieta />} />
             <Route path="/suplementos" element={<Suplementos />} />
             <Route path="/blog" element={<Blog />} />

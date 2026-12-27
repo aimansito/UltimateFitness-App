@@ -879,10 +879,17 @@ class GeneradorPlan
         return $z;
     }
 
-    private function crearRutina(Usuario $usuario, array $d): array
+    /**
+     * Semana de entrenamiento que mejor encaja con unas preferencias (días, nivel, lugar, minutos,
+     * enfoque, molestias, objetivo). No guarda nada: la usan el plan automático y el catálogo oficial.
+     *
+     * @return array{clave: string, nombre: string, evaluados: array, duracion: int,
+     *               dias: array<int, array{concepto: string, descanso: bool, ejercicios: list<array{0: Ejercicio, 1: int, 2: int, 3: int, 4: ?string}>}>}
+     */
+    public function planificarRutina(array $d): array
     {
+        $d = self::completar($d);
         $nivel = array_search($d['nivel'], self::NIVELES, true);
-        $lugar = $d['lugar'];
         [$clave, $evaluados] = $this->evaluarRepartos($d);
         [$nombreReparto, , $diasEntreno, $sesiones] = self::REPARTOS[$d['dias']][$clave];
 
@@ -890,8 +897,36 @@ class GeneradorPlan
         foreach ($this->em->getRepository(Ejercicio::class)->findBy(['creadorUsuario' => null]) as $e) {
             $catalogo[$this->normalizar($e->getNombre())] ??= $e;
         }
-
         $esquema = $this->esquema($d['objetivo'], $nivel);
+
+        $dias = [];
+        $minutosSesion = 0;
+        for ($dia = 1; $dia <= 7; ++$dia) {
+            $indice = array_search($dia, $diasEntreno, true);
+            if ($indice === false) {
+                $dias[$dia] = ['concepto' => 'Descanso', 'descanso' => true, 'ejercicios' => []];
+                continue;
+            }
+            $sesion = $sesiones[$indice];
+            [$ejercicios, $segundos] = $this->montarSesion($sesion, $catalogo, $nivel, $d, $esquema);
+            $minutosSesion = max($minutosSesion, $segundos / 60 + 10); // + calentamiento
+            $dias[$dia] = ['concepto' => $sesion, 'descanso' => false, 'ejercicios' => $ejercicios];
+        }
+
+        return [
+            'clave' => $clave,
+            'nombre' => $nombreReparto,
+            'evaluados' => $evaluados,
+            'duracion' => (int) (round($minutosSesion / 5) * 5),
+            'dias' => $dias,
+        ];
+    }
+
+    private function crearRutina(Usuario $usuario, array $d): array
+    {
+        $lugar = $d['lugar'];
+        $plan = $this->planificarRutina($d);
+        ['clave' => $clave, 'evaluados' => $evaluados, 'nombre' => $nombreReparto] = $plan;
 
         $rutina = new Entrenamiento();
         $rutina->setNombre('Mi rutina · ' . $nombreReparto);
@@ -907,15 +942,13 @@ class GeneradorPlan
         $this->em->persist($rutina);
 
         $resumen = [];
-        $minutosSesion = 0;
-        for ($dia = 1; $dia <= 7; ++$dia) {
-            $indice = array_search($dia, $diasEntreno, true);
+        foreach ($plan['dias'] as $dia => ['concepto' => $sesion, 'descanso' => $descansa, 'ejercicios' => $ejercicios]) {
             $de = new DiaEntrenamiento();
             $de->setEntrenamiento($rutina);
             $de->setDiaSemana($dia);
             $de->setOrden($dia);
 
-            if ($indice === false) {
+            if ($descansa) {
                 $de->setEsDescanso(true);
                 $de->setConcepto('Descanso');
                 $this->em->persist($de);
@@ -923,12 +956,10 @@ class GeneradorPlan
                 continue;
             }
 
-            $sesion = $sesiones[$indice];
             $de->setEsDescanso(false);
             $de->setConcepto($sesion);
             $this->em->persist($de);
 
-            [$ejercicios, $segundos] = $this->montarSesion($sesion, $catalogo, $nivel, $d, $esquema);
             $nombres = [];
             foreach ($ejercicios as $orden => [$ejercicio, $series, $reps, $descanso, $nota]) {
                 $dej = new DiaEjercicio();
@@ -946,11 +977,10 @@ class GeneradorPlan
                     ? sprintf('%s · %d min', $ejercicio->getNombre(), $reps)
                     : sprintf('%s · %d×%d%s', $ejercicio->getNombre(), $series, $reps, $unidad);
             }
-            $minutosSesion = max($minutosSesion, $segundos / 60 + 10); // + calentamiento
             $resumen[] = ['dia' => self::NOMBRE_DIA[$dia - 1], 'concepto' => $sesion, 'descanso' => false, 'ejercicios' => $nombres];
         }
 
-        $rutina->setDuracionMinutos((int) (round($minutosSesion / 5) * 5));
+        $rutina->setDuracionMinutos($plan['duracion']);
 
         $elegido = array_values(array_filter($evaluados, fn ($r) => $r['clave'] === $clave))[0];
 

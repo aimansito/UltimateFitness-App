@@ -10,7 +10,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
- * PublicBlogController - Endpoints públicos para usuarios no autenticados
+ * PublicBlogController - Endpoints públicos para usuarios no autenticados.
+ * Mientras los pagos estén desactivados (PAGOS_ACTIVOS=0) no hay contenido de pago:
+ * los posts marcados como premium también se ven sin cuenta.
  */
 #[Route('/api/public/blog', name: 'api_public_blog_')]
 class PublicBlogController extends AbstractController
@@ -27,10 +29,10 @@ class PublicBlogController extends AbstractController
             ->createQueryBuilder('bp')
             ->where('bp.fechaPublicacion IS NOT NULL')
             ->andWhere('bp.fechaPublicacion <= :now')
-            ->andWhere('bp.esPremium = 0')
             ->setParameter('now', new \DateTime())
             ->orderBy('bp.fechaPublicacion', 'DESC')
             ->setMaxResults(6);
+        $this->soloGratis($qb);
 
         $posts = $qb->getQuery()->getResult();
 
@@ -42,8 +44,8 @@ class PublicBlogController extends AbstractController
     }
 
     /**
-     * GET /api/public/blog/posts
-     * Lista todos los posts gratuitos
+     * GET /api/public/blog/posts?page=1&limit=12&categoria=nutricion&q=proteina
+     * Lista los posts publicados, con filtro opcional por categoría y búsqueda por texto
      */
     #[Route('/posts', name: 'list', methods: ['GET'])]
     public function list(Request $request, EntityManagerInterface $em): JsonResponse
@@ -56,8 +58,18 @@ class PublicBlogController extends AbstractController
             ->createQueryBuilder('bp')
             ->where('bp.fechaPublicacion IS NOT NULL')
             ->andWhere('bp.fechaPublicacion <= :now')
-            ->andWhere('bp.esPremium = 0')
             ->setParameter('now', new \DateTime());
+        $this->soloGratis($qb);
+
+        $categoria = (string) $request->query->get('categoria', '');
+        if ($categoria !== '' && $categoria !== 'todas') {
+            $qb->andWhere('bp.categoria = :categoria')->setParameter('categoria', $categoria);
+        }
+        $busqueda = trim((string) $request->query->get('q', ''));
+        if ($busqueda !== '') {
+            $qb->andWhere('(bp.titulo LIKE :q OR bp.extracto LIKE :q OR bp.contenido LIKE :q)')
+                ->setParameter('q', '%' . $busqueda . '%');
+        }
 
         // Contar total
         $countQb = clone $qb;
@@ -95,7 +107,7 @@ class PublicBlogController extends AbstractController
             return $this->json(['success' => false, 'error' => 'Post no encontrado'], 404);
         }
         
-        if ($post->isEsPremium()) {
+        if ($this->bloqueado($post)) {
             return $this->json([
                 'success' => false,
                 'error' => 'Este contenido es exclusivo para usuarios Premium',
@@ -122,13 +134,26 @@ class PublicBlogController extends AbstractController
             'es_premium' => $post->isEsPremium(),
             'destacado' => $post->isDestacado(),
             'fecha_publicacion' => $post->getFechaPublicacion()?->format('Y-m-d H:i:s'),
-            'puede_acceder' => !$post->isEsPremium()
+            'puede_acceder' => !$this->bloqueado($post)
         ];
         
-        if ($incluirContenido && !$post->isEsPremium()) {
+        if ($incluirContenido && !$this->bloqueado($post)) {
             $data['contenido'] = $post->getContenido();
         }
         
         return $data;
+    }
+
+    /** Un post premium solo se cierra a los visitantes cuando hay plan de pago */
+    private function bloqueado(BlogPost $post): bool
+    {
+        return $post->isEsPremium() && $this->getParameter('app.pagos_activos');
+    }
+
+    private function soloGratis(\Doctrine\ORM\QueryBuilder $qb): void
+    {
+        if ($this->getParameter('app.pagos_activos')) {
+            $qb->andWhere('bp.esPremium = 0');
+        }
     }
 }
