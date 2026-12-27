@@ -316,4 +316,72 @@ export const POSTS = [
         boton: 'Sígueme' },
     ],
   },
+  {
+    // Promo + tutorial del regalo de bienvenida: te registras y te hace la rutina y la dieta.
+    // Sin foto de nadie: logo, la figura muscular de la app (assets/silueta-frente.svg) y comida (iconos de la app).
+    // Capturas de lib/grabar-registro.mjs (registro simulado, cuenta de prueba local).
+    id: '12-tu-plan-gratis',
+    texto: 'Tu rutina y tu dieta a tu medida, gratis, con solo registrarte.\n\n'
+      + '01 Regístrate gratis: tus datos, tu peso, tu altura y tu objetivo.\n'
+      + '02 Confirma tu email y entra: te sale tu regalo de bienvenida. Toca Crear mi plan gratis.\n'
+      + '03 Cuéntale los días y el tiempo que tienes, dónde entrenas y cómo comes.\n'
+      + '04 Te calcula lo que gastas y te da tus calorías y macros para tu objetivo.\n'
+      + '05 Tienes tu dieta de 7 días, plato a plato, y tu rutina día a día. Y puedes cambiar lo que quieras.\n\n'
+      + 'Da el paso ultimate: ultimatefitnessuf.com (enlace en la bio).\n\n¿Cuál es tu objetivo ahora mismo?',
+    hashtags: '#gym #gymtok #rutinagym #dieta #macros #planalimenticio #ganarmusculo #perdergrasa #fitness #appfitness #ultimatefitness',
+    slides: [
+      { tipo: 'promo', etiqueta: 'Regalo de bienvenida', eyebrow: 'Gratis con solo registrarte',
+        titulo: ['Tu rutina y tu dieta', '*a tu medida*'],
+        bajada: 'Según tu peso, tu objetivo, los días que entrenas y lo que comes.',
+        boton: 'Da el paso ultimate', pie: 'Regístrate · enlace en la bio',
+        aros: [520, 660], figura: 'frente', mono: [290, 580],
+        comida: [['manzana', 300, 62, 96], ['huevo', 612, 58, 84], ['ensalada', 108, 322, 96], ['pescado', 852, 486, 100],
+          ['pollo', 750, 590, 84], ['platano', 300, 600, 84], ['leche', 606, 618, 76]],
+        burbujas: [
+          { icono: 'llama', arriba: 'Tu dieta', dato: 'Calorías y macros', donde: 'left:-10px;top:118px' },
+          { icono: 'cubiertos', arriba: '7 días', dato: 'Plato a plato', donde: 'right:-10px;top:300px' },
+          { icono: 'pesa', arriba: 'Tu rutina', dato: 'Día a día', donde: 'left:0;top:452px' },
+        ],
+        sello: { arriba: '100%', texto: 'Gratis', d: 150, giro: 12, donde: 'left:740px;top:-6px' } },
+      { tipo: 'app', contador: 'PASO', numero: 1, titulo: ['Regístrate', '*gratis*'], cuerpo: 'Pon tus datos, tu peso, tu altura y tu objetivo. Luego confirma tu email con el enlace que te llega.', capturas: ['registro-datos', 'registro-objetivo'] },
+      { tipo: 'app', contador: 'PASO', numero: 2, titulo: ['Abre tu', '*regalo*'], cuerpo: 'Al entrar te sale tu regalo de bienvenida. Toca Crear mi plan gratis: tus datos ya están puestos.', capturas: [{ captura: 'regalo-bienvenida', desplazar: 118 }, 'plan-regalo-form'] },
+      { tipo: 'app', contador: 'PASO', numero: 3, titulo: ['Cuéntale cómo', '*entrenas y comes*'], cuerpo: 'Los días y el tiempo que tienes, dónde entrenas, cómo comes y lo que no tomas. Y toca Crear mi plan gratis.', capturas: [{ captura: 'plan-regalo-form', desplazar: 1600 }, { captura: 'plan-regalo-form', desplazar: 2835 }] },
+      { tipo: 'app', contador: 'PASO', numero: 4, titulo: ['Tus calorías', 'y tus *macros*'], cuerpo: 'Calcula lo que gastas al día y te da tus calorías, proteína, carbohidratos y grasas para tu objetivo.', capturas: [{ captura: 'plan-regalo-resultado', desplazar: 100 }, { captura: 'plan-regalo-resultado', desplazar: 880 }] },
+      { tipo: 'app', contador: 'PASO', numero: 5, titulo: ['Tu dieta y', 'tu *rutina*'], cuerpo: 'Tu dieta de 7 días, plato a plato, y tu rutina día a día con series y descansos. Y puedes cambiar lo que quieras.', capturas: [{ captura: 'plan-regalo-dieta', desplazar: 690 }, 'plan-regalo-rutina'] },
+      { tipo: 'cierreMarca', titulo: ['Da el paso *ultimate*'],
+        aros: [420], figura: 'frente', mono: [170, 340],
+        comida: [['manzana', 250, 90, 84], ['huevo', 672, 96, 76], ['pescado', 700, 290, 88], ['ensalada', 220, 300, 88]],
+        pasos: [['Regístrate gratis', 'Tus datos en un momento'], ['Abre tu regalo de bienvenida', 'Tu rutina y tu dieta a tu medida'], ['Entrena y come con tu plan', 'Y cambia lo que quieras']],
+        boton: 'Regístrate gratis', extra: 'ultimatefitnessuf.com · enlace en la bio' },
+    ],
+  },
+  {
+    // El post 12 en una sola imagen: figura y comida entre dos móviles (tu dieta y tu rutina), 5 pasos y botón
+    id: '13-tu-plan-gratis-en-una-foto',
+    texto: 'Tu rutina y tu dieta a tu medida, gratis, con solo registrarte. En 5 pasos:\n\n'
+      + '01 Regístrate gratis con tu peso, tu altura y tu objetivo.\n'
+      + '02 Confirma tu email, entra y abre tu regalo de bienvenida.\n'
+      + '03 Cuéntale cómo entrenas y cómo comes.\n'
+      + '04 Te da tus calorías y tus macros según lo que gastas al día.\n'
+      + '05 Tu dieta de 7 días, plato a plato, y tu rutina día a día.\n\n'
+      + 'Da el paso ultimate: ultimatefitnessuf.com (enlace en la bio).',
+    hashtags: '#gym #gymtok #rutinagym #dieta #macros #planalimenticio #ganarmusculo #perdergrasa #fitness #appfitness #ultimatefitness',
+    slides: [
+      { tipo: 'resumenMarca', etiqueta: 'Regalo de bienvenida', eyebrow: 'Gratis con solo registrarte',
+        titulo: ['Tu rutina y tu dieta,', '*a tu medida*'],
+        aros: [470], figura: 'frente', mono: [220, 440],
+        capturas: [{ captura: 'plan-regalo-resultado', desplazar: 880 }, { captura: 'plan-regalo-resultado', desplazar: 1425 }],
+        colocar: [{ w: 280, x: -10, y: 4, r: -7 }, { w: 280, x: 666, y: 4, r: 7 }],
+        comida: [['manzana', 334, 70, 70], ['huevo', 604, 66, 62], ['ensalada', 330, 282, 66], ['pescado', 608, 286, 68]],
+        burbujas: [
+          { icono: 'llama', arriba: 'Tu dieta', dato: 'Calorías y macros', donde: 'left:-24px;top:420px' },
+          { icono: 'pesa', arriba: 'Tu rutina', dato: 'Día a día', donde: 'right:-24px;top:420px' },
+        ],
+        sello: { arriba: '100%', texto: 'Gratis', d: 170, giro: 12, donde: 'left:818px;top:730px' },
+        pasos: [['usuario', 'Regístrate gratis', 'Peso, altura y objetivo'], ['regalo', 'Abre tu regalo', 'Confirma tu email y entra'],
+          ['lista', 'Cuéntale cómo eres', 'Cómo entrenas y cómo comes'], ['llama', 'Calorías y macros', 'Según lo que gastas al día'],
+          ['cubiertos', 'Tu dieta y tu rutina', '7 días, plato a plato']],
+        boton: 'Da el paso ultimate', pie: 'Regístrate · enlace en la bio' },
+    ],
+  },
 ];

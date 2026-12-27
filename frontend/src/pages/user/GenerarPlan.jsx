@@ -114,9 +114,25 @@ function Chip({ activa, onClick, children }) {
   );
 }
 
-function Pregunta({ children }) {
-  return <span className="mt-5 block text-sm text-gray-400 first:mt-0">{children}</span>;
+function Pregunta({ children, falta = false }) {
+  return (
+    <span className={`mt-5 block text-sm first:mt-0 ${falta ? 'font-semibold text-red-300' : 'text-gray-400'}`}>
+      {children}
+      {falta && <span className="ml-2 text-xs font-normal text-red-400">Elige una opción</span>}
+    </span>
+  );
 }
+
+// Lo que hace falta para crear el plan, en el orden del formulario (para avisar de lo que falta y llevar hasta ello)
+const OBLIGATORIOS = [
+  ['peso', 'tu peso'],
+  ['altura', 'tu altura'],
+  ['edad', 'tu edad'],
+  ['sexo', 'tu sexo'],
+  ['trabajo', 'cómo es tu día a día'],
+  ['objetivo', 'tu objetivo'],
+];
+const unir = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l[l.length - 1]}` : l[0]);
 
 const numeros = (d) => ({
   ...d,
@@ -155,6 +171,11 @@ function GenerarPlan() {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState('');
   const [plan, setPlan] = useState(null);
+  // Tras pulsar el botón con algo sin rellenar, se marca en rojo lo que falta (y se desmarca al rellenarlo)
+  const [marcarFaltan, setMarcarFaltan] = useState(false);
+  const faltan = OBLIGATORIOS.filter(([clave]) => !String(datos[clave]).trim());
+  const falta = (clave) => marcarFaltan && faltan.some(([k]) => k === clave);
+  const avisoFaltan = marcarFaltan && faltan.length > 0 ? `Te falta indicar ${unir(faltan.map(([, texto]) => texto))}. Te lo marcamos en rojo.` : '';
 
   const cambiar = (clave, valor) => setDatos((d) => ({ ...d, [clave]: valor }));
   const alternar = (clave, valor) =>
@@ -163,8 +184,11 @@ function GenerarPlan() {
   const generar = async (e) => {
     e.preventDefault();
     setError('');
-    if (!datos.peso || !datos.altura || !datos.edad || !datos.sexo || !datos.trabajo || !datos.objetivo) {
-      setError('Rellena tu peso, altura, edad y sexo, y elige cómo es tu día a día y tu objetivo');
+    if (faltan.length > 0) {
+      setMarcarFaltan(true);
+      const primero = document.getElementById(`campo-${faltan[0][0]}`);
+      primero?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (primero && ['INPUT', 'SELECT'].includes(primero.tagName)) primero.focus({ preventScroll: true });
       return;
     }
     setCargando(true);
@@ -232,13 +256,13 @@ function GenerarPlan() {
               <h2 className="font-anton text-2xl uppercase text-white mb-4">1 · Tus datos</h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <label className="block"><span className="text-sm text-gray-400">Peso (kg)</span>
-                  <input className={`${campo} mt-1`} inputMode="decimal" value={datos.peso} onChange={(e) => cambiar('peso', e.target.value)} placeholder="70" /></label>
+                  <input id="campo-peso" className={`${campo} mt-1 ${falta('peso') ? '!border-red-500' : ''}`} aria-invalid={falta('peso')} inputMode="decimal" value={datos.peso} onChange={(e) => cambiar('peso', e.target.value)} placeholder="70" /></label>
                 <label className="block"><span className="text-sm text-gray-400">Altura (cm)</span>
-                  <input className={`${campo} mt-1`} inputMode="numeric" value={datos.altura} onChange={(e) => cambiar('altura', e.target.value)} placeholder="175" /></label>
+                  <input id="campo-altura" className={`${campo} mt-1 ${falta('altura') ? '!border-red-500' : ''}`} aria-invalid={falta('altura')} inputMode="numeric" value={datos.altura} onChange={(e) => cambiar('altura', e.target.value)} placeholder="175" /></label>
                 <label className="block"><span className="text-sm text-gray-400">Edad</span>
-                  <input className={`${campo} mt-1`} inputMode="numeric" value={datos.edad} onChange={(e) => cambiar('edad', e.target.value)} placeholder="25" /></label>
+                  <input id="campo-edad" className={`${campo} mt-1 ${falta('edad') ? '!border-red-500' : ''}`} aria-invalid={falta('edad')} inputMode="numeric" value={datos.edad} onChange={(e) => cambiar('edad', e.target.value)} placeholder="25" /></label>
                 <label className="block"><span className="text-sm text-gray-400">Sexo</span>
-                  <select className={`${campo} mt-1`} value={datos.sexo} onChange={(e) => cambiar('sexo', e.target.value)}>
+                  <select id="campo-sexo" className={`${campo} mt-1 ${falta('sexo') ? '!border-red-500' : ''}`} aria-invalid={falta('sexo')} value={datos.sexo} onChange={(e) => cambiar('sexo', e.target.value)}>
                     <option value="">Elige</option><option value="masculino">Hombre</option><option value="femenino">Mujer</option>
                   </select></label>
                 <label className="block"><span className="text-sm text-gray-400">% de grasa <span className="text-gray-600">(opcional)</span></span>
@@ -248,8 +272,8 @@ function GenerarPlan() {
                 El % de grasa lo da una báscula de bioimpedancia o una medición con plicómetro. Si no lo sabes, lo estimamos con tu IMC, tu edad y tu sexo.
               </p>
 
-              <Pregunta>¿Cómo es tu trabajo o tu día a día?</Pregunta>
-              <div className="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <Pregunta falta={falta('trabajo')}>¿Cómo es tu trabajo o tu día a día?</Pregunta>
+              <div id="campo-trabajo" className={`mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2 rounded-xl ${falta('trabajo') ? 'ring-2 ring-red-500/70 ring-offset-4 ring-offset-uf-card' : ''}`}>
                 {TRABAJOS.map(([v, t, d]) => (
                   <Opcion key={v} activa={datos.trabajo === v} onClick={() => cambiar('trabajo', v)}>
                     <span className="block font-semibold">{t}</span><span className="block text-xs text-gray-400 mt-0.5">{d}</span>
@@ -263,8 +287,8 @@ function GenerarPlan() {
                   <Opcion key={v} activa={datos.pasos === v} onClick={() => cambiar('pasos', v)} className="text-center text-sm font-semibold">{t}</Opcion>
                 ))}
               </div>
-              <Pregunta>Tu objetivo</Pregunta>
-              <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <Pregunta falta={falta('objetivo')}>Tu objetivo</Pregunta>
+              <div id="campo-objetivo" className={`mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 rounded-xl ${falta('objetivo') ? 'ring-2 ring-red-500/70 ring-offset-4 ring-offset-uf-card' : ''}`}>
                 {OBJETIVOS.map(([v, t]) => (
                   <Opcion key={v} activa={datos.objetivo === v} onClick={() => cambiar('objetivo', v)} className="font-semibold">{t}</Opcion>
                 ))}
@@ -366,7 +390,9 @@ function GenerarPlan() {
               <span>Guardar estos datos en mi perfil para no tener que volver a escribirlos. Son datos de salud: solo los usamos para tus planes y puedes borrarlos cuando quieras desde tu cuenta.</span>
             </label>
 
-            {error && <p className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-red-300" role="alert">{error}</p>}
+            {(avisoFaltan || error) && (
+              <p className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-red-300" role="alert">{avisoFaltan || error}</p>
+            )}
 
             <button type="submit" disabled={cargando} className="uf-btn uf-btn-primary w-full sm:w-auto !px-8 !py-4 inline-flex items-center justify-center gap-2">
               <Sparkles className="w-5 h-5" aria-hidden="true" /> {bienvenida ? 'Crear mi plan gratis' : 'Generar mi plan'}

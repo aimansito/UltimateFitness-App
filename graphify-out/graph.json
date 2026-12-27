@@ -2952,7 +2952,7 @@
       "source_file": "backend\\src\\Controller\\PerfilController.php",
       "source_location": "L1",
       "id": "backend_src_controller_perfilcontroller_php",
-      "community": 54,
+      "community": 55,
       "norm_label": "perfilcontroller.php"
     },
     {
@@ -2961,7 +2961,7 @@
       "source_file": "backend\\src\\Controller\\PerfilController.php",
       "source_location": "L21",
       "id": "perfilcontroller_perfilcontroller",
-      "community": 54,
+      "community": 55,
       "norm_label": "perfilcontroller"
     },
     {
@@ -2970,7 +2970,7 @@
       "source_file": "backend\\src\\Controller\\PerfilController.php",
       "source_location": "L24",
       "id": "perfilcontroller_perfilcontroller_construct",
-      "community": 54,
+      "community": 55,
       "norm_label": ".__construct()"
     },
     {
@@ -2979,7 +2979,7 @@
       "source_file": "backend\\src\\Controller\\PerfilController.php",
       "source_location": "L34",
       "id": "perfilcontroller_perfilcontroller_oficial",
-      "community": 54,
+      "community": 55,
       "norm_label": ".oficial()"
     },
     {
@@ -2988,7 +2988,7 @@
       "source_file": "backend\\src\\Controller\\PerfilController.php",
       "source_location": "L45",
       "id": "perfilcontroller_perfilcontroller_publico",
-      "community": 54,
+      "community": 55,
       "norm_label": ".publico()"
     },
     {
@@ -2997,7 +2997,7 @@
       "source_file": "backend\\src\\Controller\\PerfilController.php",
       "source_location": "L127",
       "id": "perfilcontroller_perfilcontroller_mio",
-      "community": 54,
+      "community": 55,
       "norm_label": ".mio()"
     },
     {
@@ -3006,7 +3006,7 @@
       "source_file": "backend\\src\\Controller\\PerfilController.php",
       "source_location": "L150",
       "id": "perfilcontroller_perfilcontroller_privacidad",
-      "community": 54,
+      "community": 55,
       "norm_label": ".privacidad()"
     },
     {
@@ -3015,7 +3015,7 @@
       "source_file": "backend\\src\\Controller\\PerfilController.php",
       "source_location": "L205",
       "id": "perfilcontroller_perfilcontroller_subiravatar",
-      "community": 54,
+      "community": 55,
       "norm_label": ".subiravatar()"
     },
     {
@@ -3024,7 +3024,7 @@
       "source_file": "backend\\src\\Controller\\PerfilController.php",
       "source_location": "L238",
       "id": "perfilcontroller_perfilcontroller_borraravatar",
-      "community": 54,
+      "community": 55,
       "norm_label": ".borraravatar()"
     },
     {
@@ -3033,7 +3033,7 @@
       "source_file": "backend\\src\\Controller\\PerfilController.php",
       "source_location": "L254",
       "id": "perfilcontroller_perfilcontroller_privacidadde",
-      "community": 54,
+      "community": 55,
       "norm_label": ".privacidadde()"
     },
     {
@@ -9189,7 +9189,7 @@
       "source_file": "backend\\src\\EventListener\\LimiteIntentosSubscriber.php",
       "source_location": "L1",
       "id": "backend_src_eventlistener_limiteintentossubscriber_php",
-      "community": 55,
+      "community": 56,
       "norm_label": "limiteintentossubscriber.php"
     },
     {
@@ -9198,7 +9198,7 @@
       "source_file": "backend\\src\\EventListener\\LimiteIntentosSubscriber.php",
       "source_location": "L23",
       "id": "limiteintentossubscriber_limiteintentossubscriber",
-      "community": 55,
+      "community": 56,
       "norm_label": "limiteintentossubscriber"
     },
     {
@@ -9207,7 +9207,7 @@
       "source_file": "backend\\src\\EventListener\\LimiteIntentosSubscriber.php",
       "source_location": "L45",
       "id": "limiteintentossubscriber_limiteintentossubscriber_construct",
-      "community": 55,
+      "community": 56,
       "norm_label": ".__construct()"
     },
     {
@@ -9216,7 +9216,7 @@
       "source_file": "backend\\src\\EventListener\\LimiteIntentosSubscriber.php",
       "source_location": "L50",
       "id": "limiteintentossubscriber_limiteintentossubscriber_alpedir",
-      "community": 55,
+      "community": 56,
       "norm_label": ".alpedir()"
     },
     {
@@ -9225,7 +9225,7 @@
       "source_file": "backend\\src\\EventListener\\LimiteIntentosSubscriber.php",
       "source_location": "L83",
       "id": "limiteintentossubscriber_limiteintentossubscriber_alresponder",
-      "community": 55,
+      "community": 56,
       "norm_label": ".alresponder()"
     },
     {
@@ -9234,7 +9234,7 @@
       "source_file": "backend\\src\\EventListener\\LimiteIntentosSubscriber.php",
       "source_location": "L105",
       "id": "limiteintentossubscriber_limiteintentossubscriber_clavecuenta",
-      "community": 55,
+      "community": 56,
       "norm_label": ".clavecuenta()"
     },
     {
@@ -9243,7 +9243,7 @@
       "source_file": "backend\\src\\EventListener\\LimiteIntentosSubscriber.php",
       "source_location": "L114",
       "id": "limiteintentossubscriber_limiteintentossubscriber_bloqueo",
-      "community": 55,
+      "community": 56,
       "norm_label": ".bloqueo()"
     },
     {
@@ -9252,7 +9252,7 @@
       "source_file": "backend\\src\\EventListener\\LimiteIntentosSubscriber.php",
       "source_location": "L123",
       "id": "limiteintentossubscriber_limiteintentossubscriber_sumar",
-      "community": 55,
+      "community": 56,
       "norm_label": ".sumar()"
     },
     {
@@ -9261,7 +9261,7 @@
       "source_file": "backend\\src\\EventListener\\LimiteIntentosSubscriber.php",
       "source_location": "L136",
       "id": "limiteintentossubscriber_limiteintentossubscriber_id",
-      "community": 55,
+      "community": 56,
       "norm_label": ".id()"
     },
     {
@@ -9270,7 +9270,7 @@
       "source_file": "backend\\src\\EventListener\\LimiteIntentosSubscriber.php",
       "source_location": "L141",
       "id": "limiteintentossubscriber_limiteintentossubscriber_respuesta",
-      "community": 55,
+      "community": 56,
       "norm_label": ".respuesta()"
     },
     {
@@ -11250,7 +11250,7 @@
       "source_file": "backend\\src\\Security\\RoleChecker.php",
       "source_location": "L1",
       "id": "backend_src_security_rolechecker_php",
-      "community": 56,
+      "community": 57,
       "norm_label": "rolechecker.php"
     },
     {
@@ -11259,7 +11259,7 @@
       "source_file": "backend\\src\\Security\\RoleChecker.php",
       "source_location": "L16",
       "id": "rolechecker_rolechecker",
-      "community": 56,
+      "community": 57,
       "norm_label": "rolechecker"
     },
     {
@@ -11268,7 +11268,7 @@
       "source_file": "backend\\src\\Security\\RoleChecker.php",
       "source_location": "L24",
       "id": "rolechecker_rolechecker_isadmin",
-      "community": 56,
+      "community": 57,
       "norm_label": ".isadmin()"
     },
     {
@@ -11277,7 +11277,7 @@
       "source_file": "backend\\src\\Security\\RoleChecker.php",
       "source_location": "L39",
       "id": "rolechecker_rolechecker_ispremium",
-      "community": 56,
+      "community": 57,
       "norm_label": ".ispremium()"
     },
     {
@@ -11286,7 +11286,7 @@
       "source_file": "backend\\src\\Security\\RoleChecker.php",
       "source_location": "L54",
       "id": "rolechecker_rolechecker_iscliente",
-      "community": 56,
+      "community": 57,
       "norm_label": ".iscliente()"
     },
     {
@@ -11295,7 +11295,7 @@
       "source_file": "backend\\src\\Security\\RoleChecker.php",
       "source_location": "L69",
       "id": "rolechecker_rolechecker_denyaccess",
-      "community": 56,
+      "community": 57,
       "norm_label": ".denyaccess()"
     },
     {
@@ -11304,7 +11304,7 @@
       "source_file": "backend\\src\\Security\\RoleChecker.php",
       "source_location": "L83",
       "id": "rolechecker_rolechecker_requirespremium",
-      "community": 56,
+      "community": 57,
       "norm_label": ".requirespremium()"
     },
     {
@@ -11313,7 +11313,7 @@
       "source_file": "backend\\src\\Security\\RoleChecker.php",
       "source_location": "L101",
       "id": "rolechecker_rolechecker_hasanyrole",
-      "community": 56,
+      "community": 57,
       "norm_label": ".hasanyrole()"
     },
     {
@@ -11322,7 +11322,7 @@
       "source_file": "backend\\src\\Security\\RoleChecker.php",
       "source_location": "L132",
       "id": "rolechecker_rolechecker_hasallroles",
-      "community": 56,
+      "community": 57,
       "norm_label": ".hasallroles()"
     },
     {
@@ -11331,7 +11331,7 @@
       "source_file": "backend\\src\\Security\\RoleChecker.php",
       "source_location": "L162",
       "id": "rolechecker_rolechecker_canaccess",
-      "community": 56,
+      "community": 57,
       "norm_label": ".canaccess()"
     },
     {
@@ -15156,7 +15156,7 @@
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_user_generarplan_jsx",
-      "community": 57,
+      "community": 54,
       "norm_label": "generarplan.jsx"
     },
     {
@@ -15165,7 +15165,7 @@
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
       "source_location": "L89",
       "id": "generarplan_opcion",
-      "community": 57,
+      "community": 54,
       "norm_label": "opcion()"
     },
     {
@@ -15174,7 +15174,7 @@
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
       "source_location": "L103",
       "id": "generarplan_chip",
-      "community": 57,
+      "community": 54,
       "norm_label": "chip()"
     },
     {
@@ -15183,61 +15183,70 @@
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
       "source_location": "L117",
       "id": "generarplan_pregunta",
-      "community": 57,
+      "community": 54,
       "norm_label": "pregunta()"
+    },
+    {
+      "label": "unir()",
+      "file_type": "code",
+      "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
+      "source_location": "L135",
+      "id": "generarplan_unir",
+      "community": 54,
+      "norm_label": "unir()"
     },
     {
       "label": "numeros()",
       "file_type": "code",
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
-      "source_location": "L121",
+      "source_location": "L137",
       "id": "generarplan_numeros",
-      "community": 57,
+      "community": 54,
       "norm_label": "numeros()"
     },
     {
       "label": "GenerarPlan()",
       "file_type": "code",
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
-      "source_location": "L130",
+      "source_location": "L146",
       "id": "generarplan_generarplan",
-      "community": 57,
+      "community": 54,
       "norm_label": "generarplan()"
     },
     {
       "label": "Encaje()",
       "file_type": "code",
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
-      "source_location": "L381",
+      "source_location": "L407",
       "id": "generarplan_encaje",
-      "community": 57,
+      "community": 54,
       "norm_label": "encaje()"
     },
     {
       "label": "Dato()",
       "file_type": "code",
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
-      "source_location": "L392",
+      "source_location": "L418",
       "id": "generarplan_dato",
-      "community": 57,
+      "community": 54,
       "norm_label": "dato()"
     },
     {
       "label": "CuerpoYGasto()",
       "file_type": "code",
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
-      "source_location": "L406",
+      "source_location": "L432",
       "id": "generarplan_cuerpoygasto",
-      "community": 57,
+      "community": 54,
       "norm_label": "cuerpoygasto()"
     },
     {
       "label": "Resultado()",
       "file_type": "code",
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
-      "source_location": "L479",
+      "source_location": "L505",
       "id": "generarplan_resultado",
-      "community": 57,
+      "community": 54,
       "norm_label": "resultado()"
     },
     {
@@ -38814,7 +38823,19 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
-      "source_location": "L121",
+      "source_location": "L135",
+      "weight": 1.0,
+      "_src": "frontend_src_pages_user_generarplan_jsx",
+      "_tgt": "generarplan_unir",
+      "source": "frontend_src_pages_user_generarplan_jsx",
+      "target": "generarplan_unir",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
+      "source_location": "L137",
       "weight": 1.0,
       "_src": "frontend_src_pages_user_generarplan_jsx",
       "_tgt": "generarplan_numeros",
@@ -38826,7 +38847,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
-      "source_location": "L130",
+      "source_location": "L146",
       "weight": 1.0,
       "_src": "frontend_src_pages_user_generarplan_jsx",
       "_tgt": "generarplan_generarplan",
@@ -38838,7 +38859,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
-      "source_location": "L381",
+      "source_location": "L407",
       "weight": 1.0,
       "_src": "frontend_src_pages_user_generarplan_jsx",
       "_tgt": "generarplan_encaje",
@@ -38850,7 +38871,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
-      "source_location": "L392",
+      "source_location": "L418",
       "weight": 1.0,
       "_src": "frontend_src_pages_user_generarplan_jsx",
       "_tgt": "generarplan_dato",
@@ -38862,7 +38883,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
-      "source_location": "L406",
+      "source_location": "L432",
       "weight": 1.0,
       "_src": "frontend_src_pages_user_generarplan_jsx",
       "_tgt": "generarplan_cuerpoygasto",
@@ -38874,12 +38895,24 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
-      "source_location": "L479",
+      "source_location": "L505",
       "weight": 1.0,
       "_src": "frontend_src_pages_user_generarplan_jsx",
       "_tgt": "generarplan_resultado",
       "source": "frontend_src_pages_user_generarplan_jsx",
       "target": "generarplan_resultado",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend\\src\\pages\\user\\GenerarPlan.jsx",
+      "source_location": "L178",
+      "weight": 1.0,
+      "_src": "generarplan_generarplan",
+      "_tgt": "generarplan_unir",
+      "source": "generarplan_unir",
+      "target": "generarplan_generarplan",
       "confidence_score": 1.0
     },
     {

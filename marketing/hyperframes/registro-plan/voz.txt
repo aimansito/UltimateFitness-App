@@ -1,0 +1,10 @@
+Texto para la voz en off (ElevenLabs). Una frase por tramo; entre paréntesis, el hueco que tiene.
+
+(0 a 4 s)     Tu rutina y tu dieta, gratis, con solo registrarte.
+(4 a 13 s)    Paso uno: regístrate gratis. Pon tu nombre, tu peso, tu altura y tu objetivo, y confirma tu email.
+(13 a 20 s)   Paso dos: entra, y te sale tu regalo de bienvenida. Toca crear mi plan gratis.
+(20 a 29,7 s) Paso tres: tus datos ya están puestos. Dile cómo entrenas y cómo comes, y se crea tu plan.
+(29,7 a 38 s) Paso cuatro: tus calorías y tus macros, tu dieta de siete días y tu rutina, día a día.
+(38,4 a 44 s) Da el paso Últimeit. Regístrate gratis: tienes el enlace en mi perfil.
+
+Nota: "Últimeit" está escrito así para que la voz lo pronuncie bien (Ultimate).

@@ -1,11 +1,11 @@
-# Graph Report - .  (2026-12-27)
+# Graph Report - .  (2026-12-28)
 
 ## Corpus Check
-- 272 files · ~14,587,369 words
+- 272 files · ~14,845,728 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1913 nodes · 2143 edges · 267 communities detected
+- 1914 nodes · 2145 edges · 267 communities detected
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
@@ -512,20 +512,20 @@ Cohesion: 0.4
 Nodes (1): CorreosCuenta
 
 ### Community 54 - "Community 54"
+Cohesion: 0.2
+Nodes (2): GenerarPlan(), unir()
+
+### Community 55 - "Community 55"
 Cohesion: 0.27
 Nodes (1): PerfilController
 
-### Community 55 - "Community 55"
+### Community 56 - "Community 56"
 Cohesion: 0.4
 Nodes (1): LimiteIntentosSubscriber
 
-### Community 56 - "Community 56"
+### Community 57 - "Community 57"
 Cohesion: 0.36
 Nodes (1): RoleChecker
-
-### Community 57 - "Community 57"
-Cohesion: 0.2
-Nodes (0): 
 
 ### Community 58 - "Community 58"
 Cohesion: 0.39

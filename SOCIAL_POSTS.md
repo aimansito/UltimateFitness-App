@@ -63,6 +63,14 @@ Para añadir un post nuevo: reutilizar este mismo canvas (añadir un artboard m�
    - Debajo: eyebrow «Sígueme si entrenas», titular de 2 líneas, 4 pilares de contenido (icono + título + 1 línea) y botón dorado «Sígueme» con IG/TikTok y el handle.
    - Con `foto` en vez de `capturas` pinta la variante con foto a sangre (descartada por el usuario: no quiere salir de protagonista).
 
+8. **Promo + tutorial sin foto** (`marketing/contenido`, post `12-tu-plan-gratis`, tipos `promo` y `cierreMarca`): para vender una función a tope sin que salga nadie.
+   - **Figura:** la figura muscular de la app (`figura: 'frente'` → `assets/silueta-frente.svg`, la misma de «Zona trabajada»), **no** el monigote `SILUETA` (el usuario lo rechazó: «se ve super mal»).
+   - **Portada `promo`:** logo grande + píldora (p. ej. «Regalo de bienvenida»), la figura en el centro con aros dorados, piezas de comida alrededor (iconos lucide de la app: `manzana`, `huevo`, `pescado`, `pollo`, `ensalada`, `platano`, `leche`…, cada una `[icono, x, y, diámetro]` en px de la escena), 3 burbujas con lo que incluye y un sello dorado girado («100 % Gratis»). Debajo: eyebrow, titular de 2 líneas, bajada, botón dorado con el eslogan («Da el paso ultimate») y handle.
+   - **Pasos:** tipo `app` con `contador: 'PASO'` y dos móviles con capturas reales (las del registro y del plan salen de `node lib/grabar-registro.mjs`).
+   - **Cierre `cierreMarca`:** la figura con comida arriba, titular, 3 pasos 01/02/03 y botón. Sin foto.
+   - **Todo en una imagen `resumenMarca`** (post `13-tu-plan-gratis-en-una-foto`): logo + píldora; escena con la figura y comida entre dos móviles con capturas reales (`capturas` + `colocar: [{ w, x, y, r }]` en px de la escena) y una burbuja sobre cada uno; eyebrow, titular de 2 líneas con el sello al lado; los 5 pasos en tarjetas (`[icono, título, línea]`, títulos de ≤ 2 líneas); botón con el eslogan y handle.
+   - El mismo flujo tiene vídeo en HyperFrames: `marketing/hyperframes/registro-plan`.
+
 Si la idea que da el usuario no encaja bien en ninguno de estos arquetipos, **avisar antes de generar algo distinto** y proponer cómo adaptarlo o si conviene crear un arquetipo nuevo (y documentarlo aquí después).
 
 ## Reglas de contenido

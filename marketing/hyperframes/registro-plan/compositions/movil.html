@@ -1,0 +1,144 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #movil-mancha {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 62% 40% at 50% 40%, rgba(204, 148, 26, 0.09), rgba(204, 148, 26, 0) 70%);
+    }
+    #movil-camara {
+      position: absolute;
+      left: 240px;
+      top: 596px;
+      width: 600px;
+      height: 1316px;
+    }
+    #movil-cuerpo {
+      position: absolute;
+      inset: 0;
+      border-radius: 88px;
+      background: linear-gradient(160deg, #2b2b2b 0%, #151515 38%, #0d0d0d 100%);
+      box-shadow: inset 0 0 0 2px #3a3a3a, inset 0 0 0 5px #0b0b0b, 0 40px 120px rgba(0, 0, 0, 0.8);
+    }
+    #movil-pantalla {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      width: 572px;
+      height: 1288px;
+      border-radius: 74px;
+      overflow: hidden;
+      background: #000;
+    }
+    #movil-estado {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 572px;
+      height: 48px;
+      background: #000;
+      z-index: 3;
+    }
+    #movil-hora {
+      position: absolute;
+      left: 58px;
+      top: 13px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 21px;
+      color: #fff;
+    }
+    #movil-isla {
+      position: absolute;
+      left: 211px;
+      top: 9px;
+      width: 150px;
+      height: 34px;
+      border-radius: 18px;
+      background: #000;
+      box-shadow: 0 0 0 1px #111;
+    }
+    #movil-iconos {
+      position: absolute;
+      right: 48px;
+      top: 15px;
+    }
+    #movil-pantalla video {
+      position: absolute;
+      left: 0;
+      top: 48px;
+      width: 572px;
+      height: 1240px;
+      object-fit: cover;
+    }
+  </style>
+  <div id="root" data-composition-id="movil" data-width="1080" data-height="1920">
+    <div id="movil-mancha"></div>
+    <div id="movil-camara">
+      <div id="movil-cuerpo"></div>
+      <div id="movil-pantalla">
+        <div id="movil-estado">
+          <span id="movil-hora" data-layout-ignore>9:41</span>
+          <div id="movil-isla"></div>
+          <svg id="movil-iconos" data-layout-ignore width="82" height="18" viewBox="0 0 82 18" aria-hidden="true">
+            <g fill="#fff">
+              <rect x="0" y="11" width="4" height="6" rx="1" /><rect x="6" y="8" width="4" height="9" rx="1" />
+              <rect x="12" y="5" width="4" height="12" rx="1" /><rect x="18" y="2" width="4" height="15" rx="1" />
+              <path d="M38 6.5a11 11 0 0 1 14 0l-1.6 1.8a8.5 8.5 0 0 0-10.8 0zM41 10a6.5 6.5 0 0 1 8 0l-1.6 1.8a4 4 0 0 0-4.8 0zM45 13.2l1.9 2.1-1.9 2-1.9-2z" />
+              <rect x="56" y="3" width="22" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="1.4" />
+              <rect x="58" y="5" width="16" height="8" rx="2" /><rect x="79.2" y="7" width="1.8" height="4" rx="0.9" fill-opacity="0.45" />
+            </g>
+          </svg>
+        </div>
+        <!-- Grabaciones reales de la app (marketing/contenido/lib/grabar-registro.mjs), recortadas y aceleradas -->
+        <!-- Paso 1: registro (nombre y email, datos físicos, objetivo, cuenta creada) -->
+        <video id="movil-registro-datos" class="clip" src="assets/grabaciones/registro.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="0" data-duration="3.3" data-media-start="1.5" data-playback-rate="4" data-track-index="0"></video>
+        <video id="movil-registro-fisico" class="clip" src="assets/grabaciones/registro.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="3.3" data-duration="2.375" data-media-start="14.7" data-playback-rate="3.2" data-track-index="0"></video>
+        <video id="movil-registro-objetivo" class="clip" src="assets/grabaciones/registro.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="5.675" data-duration="2.607" data-media-start="22.3" data-playback-rate="2.8" data-track-index="0"></video>
+        <video id="movil-registro-hecho" class="clip" src="assets/grabaciones/registro.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="8.282" data-duration="1.3" data-media-start="29.6" data-track-index="0"></video>
+        <!-- Paso 2: entra y le sale el regalo de bienvenida -->
+        <video id="movil-entrar" class="clip" src="assets/grabaciones/bienvenida.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="9.582" data-duration="1.6" data-media-start="3.4" data-playback-rate="2" data-track-index="0"></video>
+        <video id="movil-accediendo" class="clip" src="assets/grabaciones/bienvenida.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="11.182" data-duration="0.8" data-media-start="7.4" data-track-index="0"></video>
+        <video id="movil-regalo" class="clip" src="assets/grabaciones/bienvenida.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="11.982" data-duration="4.4" data-media-start="14.5" data-track-index="0"></video>
+        <!-- Paso 3: el formulario ya relleno con lo del registro -->
+        <video id="movil-puestos" class="clip" src="assets/grabaciones/plan.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="16.382" data-duration="3.3" data-media-start="0.5" data-playback-rate="2.2" data-track-index="0"></video>
+        <video id="movil-preguntas" class="clip" src="assets/grabaciones/plan.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="19.682" data-duration="4.4" data-media-start="7.75" data-playback-rate="3.9" data-track-index="0"></video>
+        <video id="movil-creando" class="clip" src="assets/grabaciones/plan.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="24.082" data-duration="2" data-media-start="24.9" data-playback-rate="1.35" data-track-index="0"></video>
+        <!-- Paso 4: el plan (la espera de la generación se corta) -->
+        <video id="movil-calorias" class="clip" src="assets/grabaciones/plan.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="26.082" data-duration="3.125" data-media-start="56.7" data-playback-rate="1.6" data-track-index="0"></video>
+        <video id="movil-macros" class="clip" src="assets/grabaciones/plan.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="29.207" data-duration="3" data-media-start="61.7" data-playback-rate="1.3" data-track-index="0"></video>
+        <video id="movil-rutina" class="clip" src="assets/grabaciones/plan.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="32.207" data-duration="2.593" data-media-start="65.6" data-playback-rate="2.27" data-track-index="0"></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Entrada desde abajo mientras se va la apertura
+    tl.fromTo('#movil-camara', { y: 280, opacity: 0, scale: 1, transformOrigin: '50% 0%' }, { y: 0, opacity: 1, duration: 0.55, ease: 'expo.out' }, 0);
+    tl.fromTo('#movil-mancha', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0);
+    // Punch-in en las macros de la dieta
+    tl.to('#movil-camara', { scale: 1.1, duration: 0.45, ease: 'power2.inOut' }, 29.5);
+    tl.to('#movil-camara', { scale: 1, duration: 0.45, ease: 'power2.inOut' }, 31.75);
+    // Salida hacia el cierre
+    tl.to('#movil-camara', { scale: 0.92, opacity: 0, duration: 0.36, ease: 'power3.in' }, 34.42);
+    tl.to('#movil-mancha', { opacity: 0, duration: 0.36, ease: 'power3.in' }, 34.42);
+    window.__timelines['movil'] = tl;
+  </script>
+</template>
