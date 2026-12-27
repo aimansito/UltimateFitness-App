@@ -52,6 +52,17 @@ Para añadir un post nuevo: reutilizar este mismo canvas (añadir un artboard m�
 - **Historial importante — por qué no hay poses dinámicas:** la primera versión intentaba variar la pose por tip (sentadilla, peso muerto...) rotando torso/brazos/piernas con `transform: rotate()` anidado. Se rompió dos veces (piernas cruzadas, figuras aplastadas) porque ese cálculo se hace a ciegas, sin previsualización — demasiado riesgo para el beneficio. El usuario pidió explícitamente simplificar a **una silueta normal, fija**. No reintroducir el sistema de poses/ángulos salvo que el usuario lo pida de nuevo explícitamente; si lo pide, considerar primero retomar un generador de imágenes real (Higgsfield u otro) en vez de SVG a mano.
 - No hace falta volver a definir el pictograma en cada slide — solo importar. Si se crea un canvas nuevo, hay que copiar también este archivo (no solo los slides).
 
+6. **Carrusel de funciones con fotos y capturas** (`marketing/contenido`, post `08-todo-en-una-app`) — se genera en local con `node montar.mjs <id>`, no en el canvas.
+   - **Portada:** foto real del usuario a sangre (`marketing/modelo-strava/*.jpeg`) con sombreado oscuro abajo, logo grande, eyebrow Audiowide dorado, titular Anton de 3 líneas (la última en dorado), handle + «Desliza →».
+   - **Funciones (0X/0N):** dos móviles con capturas reales de la app (`assets/app/*.png`, `lib/capturas-funciones.mjs`), o un móvil + la tarjeta 4:5 que genera la propia app (`tarjeta: true`). Titular de 2 líneas + 1-2 frases.
+   - **Cierre:** otra foto del usuario de fondo, «Empieza *gratis*», 3 pasos 01/02/03, botón «Enlace en la bio», extras en gris y handle.
+   - Solo prometer lo que la app hace de verdad (revisarlo en el código): p. ej. la tarjeta del entreno lleva series × reps, no kilos; el entrenador personal es Premium.
+
+7. **Post «Sígueme»** (`marketing/contenido`, post `11-sigueme`, tipo `sigueme`) — una sola imagen para ganar seguidores (contenido de gym + app).
+   - **Sin el usuario de protagonista:** arriba un collage con lo que se ve en la app: las siluetas musculares frente/espalda (`assets/silueta-*.svg`, generadas con `node lib/siluetas.mjs` desde los polígonos de `MuscleMap`), la gráfica «Tu evolución» (`assets/app/grafica-evolucion.png`) y la historia con la marca de agua (`historia-app`, con zoom en los datos). Burbujas con datos que salen en esas capturas (récord, volumen).
+   - Debajo: eyebrow «Sígueme si entrenas», titular de 2 líneas, 4 pilares de contenido (icono + título + 1 línea) y botón dorado «Sígueme» con IG/TikTok y el handle.
+   - Con `foto` en vez de `capturas` pinta la variante con foto a sangre (descartada por el usuario: no quiere salir de protagonista).
+
 Si la idea que da el usuario no encaja bien en ninguno de estos arquetipos, **avisar antes de generar algo distinto** y proponer cómo adaptarlo o si conviene crear un arquetipo nuevo (y documentarlo aquí después).
 
 ## Reglas de contenido

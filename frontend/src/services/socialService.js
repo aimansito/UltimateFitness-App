@@ -27,7 +27,8 @@ const socialService = {
   guardarPrivacidad: (cambios) => datos(api.patch('/perfil/privacidad', cambios)),
   subirAvatar: (archivo) => {
     const form = new FormData();
-    form.append('avatar', archivo);
+    // Llega ya reducida a JPEG desde el navegador (ver SubirAvatar)
+    form.append('avatar', archivo, 'avatar.jpg');
     // Sin Content-Type explícito para que el navegador ponga el boundary del multipart
     return datos(api.post('/perfil/avatar', form, { headers: { 'Content-Type': undefined } }));
   },

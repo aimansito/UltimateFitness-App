@@ -94,6 +94,15 @@
   #cierreCta { position: absolute; top: 1515px; left: 0; right: 0; text-align: center; }
   #cierreCta h3 { font-size: 60px; }
   #cierreCta p { margin-top: 14px; font-family: 'Audiowide', sans-serif; font-size: 30px; letter-spacing: 0.14em; color: var(--oro); }
+  /* ---------- Subtítulos (voz) ---------- */
+  #subs { position: absolute; left: 70px; right: 70px; text-align: center; }
+  #subs span {
+    display: inline-block; margin: 0 9px; font-size: 62px; font-weight: 900; line-height: 1.18;
+    text-transform: uppercase; color: #fff; letter-spacing: 0.01em;
+    -webkit-text-stroke: 3px #000; paint-order: stroke fill;
+    text-shadow: 0 4px 22px rgba(0,0,0,0.85);
+  }
+  #subs span.activa { color: var(--oro); }
 </style>
 </head>
 <body>
@@ -151,6 +160,8 @@
     <div class="fila"><img src="../assets/logo-small.png" alt=""><span id="barraTitulo"></span><em id="barraNum"></em></div>
     <div id="segmentos"></div>
   </div>
+
+  <div id="subs" class="oculto"></div>
 
   <script src="../../video-cambio/escenas/comun.js"></script>
   <script>
@@ -269,6 +280,32 @@
       pB.querySelector('.recorte').style.clipPath = `inset(0 0 0 ${xAzul + 4}px)`;
     }
 
+    // Subtítulos: bloques de pocas palabras; la palabra que suena va en dorado.
+    // Posición: bajo el logo en la portada, arriba durante los ejercicios y abajo en el cierre.
+    let bloquePintado = -1;
+    function pintarSubs(t) {
+      const B = D.subtitulos || [];
+      let k = -1;
+      for (let j = 0; j < B.length; j++) if (t >= B[j].a && t < B[j].b) k = j;
+      mostrar('subs', k >= 0);
+      if (k < 0) return;
+      const el = $('subs');
+      if (bloquePintado !== k) {
+        el.innerHTML = '';
+        for (const w of B[k].palabras) { const sp = document.createElement('span'); sp.textContent = w.w; el.appendChild(sp); }
+        bloquePintado = k;
+      }
+      const top = t < D.portadaFin ? 560 : t >= D.fin ? 1650 : 330;
+      el.style.top = `${top}px`;
+      const p = salida(tramo(t, B[k].a, B[k].a + 0.12));
+      el.style.opacity = p;
+      el.style.transform = `scale(${0.92 + 0.08 * p})`;
+      [...el.children].forEach((sp, j) => {
+        const w = B[k].palabras[j];
+        sp.classList.toggle('activa', t >= w.a && (j === B[k].palabras.length - 1 ? t < w.b + 0.2 : t < B[k].palabras[j + 1].a));
+      });
+    }
+
     window.alTiempo = (t) => {
       if (!D) return;
       const pf = D.portadaFin;
@@ -337,6 +374,7 @@
       }
 
       pintarCorte(t);
+      pintarSubs(t);
     };
   </script>
 </body>

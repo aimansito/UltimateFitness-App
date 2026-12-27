@@ -37,7 +37,10 @@ class SeguridadRespuestaSubscriber
         $h->set('X-Frame-Options', 'DENY');
         $h->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $h->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-        $h->set('Cross-Origin-Resource-Policy', 'same-site');
+        // Las fotos (ImagenController) piden 'cross-origin': la web está en otro dominio que la API
+        if (!$h->has('Cross-Origin-Resource-Policy')) {
+            $h->set('Cross-Origin-Resource-Policy', 'same-site');
+        }
         if (!$h->has('Content-Security-Policy')) {
             $h->set('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
         }

@@ -119,14 +119,21 @@ async function montarPost(p) {
   const destino = carpeta(DIR.publicar, 'posts', p.id);
   const pagina = await abrirPagina('post.html', 1080, 1350);
   for (const [i, s] of p.slides.entries()) {
-    const slide = { ...s };
+    const slide = { ...s, total: p.slides.filter((x) => x.numero).length };
+    // capturas: ['nombre', { captura: 'nombre', desplazar: 300 }, ...] -> varios móviles
+    const varias = (lista) => lista.map((c) => (typeof c === 'string' ? { captura: c } : c))
+      .map((c) => ({ imagen: url(rutaApp(c.captura)), desplazar: c.desplazar || 0, tarjeta: !!c.tarjeta, ratio: c.ratio }));
+    // foto: ruta relativa a marketing/ (p. ej. 'modelo-strava/brasil.jpeg')
+    if (s.foto) slide.foto = url(path.resolve(DIR.assets, '../..', s.foto));
     if (s.captura) slide.imagen = url(rutaApp(s.captura));
+    if (s.capturas) slide.imagenes = varias(s.capturas);
     if (s.visual?.captura) slide.visual = { imagen: url(rutaApp(s.visual.captura)) };
+    if (s.visual?.capturas) slide.visual = { imagenes: varias(s.visual.capturas) };
     await pagina.evaluate((d) => window.pintar(d), slide);
     await pagina.screenshot({ path: path.join(destino, `${i + 1}.png`) });
   }
   await pagina.close();
-  fs.writeFileSync(path.join(destino, 'descripcion.txt'), `${p.texto}\n\n${HASHTAGS}\n`);
+  fs.writeFileSync(path.join(destino, 'descripcion.txt'), `${p.texto}\n\n${p.hashtags ?? HASHTAGS}\n`);
   console.log(`[post ${p.id}] listo`);
 }
 

@@ -3,12 +3,12 @@ nelmio_cors:
         allow_origin: ['https://ultimatefitnessuf.com', 'https://www.ultimatefitnessuf.com', 'http://localhost:5173', 'http://127.0.0.1:5173']
         allow_credentials: true
         allow_headers: ['Content-Type', 'Authorization', 'X-Requested-With']
-        allow_methods: ['POST', 'PUT', 'GET', 'DELETE', 'OPTIONS']
+        allow_methods: ['POST', 'PUT', 'PATCH', 'GET', 'DELETE', 'OPTIONS']
         max_age: 3600
 
     paths:
         '^/':
             allow_origin: ['https://ultimatefitnessuf.com', 'https://www.ultimatefitnessuf.com', 'http://localhost:5173', 'http://127.0.0.1:5173']
             allow_headers: ['Content-Type', 'Authorization', 'X-Requested-With']
-            allow_methods: ['POST', 'PUT', 'GET', 'DELETE', 'OPTIONS']
+            allow_methods: ['POST', 'PUT', 'PATCH', 'GET', 'DELETE', 'OPTIONS']
             allow_credentials: true

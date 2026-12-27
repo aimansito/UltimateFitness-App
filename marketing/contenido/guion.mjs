@@ -229,4 +229,91 @@ export const POSTS = [
       { tipo: 'consejo', numero: 3, dato: 'Falso', titulo: ['Las pesas te', 'ponen *enorme*'], cuerpo: 'Ganar músculo cuesta años de entreno y comida. Las pesas te dan forma y fuerza, no volumen de un día para otro.' },
     ],
   },
+  {
+    // 7 imágenes: portada con foto, 5 funciones con capturas reales de la app y cierre con foto.
+    // Las fotos son de marketing/modelo-strava; tarjeta-entreno es la imagen que genera la propia app
+    // con la foto de espalda (lib/capturas-funciones.mjs tarjeta-entreno).
+    id: '08-todo-en-una-app',
+    texto: 'Así llevas tu entreno y tu dieta con una sola app:\n\n'
+      + '01 Crea tus platos: eliges el alimento, pones los gramos y te calcula las kcal y las macros.\n'
+      + '02 Tu dieta de la semana, día a día. O pide tu plan gratis según tu peso, altura y actividad.\n'
+      + '03 Apunta cada serie y mira tu progreso en una gráfica. El entrenador inteligente te dice cuándo subir peso.\n'
+      + '04 Haz una foto o súbela y la app crea la imagen de tu entreno para compartirla.\n'
+      + '05 Publica tus entrenos y tus dietas, sigue a otros y copia lo que te guste.\n\n'
+      + 'Empieza gratis en ultimatefitnessuf.com (enlace en la bio).\n\n¿Qué es lo primero que probarías?',
+    hashtags: '#gym #gymtok #appfitness #dieta #macros #contarcalorias #rutinagym #progreso #fitness #ultimatefitness',
+    slides: [
+      { tipo: 'portada', foto: 'modelo-strava/brasil.jpeg', encuadre: 'center 30%', eyebrow: 'Una sola app', titulo: ['Tu entreno', 'y tu dieta,', '*en tu bolsillo*'] },
+      { tipo: 'app', numero: 1, titulo: ['Pon los gramos,', '*te da las macros*'], cuerpo: 'Eliges el alimento, apuntas los gramos y te calcula las kcal, proteína, carbohidratos y grasas de tu plato.', capturas: [{ captura: 'crear-plato', desplazar: 900 }, { captura: 'crear-plato', desplazar: 330 }] },
+      { tipo: 'app', numero: 2, titulo: ['Tu dieta,', '*día a día*'], cuerpo: 'Reparte tus platos por comidas y mira las kcal y macros de cada día. O pide tu plan gratis según tu peso, altura y actividad.', capturas: [{ captura: 'dieta-semana', desplazar: 880 }, { captura: 'plan-resultado', desplazar: 40 }] },
+      { tipo: 'app', numero: 3, titulo: ['Mira cómo', '*progresas*'], cuerpo: 'Apunta el peso y las repeticiones de cada serie y sigue tu evolución en la gráfica. Y te avisa cuando toca subir peso.', capturas: ['progreso-grafica', 'sugerencia'] },
+      { tipo: 'app', numero: 4, titulo: ['Haz la foto,', '*compártela*'], cuerpo: 'Haz una foto o súbela de la galería. La app crea la imagen con tu rutina, ejercicios y series, lista para tus redes.', capturas: [{ captura: 'registrar-entreno', desplazar: 150 }, { captura: 'tarjeta-entreno', tarjeta: true }] },
+      { tipo: 'app', numero: 5, titulo: ['Comparte también', 'tu *alimentación*'], cuerpo: 'Publica tus entrenos y tus dietas en tu perfil, sigue a otros y copia sus dietas con un toque.', capturas: [{ captura: 'perfil-aiman', desplazar: 340 }, { captura: 'dieta-publica', desplazar: 200 }] },
+      { tipo: 'cierre', foto: 'contenido/assets/fotos/cierre-gym.jpg', encuadre: 'center top', titulo: ['Empieza', '*gratis*'],
+        pasos: [['Regístrate', 'En menos de un minuto'], ['Pide tu plan a medida', 'Dieta y rutina según tus datos'], ['Entrena, apunta y comparte', 'Y mira cómo mejoras']],
+        boton: 'Enlace en la bio', extra: 'Además: calculadora de calorías, blog y entrenador personal con Premium.' },
+    ],
+  },
+  {
+    // Una sola imagen: cómo compartir tu entreno, en 5 pasos, con la historia real que genera la app
+    // (assets/app/historia-app.png, de lib/capturas-compartir.mjs con la foto de espalda)
+    id: '09-comparte-tu-entreno',
+    texto: 'Comparte tu entreno en Instagram, TikTok o WhatsApp en 5 pasos:\n\n'
+      + '01 Crea tu rutina.\n02 Dale a Empezar y apunta el peso y las repeticiones de cada serie.\n03 Mira tu gráfica.\n'
+      + '04 Marca cada ejercicio y pulsa Completar: haz una foto o elige una de la galería.\n'
+      + '05 La app le pone el tiempo, las series, los kilos y tus músculos. Compártela.\n\n'
+      + 'Gratis en ultimatefitnessuf.com (enlace en la bio).',
+    hashtags: '#gym #gymtok #entreno #rutinagym #progreso #historias #fitness #appfitness #ultimatefitness',
+    slides: [
+      { tipo: 'resumen', eyebrow: 'En 5 pasos', titulo: ['Comparte tu', '*entreno* en'], captura: 'historia-app', pie: 'Gratis · enlace en la bio',
+        pasos: [['Crea tu rutina', 'Toca el músculo y añade ejercicios'], ['Empieza y apunta tus pesos', 'Peso y repeticiones de cada serie'], ['Mira tu gráfica', 'Y cuándo toca subir peso'], ['Marca y completa', 'Haz una foto o elige una de la galería'], ['Compártela', 'Con tu tiempo, series y kilos']] },
+    ],
+  },
+  {
+    // Carrusel paso a paso del mismo flujo, con capturas reales de la rutina de espalda
+    id: '10-como-compartir-tu-entreno',
+    texto: 'Así haces la foto de tu entreno con tus datos encima:\n\n'
+      + '01 Crea tu rutina tocando el músculo en la figura.\n'
+      + '02 Dale a Empezar y apunta el peso y las repeticiones de cada serie.\n'
+      + '03 Mira tu progreso en la gráfica: te avisa cuando toca subir peso.\n'
+      + '04 Marca cada ejercicio y pulsa Completar: haz una foto o elige una de la galería.\n'
+      + '05 La app le pone el logo, el tiempo, las series, los kilos y tus músculos. Se guarda en tu perfil y la compartes donde quieras.\n\n'
+      + 'Gratis en ultimatefitnessuf.com (enlace en la bio).\n\n¿Cuánto volumen mueves tú en un día de espalda?',
+    hashtags: '#gym #gymtok #entreno #rutinadeespalda #progreso #historias #fitness #appfitness #ultimatefitness',
+    slides: [
+      { tipo: 'portada', titulo: ['Haz esta foto', 'de tu *entreno*'], visual: { capturas: [{ captura: 'historia-app', tarjeta: true, ratio: 16 / 9 }] } },
+      { tipo: 'app', contador: 'PASO', numero: 1, titulo: ['Crea tu', '*rutina*'], cuerpo: 'Toca el músculo en la figura, añade los ejercicios y reparte tus días de la semana.', capturas: ['rutinas_1_pecho', 'rutinas_4_dia'] },
+      { tipo: 'app', contador: 'PASO', numero: 2, titulo: ['Empieza y apunta', 'tus *pesos*'], cuerpo: 'Dale a Empezar para el cronómetro y en cada ejercicio apunta el peso y las repeticiones de cada serie.', capturas: [{ captura: 'rutina-dia', desplazar: 103 }, { captura: 'registrar-pesos', desplazar: 160 }] },
+      { tipo: 'app', contador: 'PASO', numero: 3, titulo: ['Mira tu', '*gráfica*'], cuerpo: 'Cada serie se guarda: ves tu récord, tu evolución y te avisa cuando toca subir peso.', capturas: ['progreso-grafica', 'sugerencia'] },
+      { tipo: 'app', contador: 'PASO', numero: 4, titulo: ['Marca y', '*completa*'], cuerpo: 'Marca cada ejercicio al terminarlo. Con todos hechos, pulsa Completar y haz una foto o elige una de la galería.', capturas: [{ captura: 'rutina-completar', desplazar: 103 }, { captura: 'rutina-foto', desplazar: 103 }] },
+      { tipo: 'app', contador: 'PASO', numero: 5, titulo: ['Compártela', '*donde quieras*'], cuerpo: 'La app le pone el logo, el tiempo, las series, los kilos y tus músculos. Se guarda en tu perfil y la subes a tus redes.', capturas: ['rutina-hecha', { captura: 'historia-app', tarjeta: true, ratio: 16 / 9 }] },
+      { tipo: 'cierre', foto: 'modelo-strava/pecho.jpeg', encuadre: 'center 30%', titulo: ['Comparte tu rutina', '*en tus redes*'], redes: ['Instagram', 'TikTok', 'WhatsApp'],
+        boton: 'Empieza gratis', extra: 'Enlace en la bio. Rutinas, dietas y progreso, todo en una app.' },
+    ],
+  },
+  {
+    // Una imagen para ganar seguidores: contenido de gym (rutinas, consejos, progreso, dieta) y la app
+    id: '11-sigueme',
+    texto: 'Si entrenas o quieres empezar, sígueme.\n\n'
+      + 'Subo rutinas completas con series y kilos, consejos de técnica y dieta, y cómo llevar tu progreso con la app gratis: '
+      + 'los músculos que trabajas, la gráfica de tus pesos y la foto de tu entreno con tus datos para compartirla.\n\n'
+      + 'Entrena con datos, no a ojo.\n\n¿Qué quieres ver primero?',
+    hashtags: '#gym #gymtok #rutinagym #entrenamiento #fitness #hipertrofia #ganarmusculo #consejosgym #progreso #ultimatefitness',
+    slides: [
+      { tipo: 'sigueme', eyebrow: 'Sígueme si entrenas',
+        capturas: ['grafica-evolucion', 'historia-app'],
+        burbujas: [
+          { icono: 'trofeo', arriba: 'NUEVO RÉCORD', dato: 'Press banca · 60 kg', donde: 'left:0;top:24px' },
+          { icono: 'pesa', arriba: 'VOLUMEN', dato: '11.880 kg', donde: 'left:672px;top:404px' },
+        ],
+        titulo: ['Entrena con datos,', '*no a ojo*'],
+        pilares: [
+          ['pesa', 'Rutinas completas', 'Series, kilos y los músculos que trabajas'],
+          ['progreso', 'Tu progreso en gráficas', 'Apunta tus pesos y mira cómo subes'],
+          ['camara', 'Comparte tu entreno', 'Tu foto con tus datos encima, lista para redes'],
+          ['idea', 'Consejos y dieta', 'Técnica, mitos del gym y qué comer'],
+        ],
+        boton: 'Sígueme' },
+    ],
+  },
 ];

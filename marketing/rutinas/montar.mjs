@@ -126,6 +126,7 @@ async function montar(clave) {
     titulo: video.titulo, grupos: video.grupos, duracion: video.duracion, web: MARCA.web,
     portadaFin: video.portadaFin, fin, cierre: CIERRE,
     ejercicios: lista, total: numEjercicios, cortes, app: url(rutaCaptura(clave)),
+    subtitulos: video.subtitulos || [],
   };
   if (prueba) {
     await renderPrueba(clave, datos, base, build, prueba.split('=')[1].split(',').map(Number));
@@ -139,13 +140,17 @@ async function montar(clave) {
   console.log(`[${clave}] composición`);
   fs.mkdirSync(DIR.salida, { recursive: true });
   const salida = path.join(DIR.salida, `rutina-${clave}.mp4`);
+  // Con `audio` (voz grabada aparte) el sonido dura todo el vídeo, cierre incluido
+  const audio = video.audio ? path.resolve(RAIZ, video.audio) : origen;
+  const filtroAudio = video.audio
+    ? `[2:a]apad=whole_dur=${total},atrim=0:${total}[a]`
+    : `[2:a]atrim=0:${fin},afade=t=out:st=${(fin - 0.7).toFixed(2)}:d=0.7,apad=whole_dur=${total}[a]`;
   await ffmpeg([
     '-i', barras(base),
     '-framerate', String(FPS), '-i', barras(path.join(build, 'capa', 'f%04d.png')),
-    '-i', barras(origen),
+    '-i', barras(audio),
     '-filter_complex',
-    `[1:v]format=rgba[c];[0:v][c]overlay=0:0:format=auto,format=yuv420p[v];` +
-    `[2:a]atrim=0:${fin},afade=t=out:st=${(fin - 0.7).toFixed(2)}:d=0.7,apad=whole_dur=${total}[a]`,
+    `[1:v]format=rgba[c];[0:v][c]overlay=0:0:format=auto,format=yuv420p[v];` + filtroAudio,
     '-map', '[v]', '-map', '[a]', '-t', String(total),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
     '-r', String(FPS), '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', barras(salida),

@@ -15,6 +15,11 @@ services:
                 region: '%env(SUPABASE_REGION)%'
                 endpoint: '%env(SUPABASE_STORAGE_URL)%'
                 use_path_style_endpoint: true
+                # Si la nube no responde, fallar rápido: AvatarStorage guarda entonces en la base de datos
+                retries: 1
+                http:
+                    connect_timeout: 5
+                    timeout: 20
                 credentials:
                     key: '%env(SUPABASE_ACCESS_KEY)%'
                     secret: '%env(SUPABASE_SECRET_KEY)%'

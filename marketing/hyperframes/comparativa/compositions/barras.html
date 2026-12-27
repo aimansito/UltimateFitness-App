@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: 'Audiowide'; src: url('assets/fonts/Audiowide-Regular.ttf') format('truetype'); }
+    #root { position: absolute; inset: 0; }
+    #barras-carta { position: absolute; left: 120px; top: 440px; width: 768px; padding: 22px 32px 22px; border-radius: 32px; background: rgba(14, 14, 14, 0.95); border: 2px solid rgba(204, 148, 26, 0.5); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+    #barras-titulo { font-family: 'Audiowide', sans-serif; font-size: 28px; letter-spacing: 0.3em; color: #cc941a; text-transform: uppercase; margin-bottom: 8px; }
+    .barras-grupo + .barras-grupo { margin-top: 12px; }
+    .barras-que { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 29px; color: #b9b9b9; margin-bottom: 2px; }
+    .barras-fila { display: flex; align-items: center; height: 46px; }
+    .barras-quien { width: 172px; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 28px; color: #fff; }
+    .barras-fila.con .barras-quien { color: #cc941a; }
+    .barras-pista { position: relative; width: 392px; height: 22px; border-radius: 11px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .barras-pista i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 11px; transform-origin: 0 50%; }
+    .barras-valor { width: 136px; text-align: right; font-family: 'Inter', sans-serif; font-weight: 900; font-size: 36px; color: #fff; }
+    .rojo i { background: #ff5a4f; }
+    .rojo .barras-valor { color: #ff5a4f; }
+    .oro i { background: #cc941a; }
+    .oro .barras-valor { color: #cc941a; }
+    .gris i { background: #8a8a8a; }
+  </style>
+  <div id="root" data-composition-id="barras" data-width="1080" data-height="1920">
+    <div id="barras-carta">
+      <p id="barras-titulo">En 8 semanas</p>
+      <div class="barras-grupo">
+        <p id="barras-que1" class="barras-que">Tiempo perdido cada día</p>
+        <div id="barras-f1" class="barras-fila sin rojo"><span class="barras-quien">Sin plan</span><span class="barras-pista"><i id="barras-b1" style="width: 100%"></i></span><span class="barras-valor">12 min</span></div>
+        <div id="barras-f2" class="barras-fila con oro"><span class="barras-quien">Con la app</span><span class="barras-pista"><i id="barras-b2" style="width: 9%"></i></span><span class="barras-valor">1 min</span></div>
+      </div>
+      <div class="barras-grupo">
+        <p id="barras-que2" class="barras-que">Kilos ganados en press banca</p>
+        <div id="barras-f3" class="barras-fila sin gris"><span class="barras-quien">Sin plan</span><span class="barras-pista"><i id="barras-b3" style="width: 3%"></i></span><span class="barras-valor">+0 kg</span></div>
+        <div id="barras-f4" class="barras-fila con oro"><span class="barras-quien">Con la app</span><span class="barras-pista"><i id="barras-b4" style="width: 100%"></i></span><span class="barras-valor">+5 kg</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#barras-carta', { opacity: 0, y: 30, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'expo.out' }, 0.15);
+    const fila = (n, t) => {
+      tl.fromTo(`#barras-b${n}`, { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: 'power3.out' }, t);
+      tl.fromTo(`#barras-f${n} .barras-valor`, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25, ease: 'power2.out' }, t + 0.3);
+    };
+    fila(1, 0.4);
+    fila(2, 0.6);
+    fila(3, 1.1);
+    fila(4, 1.3);
+    window.__timelines['barras'] = tl;
+  </script>
+</template>

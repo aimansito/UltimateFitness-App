@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0a0a0a;
+        --ink: #ffffff;
+        --oro: #cc941a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: var(--ground);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Tutorial de la app: «rutina y dieta gratis, a tu medida». Ver SPEC.md -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45.9" data-width="1080" data-height="1920">
+      <!-- El móvil con la grabación real de la app, de principio a fin de los pasos -->
+      <div id="movil" data-composition-id="movil" data-composition-src="compositions/movil.html"
+        data-start="0" data-duration="40.15" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 1"></div>
+
+      <!-- Textos de cada tramo, encima del móvil -->
+      <div id="gancho" data-composition-id="gancho" data-composition-src="compositions/gancho.html"
+        data-start="0" data-duration="4.9" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="paso1" data-composition-id="paso1" data-composition-src="compositions/paso1.html"
+        data-start="4.9" data-duration="9.7" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="paso2" data-composition-id="paso2" data-composition-src="compositions/paso2.html"
+        data-start="14.6" data-duration="9.2" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="paso3" data-composition-id="paso3" data-composition-src="compositions/paso3.html"
+        data-start="23.8" data-duration="8.95" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="paso4" data-composition-id="paso4" data-composition-src="compositions/paso4.html"
+        data-start="32.75" data-duration="7.4" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+
+      <!-- Cierre con la marca y la llamada a la acción -->
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html"
+        data-start="40.15" data-duration="5.75" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <!-- Voz en off (ElevenLabs), de principio a fin -->
+      <audio id="voz" src="assets/audio/voz.wav" data-start="0" data-duration="44.51" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

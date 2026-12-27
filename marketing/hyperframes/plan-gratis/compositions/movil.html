@@ -1,0 +1,134 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+    #movil-mancha {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 62% 40% at 50% 40%, rgba(204, 148, 26, 0.09), rgba(204, 148, 26, 0) 70%);
+    }
+    #movil-camara {
+      position: absolute;
+      left: 240px;
+      top: 596px;
+      width: 600px;
+      height: 1316px;
+    }
+    #movil-cuerpo {
+      position: absolute;
+      inset: 0;
+      border-radius: 88px;
+      background: linear-gradient(160deg, #2b2b2b 0%, #151515 38%, #0d0d0d 100%);
+      box-shadow: inset 0 0 0 2px #3a3a3a, inset 0 0 0 5px #0b0b0b, 0 40px 120px rgba(0, 0, 0, 0.8);
+    }
+    #movil-pantalla {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      width: 572px;
+      height: 1288px;
+      border-radius: 74px;
+      overflow: hidden;
+      background: #000;
+    }
+    #movil-estado {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 572px;
+      height: 48px;
+      background: #000;
+      z-index: 3;
+    }
+    #movil-hora {
+      position: absolute;
+      left: 58px;
+      top: 13px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 21px;
+      color: #fff;
+    }
+    #movil-isla {
+      position: absolute;
+      left: 211px;
+      top: 9px;
+      width: 150px;
+      height: 34px;
+      border-radius: 18px;
+      background: #000;
+      box-shadow: 0 0 0 1px #111;
+    }
+    #movil-iconos {
+      position: absolute;
+      right: 48px;
+      top: 15px;
+    }
+    #movil-pantalla video {
+      position: absolute;
+      left: 0;
+      top: 48px;
+      width: 572px;
+      height: 1240px;
+      object-fit: cover;
+    }
+  </style>
+  <div id="root" data-composition-id="movil" data-width="1080" data-height="1920">
+    <div id="movil-mancha"></div>
+    <div id="movil-camara">
+      <div id="movil-cuerpo"></div>
+      <div id="movil-pantalla">
+        <div id="movil-estado">
+          <span id="movil-hora" data-layout-ignore>9:41</span>
+          <div id="movil-isla"></div>
+          <svg id="movil-iconos" data-layout-ignore width="82" height="18" viewBox="0 0 82 18" aria-hidden="true">
+            <g fill="#fff">
+              <rect x="0" y="11" width="4" height="6" rx="1" /><rect x="6" y="8" width="4" height="9" rx="1" />
+              <rect x="12" y="5" width="4" height="12" rx="1" /><rect x="18" y="2" width="4" height="15" rx="1" />
+              <path d="M38 6.5a11 11 0 0 1 14 0l-1.6 1.8a8.5 8.5 0 0 0-10.8 0zM41 10a6.5 6.5 0 0 1 8 0l-1.6 1.8a4 4 0 0 0-4.8 0zM45 13.2l1.9 2.1-1.9 2-1.9-2z" />
+              <rect x="56" y="3" width="22" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="1.4" />
+              <rect x="58" y="5" width="16" height="8" rx="2" /><rect x="79.2" y="7" width="1.8" height="4" rx="0.9" fill-opacity="0.45" />
+            </g>
+          </svg>
+        </div>
+        <!-- Grabaciones reales de la app (lib/grabar-plan.mjs), recortadas y aceleradas -->
+        <video id="movil-gancho" class="clip" src="assets/grabaciones/plan.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="0" data-duration="4.9" data-media-start="33.4" data-track-index="0"></video>
+        <video id="movil-datos" class="clip" src="assets/grabaciones/plan.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="4.9" data-duration="4.8" data-media-start="1.7" data-playback-rate="1.94" data-track-index="0"></video>
+        <video id="movil-objetivo" class="clip" src="assets/grabaciones/plan.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="9.7" data-duration="4.9" data-media-start="11.01" data-playback-rate="2.84" data-track-index="0"></video>
+        <video id="movil-generar" class="clip" src="assets/grabaciones/plan.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="14.6" data-duration="2.5" data-media-start="24.92" data-playback-rate="1.18" data-track-index="0"></video>
+        <video id="movil-resultado" class="clip" src="assets/grabaciones/plan.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="17.1" data-duration="6.7" data-media-start="27.87" data-playback-rate="2.11" data-track-index="0"></video>
+        <video id="movil-reparto" class="clip" src="assets/grabaciones/plan.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="23.8" data-duration="4.9" data-media-start="42" data-playback-rate="1.14" data-track-index="0"></video>
+        <video id="movil-sustituir" class="clip" src="assets/grabaciones/rutina.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="28.7" data-duration="4.05" data-media-start="8.6" data-playback-rate="2.47" data-track-index="0"></video>
+        <video id="movil-progreso" class="clip" src="assets/grabaciones/progreso.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="32.75" data-duration="3.25" data-media-start="1.6" data-playback-rate="1.32" data-track-index="0"></video>
+        <video id="movil-sugerencia" class="clip" src="assets/grabaciones/progreso.mp4" muted playsinline data-hf-media-start-basis="local"
+          data-start="36" data-duration="4.15" data-media-start="5.88" data-playback-rate="1.91" data-track-index="0"></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set('#movil-camara', { transformOrigin: '50% 0%', scale: 1, opacity: 1 }, 0);
+    // Punch-in en las calorías y macros del plan
+    tl.fromTo('#movil-camara', { scale: 1 }, { scale: 1.12, duration: 0.45, ease: 'power2.inOut' }, 17.2);
+    tl.to('#movil-camara', { scale: 1, duration: 0.45, ease: 'power2.inOut' }, 20.95);
+    // Punch-in en la sugerencia del entrenador inteligente
+    tl.to('#movil-camara', { scale: 1.13, duration: 0.45, ease: 'power2.inOut' }, 35.95);
+    tl.to('#movil-camara', { scale: 1, duration: 0.45, ease: 'power2.inOut' }, 37.75);
+    // Salida hacia el cierre
+    tl.to('#movil-camara', { scale: 0.92, opacity: 0, duration: 0.36, ease: 'power3.in' }, 39.79);
+    tl.to('#movil-mancha', { opacity: 0, duration: 0.36, ease: 'power3.in' }, 39.79);
+    window.__timelines['movil'] = tl;
+  </script>
+</template>

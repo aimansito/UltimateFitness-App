@@ -1,0 +1,35 @@
+<template>
+  <style>
+    @font-face { font-family: 'Anton'; src: url('assets/fonts/Anton-Regular.ttf') format('truetype'); }
+    @font-face { font-family: 'Audiowide'; src: url('assets/fonts/Audiowide-Regular.ttf') format('truetype'); }
+    #root { position: absolute; inset: 0; }
+    #paso1-etiqueta { position: absolute; left: 120px; top: 318px; font-family: 'Audiowide', sans-serif; font-size: 30px; letter-spacing: 0.3em; color: #cc941a; text-transform: uppercase; }
+    #paso1-titulo { position: absolute; left: 120px; top: 364px; width: 768px; font-family: 'Anton', sans-serif; font-size: 88px; line-height: 0.98; color: #fff; text-transform: uppercase; white-space: nowrap; }
+    #paso1-titulo .w { display: inline-block; }
+    .paso1-sub { position: absolute; left: 120px; top: 470px; width: 768px; }
+    .paso1-sub p { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.2; color: #e8e8e8; }
+    .paso1-sub em { font-style: normal; color: #cc941a; }
+  </style>
+  <div id="root" data-composition-id="paso1" data-width="1080" data-height="1920">
+    <p id="paso1-etiqueta">Paso 1</p>
+    <h2 id="paso1-titulo"><span class="w">Cuéntale</span> <span class="w">cómo</span> <span class="w">eres</span></h2>
+    <div id="paso1-sub1" class="clip paso1-sub" data-start="2.88" data-duration="2.32" data-track-index="0"><p id="paso1-sub1-texto">Tu peso, tu altura y tu edad</p></div>
+    <div id="paso1-sub2" class="clip paso1-sub" data-start="5.2" data-duration="3" data-track-index="0"><p id="paso1-sub2-texto">Tu <em>objetivo</em>, los días y el tiempo que tienes</p></div>
+    <div id="paso1-sub3" class="clip paso1-sub" data-start="8.2" data-duration="1.5" data-track-index="0"><p id="paso1-sub3-texto">Y cómo <em>comes</em></p></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const entra = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'expo.out' }, t);
+    const sale = (sel, t) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.15, ease: 'power2.in' }, t);
+    entra('#paso1-etiqueta', 0);
+    tl.fromTo('#paso1-titulo .w', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power2.out', stagger: 0.07 }, 0.04);
+    entra('#paso1-sub1-texto', 2.88);
+    sale('#paso1-sub1-texto', 5.03);
+    entra('#paso1-sub2-texto', 5.2);
+    sale('#paso1-sub2-texto', 8.03);
+    entra('#paso1-sub3-texto', 8.2);
+    sale('#paso1-sub3-texto', 9.53);
+    sale(['#paso1-etiqueta', '#paso1-titulo'], 9.53);
+    window.__timelines['paso1'] = tl;
+  </script>
+</template>

@@ -39,3 +39,8 @@ restante, empezando 0,33 s después de cada corte del original (10,73 / 18,13 / 
 Cortes (`ini`), nombre, variante (`detalle`), series, zona, músculos de la figura y duración de cada
 rutina. Un ejercicio grabado en dos clips se marca con `continua: true` en el segundo.
 El diseño está en `escenas/capa.html`.
+
+**Espalda con voz** (`espaldaVoz`): la voz son 4 audios de WhatsApp seguidos (en `contenido/para-publicar/videos`)
+con la música del original muy baja. `sh montar-voz-espalda.sh` crea `fuentes/espalda-voz.mp4` (cada clip dura lo que
+se habla de ese ejercicio) y `fuentes/espalda-voz.m4a`. Los subtítulos, palabra a palabra, están en `VOZ_ESPALDA`
+de `guion.mjs`. Después: `node montar.mjs espaldaVoz`. Un vídeo con `audio` usa ese sonido entero, cierre incluido.

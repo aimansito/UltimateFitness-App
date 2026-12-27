@@ -33,28 +33,56 @@ export const statsDe = (ejercicios = [], duracionMinutos = null) => {
 };
 
 
+// Abre la imagen con lo que el navegador tenga: createImageBitmap (rápido) o, si falla
+// (Safari antiguo, HEIC del iPhone...), un <img>, que además respeta la orientación EXIF.
+async function abrirImagen(archivo) {
+  try {
+    const bitmap = await createImageBitmap(archivo, { imageOrientation: 'from-image' });
+    return { fuente: bitmap, ancho: bitmap.width, alto: bitmap.height, cerrar: () => bitmap.close?.() };
+  } catch {
+    const url = URL.createObjectURL(archivo);
+    try {
+      const img = await new Promise((ok, ko) => {
+        const i = new Image();
+        i.onload = () => ok(i);
+        i.onerror = ko;
+        i.src = url;
+      });
+      return { fuente: img, ancho: img.naturalWidth, alto: img.naturalHeight, cerrar: () => URL.revokeObjectURL(url) };
+    } catch {
+      URL.revokeObjectURL(url);
+      throw new Error('Tu navegador no puede abrir esta imagen. Prueba con una foto JPG.');
+    }
+  }
+}
+
 /**
  * Reduce la foto y la vuelve a codificar como JPEG en el navegador.
  * Al redibujarla se pierden los metadatos (EXIF con GPS, modelo del móvil...) y se
  * aplica la orientación correcta. El servidor vuelve a limpiar por si acaso.
+ * Así da igual lo que pese la foto del móvil: lo que se sube ocupa unos cientos de KB.
  */
-export async function prepararFoto(archivo) {
-  if (!archivo?.type?.startsWith('image/')) {
+export async function prepararFoto(archivo, { ladoMax = LADO_MAX, calidad = 0.86 } = {}) {
+  // Algunos móviles no dan tipo a las HEIC: se intenta abrir igualmente
+  if (!archivo || (archivo.type && !archivo.type.startsWith('image/'))) {
     throw new Error('Elige una imagen (JPG, PNG, WebP o HEIC si tu navegador la abre).');
   }
-  let bitmap;
-  try {
-    bitmap = await createImageBitmap(archivo, { imageOrientation: 'from-image' });
-  } catch {
-    throw new Error('Tu navegador no puede abrir esta imagen. Prueba con una foto JPG.');
+  const imagen = await abrirImagen(archivo);
+  if (!imagen.ancho || !imagen.alto) {
+    imagen.cerrar();
+    throw new Error('No se pudo procesar la imagen.');
   }
-  const escala = Math.min(1, LADO_MAX / Math.max(bitmap.width, bitmap.height));
+  const escala = Math.min(1, ladoMax / Math.max(imagen.ancho, imagen.alto));
   const canvas = document.createElement('canvas');
-  canvas.width = Math.round(bitmap.width * escala);
-  canvas.height = Math.round(bitmap.height * escala);
-  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close?.();
-  const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/jpeg', 0.86));
+  canvas.width = Math.max(1, Math.round(imagen.ancho * escala));
+  canvas.height = Math.max(1, Math.round(imagen.alto * escala));
+  const ctx = canvas.getContext('2d');
+  // Las PNG con transparencia quedarían negras en JPEG: fondo oscuro de la marca
+  ctx.fillStyle = '#0a0a0a';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(imagen.fuente, 0, 0, canvas.width, canvas.height);
+  imagen.cerrar();
+  const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/jpeg', calidad));
   if (!blob) throw new Error('No se pudo procesar la imagen.');
   return blob;
 }

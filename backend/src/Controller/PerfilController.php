@@ -222,8 +222,9 @@ class PerfilController extends AbstractController
             $url = $storage->guardar($archivo);
         } catch (\InvalidArgumentException $e) {
             return $this->json(['success' => false, 'error' => $e->getMessage()], Response::HTTP_BAD_REQUEST);
-        } catch (\Throwable) {
-            return $this->json(['success' => false, 'error' => 'No se pudo guardar la imagen'], Response::HTTP_INTERNAL_SERVER_ERROR);
+        } catch (\Throwable $e) {
+            error_log('Foto de perfil: no se pudo guardar: ' . $e->getMessage());
+            return $this->json(['success' => false, 'error' => 'No se pudo guardar la imagen. Inténtalo de nuevo en un momento.'], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 
         $anterior = $user->getFotoUrl();

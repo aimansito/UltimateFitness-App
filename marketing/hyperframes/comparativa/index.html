@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Anton'; src: url('assets/fonts/Anton-Regular.ttf') format('truetype'); }
+      @font-face { font-family: 'Audiowide'; src: url('assets/fonts/Audiowide-Regular.ttf') format('truetype'); }
+      :root {
+        --ground: #0b0b0c;
+        --ink: #ffffff;
+        --oro: #cc941a;
+        --rojo: #ff5a4f;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--ground); }
+      #escena { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+      #etiquetas { position: absolute; inset: 0; pointer-events: none; }
+      #velo { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.38) 55%, rgba(0, 0, 0, 0)); pointer-events: none; }
+
+      /* etiquetas que la escena 3D coloca encima de cada muñeco */
+      .et { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; transform: translate(-50%, -100%) scale(var(--s, 1)); transform-origin: 50% 100%; font-family: 'Inter', sans-serif; }
+      .pastilla { padding: 12px 22px; border-radius: 999px; font-weight: 800; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; }
+      #tag-sin { color: #fff; background: rgba(12, 12, 12, 0.82); border: 2px solid rgba(255, 255, 255, 0.85); }
+      #tag-con { color: #0a0a0a; background: var(--oro); border: 2px solid var(--oro); }
+      #duda { font-weight: 900; font-size: 128px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.7); }
+      .reloj { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 58px; letter-spacing: -0.01em; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75); }
+      .reloj svg { flex: none; }
+      #reloj-sin { color: var(--rojo); }
+      #reloj-con { color: var(--oro); }
+      .peso { font-weight: 900; font-size: 50px; letter-spacing: -0.01em; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8); }
+      #peso-sin { color: #fff; }
+      #peso-con { color: var(--oro); }
+      #peso-mas { position: absolute; left: 50%; top: 0; transform: translate(-50%, -8px); font-size: 34px; font-weight: 900; color: #fff; background: var(--oro); padding: 4px 14px; border-radius: 999px; opacity: 0; color: #0a0a0a; text-shadow: none; }
+      .carta { position: absolute; left: 0; top: 0; opacity: 0; border-radius: 30px; overflow: hidden; border: 3px solid rgba(204, 148, 26, 0.9); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 60px rgba(204, 148, 26, 0.18); }
+      .carta img { display: block; width: 100%; height: auto; }
+      #card-rutina { width: 560px; transform: translate(-50%, -50%) scale(var(--s, 1)); }
+      #card-peso { width: 500px; left: 600px; top: 1020px; transform: translate(-50%, var(--y, 0px)) scale(var(--s, 1)); }
+    </style>
+  </head>
+  <body>
+    <!-- Comparativa: alguien que va al gimnasio sin plan contra alguien que usa Ultimate Fitness. Ver SPEC.md -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.8" data-width="1080" data-height="1920">
+      <!-- Escena 3D: gimnasio y dos muñecos (assets/escena.js la dibuja en cada instante) -->
+      <canvas id="escena" class="clip" data-start="0" data-duration="31.8" data-track-index="0"></canvas>
+
+      <!-- Velo oscuro arriba para que los subtítulos se lean sobre la pared -->
+      <div id="velo" class="clip" data-start="0" data-duration="31.8" data-track-index="5" style="z-index: 1"></div>
+
+      <!-- Etiquetas pegadas a los muñecos; escena.js las coloca y las muestra -->
+      <div id="etiquetas" style="z-index: 2" class="clip" data-start="0" data-duration="26.4" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="tag-sin" class="et pastilla">Sin plan</div>
+        <div id="tag-con" class="et pastilla">Con la app</div>
+        <div id="duda" class="et">?</div>
+        <div id="reloj-sin" class="et reloj">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#ff5a4f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5" /><path d="M10 2h4" /></svg>
+          <span id="reloj-sin-n">0 min</span>
+        </div>
+        <div id="reloj-con" class="et reloj">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#cc941a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5" /><path d="M10 2h4" /></svg>
+          <span>1 min</span>
+        </div>
+        <div id="peso-sin" class="et peso">60 kg</div>
+        <div id="peso-con" class="et peso"><span id="peso-con-n">60 kg</span><span id="peso-mas">+2,5 kg</span></div>
+        <div id="card-rutina" class="carta"><img src="assets/app/rutina-hoy.png" alt="Rutina del día en la app" /></div>
+        <div id="card-peso" class="carta"><img src="assets/app/sube-peso.png" alt="La app te dice cuándo subir peso" /></div>
+      </div>
+
+      <!-- Subtítulos de 1 a 3 palabras, arriba (como en la referencia) -->
+      <div id="subtitulos" data-composition-id="subtitulos" data-composition-src="compositions/subtitulos.html"
+        data-start="0" data-duration="26.6" data-track-index="2" data-track-kind="captions"
+        data-width="1080" data-height="1920" style="z-index: 3"></div>
+
+      <!-- Contador de semanas mientras los dos hacen press de banca -->
+      <div id="semanas" data-composition-id="semanas" data-composition-src="compositions/semanas.html"
+        data-start="14.6" data-duration="8.15" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 3"></div>
+
+      <!-- Barras comparativas del resultado -->
+      <div id="barras" data-composition-id="barras" data-composition-src="compositions/barras.html"
+        data-start="22.85" data-duration="3.75" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 3"></div>
+
+      <!-- Cierre con la marca y la llamada a la acción -->
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html"
+        data-start="26.4" data-duration="5.4" data-track-index="4" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 5"></div>
+
+      <!-- Locución (ElevenLabs) -->
+      <audio id="voz" src="assets/audio/voz.mp3" data-start="0" data-duration="30.59" data-track-index="6" data-volume="1.26"></audio>
+    </div>
+    <script type="module" src="assets/escena.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

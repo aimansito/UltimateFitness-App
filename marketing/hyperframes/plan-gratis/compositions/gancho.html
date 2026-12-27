@@ -1,0 +1,30 @@
+<template>
+  <style>
+    @font-face { font-family: 'Anton'; src: url('assets/fonts/Anton-Regular.ttf') format('truetype'); }
+    #root { position: absolute; inset: 0; }
+    .gancho-titulo { position: absolute; left: 120px; top: 322px; width: 780px; font-family: 'Anton', sans-serif; font-size: 116px; line-height: 0.98; color: #fff; text-transform: uppercase; }
+    .gancho-titulo em { font-style: normal; color: #cc941a; }
+    .gancho-titulo .w { display: inline-block; }
+    #gancho-previa { position: absolute; left: 120px; top: 322px; width: 768px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 44px; color: #e8e8e8; }
+    #gancho-dos .gancho-titulo { top: 386px; font-size: 104px; }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <!-- Cuadro 0 = miniatura: la pregunta ya está en pantalla -->
+    <div id="gancho-uno" class="clip" data-start="0" data-duration="2.05" data-track-index="0">
+      <h1 class="gancho-titulo" id="gancho-pregunta"><span class="w">¿Quieres</span> <span class="w">rutina</span><br><span class="w">y</span> <span class="w">dieta</span> <span class="w"><em>gratis</em>?</span></h1>
+    </div>
+    <div id="gancho-dos" class="clip" data-start="2.05" data-duration="2.85" data-track-index="0">
+      <p id="gancho-previa">Hechas para ti,</p>
+      <h1 class="gancho-titulo" id="gancho-sin"><span class="w">sin</span> <span class="w">pagar</span> <span class="w">un</span><br><span class="w"><em>entrenador</em></span></h1>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set('#gancho-pregunta .w', { opacity: 1, filter: 'blur(0px)' }, 0);
+    tl.to('#gancho-pregunta', { opacity: 0, filter: 'blur(8px)', duration: 0.15, ease: 'power2.in' }, 1.88);
+    tl.fromTo('#gancho-previa', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'expo.out' }, 2.08);
+    tl.fromTo('#gancho-sin .w', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power2.out', stagger: 0.07 }, 2.18);
+    tl.to(['#gancho-previa', '#gancho-sin'], { opacity: 0, filter: 'blur(8px)', duration: 0.15, ease: 'power2.in' }, 4.73);
+    window.__timelines['gancho'] = tl;
+  </script>
+</template>

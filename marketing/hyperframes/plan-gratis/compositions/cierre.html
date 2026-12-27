@@ -1,0 +1,37 @@
+<template>
+  <style>
+    @font-face { font-family: 'Anton'; src: url('assets/fonts/Anton-Regular.ttf') format('truetype'); }
+    #root { position: absolute; inset: 0; background: #0a0a0a; }
+    #cierre-mancha { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 38% at 30% 34%, rgba(204, 148, 26, 0.1), rgba(204, 148, 26, 0) 70%); }
+    #cierre-logo { position: absolute; left: 120px; top: 318px; width: 190px; height: 197px; }
+    #cierre-titulo { position: absolute; left: 120px; top: 566px; width: 780px; font-family: 'Anton', sans-serif; font-size: 112px; line-height: 0.98; color: #fff; text-transform: uppercase; }
+    #cierre-titulo .w { display: inline-block; }
+    #cierre-oro { position: absolute; left: 120px; top: 802px; font-family: 'Anton', sans-serif; font-size: 66px; line-height: 1; color: #cc941a; text-transform: uppercase; }
+    #cierre-boton { position: absolute; left: 120px; top: 916px; display: flex; align-items: center; gap: 16px; padding: 26px 46px; border-radius: 999px; background: #cc941a; font-family: 'Inter', sans-serif; font-weight: 900; font-size: 34px; letter-spacing: 0.06em; color: #0a0a0a; text-transform: uppercase; }
+    #cierre-handle { position: absolute; left: 120px; top: 1062px; display: flex; align-items: center; gap: 14px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 38px; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="cierre-mancha"></div>
+    <img id="cierre-logo" src="assets/logo-uf.png" alt="Ultimate Fitness" />
+    <h2 id="cierre-titulo"><span class="w">Tu</span> <span class="w">rutina</span> <span class="w">y</span><br><span class="w">tu</span> <span class="w">dieta</span></h2>
+    <p id="cierre-oro">Gratis, a tu medida</p>
+    <div id="cierre-boton">Enlace en la bio
+      <svg width="34" height="22" viewBox="0 0 34 22" fill="none" stroke="#0a0a0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="11" x2="30" y2="11" /><polyline points="21,2 30,11 21,20" /></svg>
+    </div>
+    <p id="cierre-handle">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#cc941a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="#cc941a" stroke="none" /></svg>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="#cc941a" aria-hidden="true"><path d="M14 3c0 2.8 2.2 5 5 5v3c-1.8 0-3.5-.6-5-1.6v6.1c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.3 0 .7 0 1 .1v3.1c-.3-.1-.7-.2-1-.2-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V3h3z" /></svg>
+      @ultimatefitness.utf
+    </p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#cierre-mancha', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.inOut' }, 0);
+    tl.fromTo('#cierre-logo', { opacity: 0, filter: 'blur(8px)', scale: 0.92 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.5, ease: 'expo.out' }, 0.05);
+    tl.fromTo('#cierre-titulo .w', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power2.out', stagger: 0.16 }, 0.1);
+    tl.fromTo('#cierre-oro', { opacity: 0.25, color: '#5a4310' }, { opacity: 1, color: '#cc941a', duration: 0.3, ease: 'power2.out' }, 1.2);
+    tl.fromTo('#cierre-boton', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, 3.15);
+    tl.fromTo('#cierre-handle', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'expo.out' }, 3.45);
+    window.__timelines['cierre'] = tl;
+  </script>
+</template>

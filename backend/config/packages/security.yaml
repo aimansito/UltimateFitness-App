@@ -80,5 +80,7 @@ security:
         - { path: ^/api/platos/\d+$, roles: PUBLIC_ACCESS, methods: [GET] }
         - { path: ^/api/social/(seguidores|seguidos)/, roles: PUBLIC_ACCESS, methods: [GET] }
         - { path: ^/api/social/feed/, roles: PUBLIC_ACCESS, methods: [GET] }
+        # Fotos de perfil y de entreno guardadas en la base de datos (nombre aleatorio, como en un bucket público)
+        - { path: ^/api/imagenes/, roles: PUBLIC_ACCESS, methods: [GET] }
 
         - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }

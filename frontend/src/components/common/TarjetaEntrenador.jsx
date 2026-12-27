@@ -1,6 +1,7 @@
 import { Award, Star, Send } from 'lucide-react';
 import Card from './Card';
 import Button from './Button';
+import { urlFoto } from '../../services/socialService';
 
 function TarjetaEntrenador({ entrenador, onSolicitar, deshabilitado = false, motivoDeshabilitado = '' }) {
   const iniciales = `${entrenador.nombre?.charAt(0) || ''}${entrenador.apellidos?.charAt(0) || ''}`;
@@ -10,7 +11,7 @@ function TarjetaEntrenador({ entrenador, onSolicitar, deshabilitado = false, mot
       <div className="flex items-center gap-4 mb-4">
         {entrenador.foto_url ? (
           <img
-            src={entrenador.foto_url}
+            src={urlFoto(entrenador.foto_url)}
             alt={entrenador.nombre_completo}
             className="w-16 h-16 rounded-full object-cover border-2 border-uf-gold"
           />

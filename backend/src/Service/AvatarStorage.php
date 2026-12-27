@@ -2,6 +2,8 @@
 
 namespace App\Service;
 
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 use League\Flysystem\FilesystemOperator;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\AutowireServiceClosure;
@@ -10,7 +12,10 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 /**
  * Guarda fotos de perfil (carpeta avatars) y fotos de entreno (carpeta entrenos).
  *  - Con SUPABASE_STORAGE_URL configurado: Flysystem (S3), devuelve URL absoluta.
- *  - Sin él (desarrollo): public/uploads/avatars, devuelve ruta relativa "/uploads/avatars/...".
+ *  - Sin él, o si la nube falla: en la base de datos (tabla imagen_guardada), devuelve
+ *    "/api/imagenes/avatars/...", que sirve ImagenController. Render gratis no tiene disco
+ *    persistente, así que guardar en public/uploads perdería las fotos en cada reinicio.
+ *  - Las fotos antiguas en public/uploads ("/uploads/avatars/...") se siguen sirviendo y borrando.
  */
 class AvatarStorage
 {
@@ -27,7 +32,8 @@ class AvatarStorage
 
     public function __construct(
         #[Autowire('%kernel.project_dir%')] private string $projectDir,
-        #[AutowireServiceClosure('default.storage')] private \Closure $storage
+        #[AutowireServiceClosure('default.storage')] private \Closure $storage,
+        private Connection $conn
     ) {
     }
 
@@ -91,21 +97,53 @@ class AvatarStorage
         $nombre = $carpeta . '/' . bin2hex(random_bytes(16)) . '.' . self::EXTENSIONES[$mime];
 
         if ($this->usaNube()) {
-            $flujo = fopen($ruta, 'r');
-            $this->fs()->writeStream($nombre, $flujo);
-            if (is_resource($flujo)) {
-                fclose($flujo);
+            $flujo = null;
+            try {
+                $flujo = fopen($ruta, 'r');
+                $this->fs()->writeStream($nombre, $flujo);
+                return rtrim($this->basePublicaNube(), '/') . '/' . $nombre;
+            } catch (\Throwable $e) {
+                // Nube caída o mal configurada: la foto no se pierde, va a la base de datos
+                error_log('Imágenes: la nube falló, se guarda en la base de datos: ' . $e->getMessage());
+            } finally {
+                if (is_resource($flujo)) {
+                    fclose($flujo);
+                }
             }
-            return rtrim($this->basePublicaNube(), '/') . '/' . $nombre;
         }
 
-        $dir = $this->projectDir . '/public/uploads/' . $carpeta;
-        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
-            throw new \RuntimeException('No se pudo preparar la carpeta de imágenes');
-        }
-        $archivo->move($dir, basename($nombre));
+        return $this->guardarEnBd($nombre, $mime, $ruta);
+    }
 
-        return '/uploads/' . $nombre;
+    private function guardarEnBd(string $nombre, string $mime, string $ruta): string
+    {
+        $datos = file_get_contents($ruta);
+        if ($datos === false || $datos === '') {
+            throw new \RuntimeException('No se pudo leer la imagen subida');
+        }
+        $this->conn->executeStatement(
+            'INSERT INTO imagen_guardada (ruta, mime, datos, bytes, creado_en) VALUES (?, ?, ?, ?, ?)',
+            [$nombre, $mime, $datos, strlen($datos), (new \DateTimeImmutable())->format('Y-m-d H:i:s')],
+            [ParameterType::STRING, ParameterType::STRING, ParameterType::LARGE_OBJECT, ParameterType::INTEGER, ParameterType::STRING]
+        );
+
+        return '/api/imagenes/' . $nombre;
+    }
+
+    /**
+     * Imagen guardada en la base de datos, o null si no existe.
+     *
+     * @return array{mime: string, datos: string}|null
+     */
+    public function leerDeBd(string $nombre): ?array
+    {
+        $fila = $this->conn->fetchAssociative('SELECT mime, datos FROM imagen_guardada WHERE ruta = ?', [$nombre]);
+        if ($fila === false) {
+            return null;
+        }
+        $datos = is_resource($fila['datos']) ? stream_get_contents($fila['datos']) : (string) $fila['datos'];
+
+        return ['mime' => (string) $fila['mime'], 'datos' => (string) $datos];
     }
 
     /** Borra una foto guardada por este servicio. Ignora URLs ajenas. */
@@ -121,6 +159,11 @@ class AvatarStorage
         }
 
         try {
+            if (preg_match('#^/api/imagenes/' . $carpeta . '/([a-f0-9]{32}\.(?:jpg|png|webp))$#', $url, $m)) {
+                $this->conn->executeStatement('DELETE FROM imagen_guardada WHERE ruta = ?', [$carpeta . '/' . $m[1]]);
+                return;
+            }
+
             if (preg_match('#^/uploads/' . $carpeta . '/([a-f0-9]{32}\.(?:jpg|png|webp))$#', $url, $m)) {
                 $fichero = $this->projectDir . '/public/uploads/' . $carpeta . '/' . $m[1];
                 if (is_file($fichero)) {

@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .sub { position: absolute; left: 120px; top: 318px; width: 768px; text-align: center; }
+    .sub p { display: inline-block; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 64px; line-height: 1.12; letter-spacing: -0.015em; color: #fff; text-shadow: 0 4px 22px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9); }
+    .sub em { font-style: normal; color: #e0a526; }
+  </style>
+  <div id="root" data-composition-id="subtitulos" data-width="1080" data-height="1920">
+    <div id="sub1" class="clip sub" data-start="0.0" data-duration="1.1" data-track-index="0"><p id="sub1-texto">Dos personas,</p></div>
+    <div id="sub2" class="clip sub" data-start="1.1" data-duration="1.3" data-track-index="0"><p id="sub2-texto">mismo <em>gimnasio</em>.</p></div>
+    <div id="sub3" class="clip sub" data-start="2.4" data-duration="1.88" data-track-index="0"><p id="sub3-texto">Solo una tiene <em>plan</em>.</p></div>
+    <div id="sub4" class="clip sub" data-start="4.28" data-duration="1.12" data-track-index="0"><p id="sub4-texto">Sin plan,</p></div>
+    <div id="sub5" class="clip sub" data-start="5.4" data-duration="1.15" data-track-index="0"><p id="sub5-texto">¿qué toca <em>hoy</em>?</p></div>
+    <div id="sub6" class="clip sub" data-start="6.55" data-duration="1.3" data-track-index="0"><p id="sub6-texto">Das vueltas…</p></div>
+    <div id="sub7" class="clip sub" data-start="7.85" data-duration="2.08" data-track-index="0"><p id="sub7-texto"><em>12 minutos</em> perdidos.</p></div>
+    <div id="sub8" class="clip sub" data-start="9.93" data-duration="0.69" data-track-index="0"><p id="sub8-texto">Con la app,</p></div>
+    <div id="sub9" class="clip sub" data-start="10.62" data-duration="0.8" data-track-index="0"><p id="sub9-texto">abres tu <em>rutina</em></p></div>
+    <div id="sub10" class="clip sub" data-start="11.42" data-duration="1.38" data-track-index="0"><p id="sub10-texto">y vas <em>directo</em>.</p></div>
+    <div id="sub11" class="clip sub" data-start="12.8" data-duration="1.92" data-track-index="0"><p id="sub11-texto">En <em>1 minuto</em>, a entrenar.</p></div>
+    <div id="sub12" class="clip sub" data-start="14.72" data-duration="0.98" data-track-index="0"><p id="sub12-texto">Sin apuntar,</p></div>
+    <div id="sub13" class="clip sub" data-start="15.7" data-duration="0.78" data-track-index="0"><p id="sub13-texto">levantas <em>lo mismo</em></p></div>
+    <div id="sub14" class="clip sub" data-start="16.48" data-duration="1.26" data-track-index="0"><p id="sub14-texto">cada semana.</p></div>
+    <div id="sub15" class="clip sub" data-start="17.74" data-duration="1.22" data-track-index="0"><p id="sub15-texto">La app guarda tus <em>kilos</em></p></div>
+    <div id="sub16" class="clip sub" data-start="18.96" data-duration="1.86" data-track-index="0"><p id="sub16-texto">y te dice cuándo <em>subir</em>.</p></div>
+    <div id="sub17" class="clip sub" data-start="20.82" data-duration="2.12" data-track-index="0"><p id="sub17-texto"><em>+5 kg</em> en 8 semanas.</p></div>
+    <div id="sub18" class="clip sub" data-start="22.94" data-duration="1.08" data-track-index="0"><p id="sub18-texto">Mismo esfuerzo,</p></div>
+    <div id="sub19" class="clip sub" data-start="24.02" data-duration="1.4" data-track-index="0"><p id="sub19-texto">distinto <em>resultado</em>.</p></div>
+    <div id="sub20" class="clip sub" data-start="25.42" data-duration="1.18" data-track-index="0"><p id="sub20-texto">¿Tú cuál <em>eres</em>?</p></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // cada frase entra con un golpe corto (como los subtítulos palabra a palabra de la referencia)
+    const entra = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.86, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: 'back.out(2.2)' }, t);
+    entra('#sub2-texto', 1.1);
+    entra('#sub3-texto', 2.4);
+    entra('#sub4-texto', 4.28);
+    entra('#sub5-texto', 5.4);
+    entra('#sub6-texto', 6.55);
+    entra('#sub7-texto', 7.85);
+    entra('#sub8-texto', 9.93);
+    entra('#sub9-texto', 10.62);
+    entra('#sub10-texto', 11.42);
+    entra('#sub11-texto', 12.8);
+    entra('#sub12-texto', 14.72);
+    entra('#sub13-texto', 15.7);
+    entra('#sub14-texto', 16.48);
+    entra('#sub15-texto', 17.74);
+    entra('#sub16-texto', 18.96);
+    entra('#sub17-texto', 20.82);
+    entra('#sub18-texto', 22.94);
+    entra('#sub19-texto', 24.02);
+    entra('#sub20-texto', 25.42);
+    window.__timelines['subtitulos'] = tl;
+  </script>
+</template>

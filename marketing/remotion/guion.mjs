@@ -408,4 +408,37 @@ export const VIDEOS = [
       { toma: { de: 'clips/copy.mp4', ini: 4.2, x: 0.5 }, eyebrow: 'Todo gratis', titulo: 'Ultimate\nFitness', texto: `Todo gratis, en ${UF.texto}.`, voz: `Todo gratis, en ${UF.voz}.` },
     ],
   },
+  // ── Problema → la app lo resuelve (10-15 s, metraje propio + capturas reales del plan a tu medida) ──
+  {
+    id: '34-dieta-de-otro',
+    estilo: 'funciones',
+    voz: { velocidad: 1.4, pausa: 0.08 },
+    cola: 1.0,
+    titulo: 'Deja de copiar la dieta de otro',
+    descripcion: 'La dieta de otro no está hecha para tu cuerpo. Pon tu peso, tu altura y cómo es tu día: la app calcula lo que gastas de verdad y te da una dieta de 7 días, plato a plato y con sus macros.\n\nTe la regalamos al registrarte en ultimatefitnessuf.com (enlace en la bio).\n\n¿Cuántas dietas has copiado ya?',
+    hashtags: '#dieta #dietapersonalizada #perdergrasa #macros #calorias #nutricion #gym #gymtok #fitness #ultimatefitness',
+    frases: [
+      { toma: { de: 'video-cambio/fuentes/video1.mp4', ini: 10.9, x: 0.5 }, gancho: { antes: 'Deja de copiar la dieta', grande: 'de otro' }, texto: 'Deja de copiar la dieta de otro.' },
+      { toma: { de: 'video-cambio/fuentes/video1.mp4', ini: 8.9, x: 0.5 }, captura: 'plan-form', desplazar: 420, eyebrow: '01 · Tus datos', titulo: 'Tu peso,\ntu día a día', texto: 'Pon tu peso, tu altura y cómo es tu día.' },
+      { toma: { de: 'rutinas/fuentes/fullbody.mp4', ini: 21.0, x: 0.6 }, captura: 'plan-resultado', desplazar: 520, eyebrow: '02 · Tu gasto', titulo: 'Lo que gastas\nde verdad', texto: 'Calcula lo que gastas de verdad.' },
+      { toma: { de: 'rutinas/fuentes/fullbody.mp4', ini: 43.0, x: 0.55 }, captura: 'dieta-semana', desplazar: 900, eyebrow: '03 · Tu dieta', titulo: '7 días\ncon macros', texto: 'Y te da tu dieta de siete días, plato a plato.' },
+      { toma: { de: 'clips/copy.mp4', ini: 1.0, x: 0.5 }, eyebrow: 'Gratis al registrarte', titulo: 'Ultimate\nFitness', texto: `Gratis al registrarte, en ${UF.texto}.`, voz: `Gratis al registrarte, en ${UF.voz}.` },
+    ],
+  },
+  {
+    id: '35-mismo-peso',
+    estilo: 'funciones',
+    voz: { velocidad: 1.4, pausa: 0.08 },
+    cola: 1.0,
+    titulo: '¿Llevas meses levantando lo mismo?',
+    descripcion: 'Si llevas meses con el mismo peso, no es tu genética: te falta un plan para progresar. Apunta tus series y el entrenador inteligente te dice en la siguiente sesión si toca subir peso, hacer una repetición más o descargar.\n\nGratis en ultimatefitnessuf.com (enlace en la bio).\n\n¿Cuánto llevas estancado?',
+    hashtags: '#gym #gymtok #estancado #sobrecargaprogresiva #ganarmusculo #hipertrofia #pressbanca #fitness #consejosgym #ultimatefitness',
+    frases: [
+      { toma: { de: 'rutinas/fuentes/fullbody.mp4', ini: 19.6, x: 0.6 }, gancho: { antes: '¿Llevas meses levantando', grande: '¿60 kg?' }, texto: '¿Llevas meses levantando el mismo peso?' },
+      { toma: { de: 'video-cambio/fuentes/video1.mp4', ini: 4.1, x: 0.5 }, captura: 'sugerencia', desplazar: 520, eyebrow: '01 · Apunta', titulo: 'Tus series,\nal acabar', texto: 'Apunta tus series al acabar.' },
+      { toma: { de: 'rutinas/fuentes/fullbody.mp4', ini: 58.0, x: 0.5 }, captura: 'sugerencia', eyebrow: '02 · Entrenador inteligente', titulo: 'Te dice\nqué toca', texto: 'Y en la siguiente sesión te dice qué toca: subir peso o una repetición más.' },
+      { toma: { de: 'pierna/piernaoriginal.mp4', ini: 9.0, x: 0.4 }, captura: 'progreso-grafica', eyebrow: '03 · Progreso', titulo: 'Cada semana,\nun poco más', texto: 'Cada semana, un poco más.' },
+      { toma: { de: 'clips/copy.mp4', ini: 1.0, x: 0.5 }, eyebrow: 'Gratis', titulo: 'Ultimate\nFitness', texto: `Gratis, en ${UF.texto}.`, voz: `Gratis, en ${UF.voz}.` },
+    ],
+  },
 ];
