@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import CalculadoraNutricional from '../../components/dieta/CalculadoraNutricional';
 import SeccionComida from '../../components/dieta/SeccionComida';
+import { perfilADatos } from '../../utils/calculoNutricional';
 import { Apple, Coffee, Moon, Sunrise, UtensilsCrossed } from 'lucide-react';
 
 const DIAS_SEMANA = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
@@ -226,7 +227,7 @@ function CrearDieta() {
         </div>
 
         {/* CALCULADORA */}
-        <CalculadoraNutricional onCalcular={setNecesidades} />
+        <CalculadoraNutricional onCalcular={setNecesidades} valoresIniciales={perfilADatos(user)} />
 
         {/* COMPARADOR OBJETIVOS */}
         {necesidades && (

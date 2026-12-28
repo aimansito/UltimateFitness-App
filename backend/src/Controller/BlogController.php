@@ -31,10 +31,13 @@ class BlogController extends AbstractController
             ->andWhere('bp.fechaPublicacion <= :now')
             ->andWhere('bp.esPremium = 0')
             ->setParameter('now', new \DateTime())
-            ->orderBy('RAND()')
-            ->setMaxResults(2);
+            ->orderBy('bp.fechaPublicacion', 'DESC')
+            ->setMaxResults(12);
 
+        // DQL no admite RAND(): se cogen los más recientes y se eligen 2 al azar en PHP
         $posts = $qb->getQuery()->getResult();
+        shuffle($posts);
+        $posts = array_slice($posts, 0, 2);
 
         return $this->json([
             'success' => true,

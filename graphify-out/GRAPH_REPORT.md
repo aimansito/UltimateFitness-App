@@ -1,11 +1,11 @@
 # Graph Report - .  (2026-12-28)
 
 ## Corpus Check
-- 282 files · ~14,852,832 words
+- 283 files · ~14,853,320 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1980 nodes · 2223 edges · 277 communities detected
+- 1988 nodes · 2231 edges · 278 communities detected
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
@@ -287,11 +287,12 @@
 - [[_COMMUNITY_Community 274|Community 274]]
 - [[_COMMUNITY_Community 275|Community 275]]
 - [[_COMMUNITY_Community 276|Community 276]]
+- [[_COMMUNITY_Community 277|Community 277]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `Usuario` - 89 edges
 2. `Entrenador` - 56 edges
-3. `Plato` - 40 edges
+3. `Plato` - 42 edges
 4. `Entrenamiento` - 38 edges
 5. `AdminController` - 35 edges
 6. `Dieta` - 35 edges
@@ -722,124 +723,124 @@ Cohesion: 0.4
 Nodes (1): Version20261227100000
 
 ### Community 104 - "Community 104"
-Cohesion: 0.5
-Nodes (1): SincronizarMigracionesCommand
+Cohesion: 0.4
+Nodes (1): Version20261228100000
 
 ### Community 105 - "Community 105"
 Cohesion: 0.5
-Nodes (1): ContactoController
+Nodes (1): SincronizarMigracionesCommand
 
 ### Community 106 - "Community 106"
-Cohesion: 0.4
-Nodes (1): EntrenadorDietasController
+Cohesion: 0.5
+Nodes (1): ContactoController
 
 ### Community 107 - "Community 107"
 Cohesion: 0.4
-Nodes (1): VerificacionEmailController
+Nodes (1): EntrenadorDietasController
 
 ### Community 108 - "Community 108"
 Cohesion: 0.4
-Nodes (1): DietaPlatoRepository
+Nodes (1): VerificacionEmailController
 
 ### Community 109 - "Community 109"
+Cohesion: 0.4
+Nodes (1): DietaPlatoRepository
+
+### Community 110 - "Community 110"
 Cohesion: 0.6
 Nodes (3): MuscleMap(), musculosDe(), normalizarGrupo()
 
-### Community 110 - "Community 110"
+### Community 111 - "Community 111"
 Cohesion: 0.4
 Nodes (0): 
-
-### Community 111 - "Community 111"
-Cohesion: 0.5
-Nodes (2): fechaCorta(), TarjetaPublicacion()
 
 ### Community 112 - "Community 112"
-Cohesion: 0.4
-Nodes (0): 
+Cohesion: 0.5
+Nodes (2): fechaCorta(), TarjetaPublicacion()
 
 ### Community 113 - "Community 113"
 Cohesion: 0.4
 Nodes (0): 
 
 ### Community 114 - "Community 114"
+Cohesion: 0.4
+Nodes (0): 
+
+### Community 115 - "Community 115"
 Cohesion: 0.5
 Nodes (1): CrearEntrenamientoController
 
-### Community 115 - "Community 115"
+### Community 116 - "Community 116"
 Cohesion: 0.67
 Nodes (1): EntrenadorEntrenamientoDetalleController
 
-### Community 116 - "Community 116"
+### Community 117 - "Community 117"
 Cohesion: 0.67
 Nodes (1): EntrenadorEntrenamientosController
 
-### Community 117 - "Community 117"
+### Community 118 - "Community 118"
 Cohesion: 0.5
 Nodes (1): GuardarDietaController
 
-### Community 118 - "Community 118"
+### Community 119 - "Community 119"
 Cohesion: 0.5
 Nodes (1): MisDietasController
 
-### Community 119 - "Community 119"
+### Community 120 - "Community 120"
 Cohesion: 0.5
 Nodes (1): PagoController
 
-### Community 120 - "Community 120"
+### Community 121 - "Community 121"
 Cohesion: 0.5
 Nodes (1): RegistroController
 
-### Community 121 - "Community 121"
+### Community 122 - "Community 122"
 Cohesion: 0.5
 Nodes (1): UsuarioDietasController
 
-### Community 122 - "Community 122"
+### Community 123 - "Community 123"
 Cohesion: 0.5
 Nodes (1): AdminAccessSubscriber
 
-### Community 123 - "Community 123"
+### Community 124 - "Community 124"
 Cohesion: 0.5
 Nodes (1): OwnerAccessSubscriber
 
-### Community 124 - "Community 124"
+### Community 125 - "Community 125"
 Cohesion: 0.5
 Nodes (1): SeguridadRespuestaSubscriber
 
-### Community 125 - "Community 125"
+### Community 126 - "Community 126"
 Cohesion: 0.5
 Nodes (1): EntrenadorLoginSuccessHandler
 
-### Community 126 - "Community 126"
+### Community 127 - "Community 127"
 Cohesion: 0.5
 Nodes (1): LoginFailureHandler
 
-### Community 127 - "Community 127"
+### Community 128 - "Community 128"
 Cohesion: 0.5
 Nodes (1): UsuarioLoginSuccessHandler
 
-### Community 128 - "Community 128"
+### Community 129 - "Community 129"
 Cohesion: 0.5
 Nodes (1): VerificacionEmailChecker
 
-### Community 129 - "Community 129"
+### Community 130 - "Community 130"
 Cohesion: 0.5
 Nodes (0): 
 
-### Community 130 - "Community 130"
+### Community 131 - "Community 131"
 Cohesion: 0.67
 Nodes (2): Ejercicio(), notaUtil()
 
-### Community 131 - "Community 131"
+### Community 132 - "Community 132"
 Cohesion: 0.5
 Nodes (0): 
-
-### Community 132 - "Community 132"
-Cohesion: 0.83
-Nodes (3): enlaceDetalle(), humanizar(), TarjetaItemSocial()
 
 ### Community 133 - "Community 133"
-Cohesion: 0.5
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): enlaceDetalle(), humanizar(), TarjetaItemSocial()
 
 ### Community 134 - "Community 134"
 Cohesion: 0.5
@@ -858,76 +859,76 @@ Cohesion: 0.5
 Nodes (0): 
 
 ### Community 138 - "Community 138"
-Cohesion: 0.67
-Nodes (1): Kernel
+Cohesion: 0.5
+Nodes (0): 
 
 ### Community 139 - "Community 139"
 Cohesion: 0.67
-Nodes (1): AuthController
+Nodes (1): Kernel
 
 ### Community 140 - "Community 140"
 Cohesion: 0.67
-Nodes (1): DietasPublicasController
+Nodes (1): AuthController
 
 ### Community 141 - "Community 141"
 Cohesion: 0.67
-Nodes (1): EntrenadorAuthController
+Nodes (1): DietasPublicasController
 
 ### Community 142 - "Community 142"
 Cohesion: 0.67
-Nodes (1): HealthController
+Nodes (1): EntrenadorAuthController
 
 ### Community 143 - "Community 143"
 Cohesion: 0.67
-Nodes (1): ImagenController
+Nodes (1): HealthController
 
 ### Community 144 - "Community 144"
 Cohesion: 0.67
-Nodes (1): Guardado
+Nodes (1): ImagenController
 
 ### Community 145 - "Community 145"
 Cohesion: 0.67
-Nodes (1): RegistroSerie
+Nodes (1): Guardado
 
 ### Community 146 - "Community 146"
 Cohesion: 0.67
-Nodes (1): Seguimiento
+Nodes (1): RegistroSerie
 
 ### Community 147 - "Community 147"
 Cohesion: 0.67
-Nodes (1): ResponseListener
+Nodes (1): Seguimiento
 
 ### Community 148 - "Community 148"
 Cohesion: 0.67
-Nodes (1): DiaEjercicioRepository
+Nodes (1): ResponseListener
 
 ### Community 149 - "Community 149"
 Cohesion: 0.67
-Nodes (1): DiaEntrenamientoRepository
+Nodes (1): DiaEjercicioRepository
 
 ### Community 150 - "Community 150"
 Cohesion: 0.67
-Nodes (1): EntrenamientoEjercicioRepository
+Nodes (1): DiaEntrenamientoRepository
 
 ### Community 151 - "Community 151"
 Cohesion: 0.67
-Nodes (0): 
+Nodes (1): EntrenamientoEjercicioRepository
 
 ### Community 152 - "Community 152"
 Cohesion: 0.67
-Nodes (1): Button()
+Nodes (0): 
 
 ### Community 153 - "Community 153"
 Cohesion: 0.67
-Nodes (0): 
+Nodes (1): Button()
 
 ### Community 154 - "Community 154"
 Cohesion: 0.67
 Nodes (0): 
 
 ### Community 155 - "Community 155"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 1.0
+Nodes (2): normalizar(), SelectorPlatos()
 
 ### Community 156 - "Community 156"
 Cohesion: 0.67
@@ -946,16 +947,16 @@ Cohesion: 0.67
 Nodes (0): 
 
 ### Community 160 - "Community 160"
-Cohesion: 1.0
-Nodes (2): Avatar(), iniciales()
+Cohesion: 0.67
+Nodes (0): 
 
 ### Community 161 - "Community 161"
 Cohesion: 0.67
 Nodes (0): 
 
 ### Community 162 - "Community 162"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 1.0
+Nodes (2): Avatar(), iniciales()
 
 ### Community 163 - "Community 163"
 Cohesion: 0.67
@@ -967,30 +968,30 @@ Nodes (0):
 
 ### Community 165 - "Community 165"
 Cohesion: 0.67
-Nodes (1): CrearPlato()
+Nodes (0): 
 
 ### Community 166 - "Community 166"
 Cohesion: 0.67
-Nodes (1): DetalleDieta()
+Nodes (0): 
 
 ### Community 167 - "Community 167"
 Cohesion: 0.67
-Nodes (0): 
+Nodes (1): CrearPlato()
 
 ### Community 168 - "Community 168"
 Cohesion: 0.67
-Nodes (1): MisPlatos()
+Nodes (1): DetalleDieta()
 
 ### Community 169 - "Community 169"
 Cohesion: 0.67
 Nodes (0): 
 
 ### Community 170 - "Community 170"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (1): MisPlatos()
 
 ### Community 171 - "Community 171"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 172 - "Community 172"
@@ -1413,220 +1414,222 @@ Nodes (0):
 Cohesion: 1.0
 Nodes (0): 
 
+### Community 277 - "Community 277"
+Cohesion: 1.0
+Nodes (0): 
+
 ## Knowledge Gaps
-- **Thin community `Community 170`** (2 nodes): `walk()`, `check_links.js`
+- **Thin community `Community 172`** (2 nodes): `walk()`, `check_links.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 171`** (2 nodes): `replace-emojis.js`, `processFile()`
+- **Thin community `Community 173`** (2 nodes): `replace-emojis.js`, `processFile()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 172`** (2 nodes): `ProtectedRouteEntrenador.jsx`, `ProtectedRouteEntrenador()`
+- **Thin community `Community 174`** (2 nodes): `ProtectedRouteEntrenador.jsx`, `ProtectedRouteEntrenador()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 173`** (2 nodes): `Modal.jsx`, `Modal()`
+- **Thin community `Community 175`** (2 nodes): `Modal.jsx`, `Modal()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 174`** (2 nodes): `BlogCard()`, `BlogCard.jsx`
+- **Thin community `Community 176`** (2 nodes): `BlogCard()`, `BlogCard.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 175`** (2 nodes): `SelectorDietaDia.jsx`, `SelectorDietaDia()`
+- **Thin community `Community 177`** (2 nodes): `SelectorDietaDia.jsx`, `SelectorDietaDia()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 176`** (2 nodes): `AvisoPlanGratis()`, `AvisoPlanGratis.jsx`
+- **Thin community `Community 178`** (2 nodes): `AvisoPlanGratis()`, `AvisoPlanGratis.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 177`** (2 nodes): `Badge()`, `Badge.jsx`
+- **Thin community `Community 179`** (2 nodes): `Badge()`, `Badge.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 178`** (2 nodes): `Card()`, `Card.jsx`
+- **Thin community `Community 180`** (2 nodes): `Card()`, `Card.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 179`** (2 nodes): `CookieBanner()`, `CookieBanner.jsx`
+- **Thin community `Community 181`** (2 nodes): `CookieBanner()`, `CookieBanner.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 180`** (2 nodes): `Icono.jsx`, `Icono()`
+- **Thin community `Community 182`** (2 nodes): `Icono.jsx`, `Icono()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 181`** (2 nodes): `Input.jsx`, `Input()`
+- **Thin community `Community 183`** (2 nodes): `Input.jsx`, `Input()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 182`** (2 nodes): `PageHeader.jsx`, `PageHeader()`
+- **Thin community `Community 184`** (2 nodes): `PageHeader.jsx`, `PageHeader()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 183`** (2 nodes): `PantallaCarga.jsx`, `PantallaCarga()`
+- **Thin community `Community 185`** (2 nodes): `PantallaCarga.jsx`, `PantallaCarga()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 184`** (2 nodes): `ProtectedRoute.jsx`, `ProtectedRoute()`
+- **Thin community `Community 186`** (2 nodes): `ProtectedRoute.jsx`, `ProtectedRoute()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 185`** (2 nodes): `Reveal.jsx`, `Reveal()`
+- **Thin community `Community 187`** (2 nodes): `Reveal.jsx`, `Reveal()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 186`** (2 nodes): `ScrollToTop.jsx`, `ScrollToTop()`
+- **Thin community `Community 188`** (2 nodes): `ScrollToTop.jsx`, `ScrollToTop()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 187`** (2 nodes): `SEO.jsx`, `SEO()`
+- **Thin community `Community 189`** (2 nodes): `SEO.jsx`, `SEO()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 188`** (2 nodes): `TarjetaEntrenador.jsx`, `TarjetaEntrenador()`
+- **Thin community `Community 190`** (2 nodes): `TarjetaEntrenador.jsx`, `TarjetaEntrenador()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 189`** (2 nodes): `Toast.jsx`, `Toast()`
+- **Thin community `Community 191`** (2 nodes): `Toast.jsx`, `Toast()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 190`** (2 nodes): `BuscadorAlimentos()`, `BuscadorAlimentos.jsx`
+- **Thin community `Community 192`** (2 nodes): `BuscadorAlimentos()`, `BuscadorAlimentos.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 191`** (2 nodes): `ConstructorPlatos()`, `ConstructorPlatos.jsx`
+- **Thin community `Community 193`** (2 nodes): `ConstructorPlatos()`, `ConstructorPlatos.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 192`** (2 nodes): `PanelTotales.jsx`, `PanelTotales()`
+- **Thin community `Community 194`** (2 nodes): `PanelTotales.jsx`, `PanelTotales()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 193`** (2 nodes): `SeccionComida.jsx`, `SeccionComida()`
+- **Thin community `Community 195`** (2 nodes): `SeccionComida.jsx`, `SeccionComida()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 194`** (2 nodes): `SelectorPlatos.jsx`, `SelectorPlatos()`
+- **Thin community `Community 196`** (2 nodes): `BarraFiltros()`, `BarraFiltros.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 195`** (2 nodes): `BarraFiltros()`, `BarraFiltros.jsx`
+- **Thin community `Community 197`** (2 nodes): `BibliotecaEjercicios()`, `BibliotecaEjercicios.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 196`** (2 nodes): `BibliotecaEjercicios()`, `BibliotecaEjercicios.jsx`
+- **Thin community `Community 198`** (2 nodes): `ModalEjercicio.jsx`, `ModalEjercicio()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 197`** (2 nodes): `ModalEjercicio.jsx`, `ModalEjercicio()`
+- **Thin community `Community 199`** (2 nodes): `TarjetaEjercicio.jsx`, `TarjetaEjercicio()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 198`** (2 nodes): `TarjetaEjercicio.jsx`, `TarjetaEjercicio()`
+- **Thin community `Community 200`** (2 nodes): `Footer()`, `Footer.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 199`** (2 nodes): `Footer()`, `Footer.jsx`
+- **Thin community `Community 201`** (2 nodes): `Navbar.jsx`, `Navbar()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 200`** (2 nodes): `Navbar.jsx`, `Navbar()`
+- **Thin community `Community 202`** (2 nodes): `CompletarEntreno()`, `CompletarEntreno.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 201`** (2 nodes): `CompletarEntreno()`, `CompletarEntreno.jsx`
+- **Thin community `Community 203`** (2 nodes): `GraficoProgreso.jsx`, `GraficoProgreso()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 202`** (2 nodes): `GraficoProgreso.jsx`, `GraficoProgreso()`
+- **Thin community `Community 204`** (2 nodes): `ProgresoRutinas.jsx`, `ProgresoRutinas()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 203`** (2 nodes): `ProgresoRutinas.jsx`, `ProgresoRutinas()`
+- **Thin community `Community 205`** (2 nodes): `SeccionRutinas.jsx`, `SeccionRutinas()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 204`** (2 nodes): `SeccionRutinas.jsx`, `SeccionRutinas()`
+- **Thin community `Community 206`** (2 nodes): `AjustesPrivacidad()`, `AjustesPrivacidad.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 205`** (2 nodes): `AjustesPrivacidad()`, `AjustesPrivacidad.jsx`
+- **Thin community `Community 207`** (2 nodes): `BotonSeguir()`, `BotonSeguir.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 206`** (2 nodes): `BotonSeguir()`, `BotonSeguir.jsx`
+- **Thin community `Community 208`** (2 nodes): `FeedEntrenos()`, `FeedEntrenos.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 207`** (2 nodes): `FeedEntrenos()`, `FeedEntrenos.jsx`
+- **Thin community `Community 209`** (2 nodes): `ListaCuentasModal.jsx`, `ListaCuentasModal()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 208`** (2 nodes): `ListaCuentasModal.jsx`, `ListaCuentasModal()`
+- **Thin community `Community 210`** (2 nodes): `PanelSocial.jsx`, `PanelSocial()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 209`** (2 nodes): `PanelSocial.jsx`, `PanelSocial()`
+- **Thin community `Community 211`** (2 nodes): `RegistrarEntreno.jsx`, `RegistrarEntreno()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 210`** (2 nodes): `RegistrarEntreno.jsx`, `RegistrarEntreno()`
+- **Thin community `Community 212`** (2 nodes): `RutinasOficiales.jsx`, `RutinasOficiales()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 211`** (2 nodes): `RutinasOficiales.jsx`, `RutinasOficiales()`
+- **Thin community `Community 213`** (2 nodes): `SubirAvatar.jsx`, `SubirAvatar()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 212`** (2 nodes): `SubirAvatar.jsx`, `SubirAvatar()`
+- **Thin community `Community 214`** (2 nodes): `TarjetaEntreno.jsx`, `fechaCorta()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 213`** (2 nodes): `TarjetaEntreno.jsx`, `fechaCorta()`
+- **Thin community `Community 215`** (2 nodes): `EntrenadorCard()`, `EntrenadorCard.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 214`** (2 nodes): `EntrenadorCard()`, `EntrenadorCard.jsx`
+- **Thin community `Community 216`** (2 nodes): `legal.js`, `dato()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 215`** (2 nodes): `legal.js`, `dato()`
+- **Thin community `Community 217`** (2 nodes): `DashboardRouter()`, `DashboardRouter.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 216`** (2 nodes): `DashboardRouter()`, `DashboardRouter.jsx`
+- **Thin community `Community 218`** (2 nodes): `DashboardAdmin()`, `DashboardAdmin.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 217`** (2 nodes): `DashboardAdmin()`, `DashboardAdmin.jsx`
+- **Thin community `Community 219`** (2 nodes): `CrearDietaCliente()`, `CrearDietaCliente.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 218`** (2 nodes): `CrearDietaCliente()`, `CrearDietaCliente.jsx`
+- **Thin community `Community 220`** (2 nodes): `CrearEntrenamientoCliente()`, `CrearEntrenamientoCliente.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 219`** (2 nodes): `CrearEntrenamientoCliente()`, `CrearEntrenamientoCliente.jsx`
+- **Thin community `Community 221`** (2 nodes): `DashboardEntrenador()`, `DashboardEntrenador.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 220`** (2 nodes): `DashboardEntrenador()`, `DashboardEntrenador.jsx`
+- **Thin community `Community 222`** (2 nodes): `DetalleDietaEntrenador()`, `DetalleDietaEntrenador.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 221`** (2 nodes): `DetalleDietaEntrenador()`, `DetalleDietaEntrenador.jsx`
+- **Thin community `Community 223`** (2 nodes): `LoginEntrenador.jsx`, `LoginEntrenador()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 222`** (2 nodes): `LoginEntrenador.jsx`, `LoginEntrenador()`
+- **Thin community `Community 224`** (2 nodes): `MisDietasEntrenador.jsx`, `MisDietasEntrenador()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 223`** (2 nodes): `MisDietasEntrenador.jsx`, `MisDietasEntrenador()`
+- **Thin community `Community 225`** (2 nodes): `MisEntrenamientosEntrenador.jsx`, `MisEntrenamientosEntrenador()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 224`** (2 nodes): `MisEntrenamientosEntrenador.jsx`, `MisEntrenamientosEntrenador()`
+- **Thin community `Community 226`** (2 nodes): `MisPlatosEntrenador.jsx`, `MisPlatosEntrenador()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 225`** (2 nodes): `MisPlatosEntrenador.jsx`, `MisPlatosEntrenador()`
+- **Thin community `Community 227`** (2 nodes): `Dashboard()`, `Dashboard.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 226`** (2 nodes): `Dashboard()`, `Dashboard.jsx`
+- **Thin community `Community 228`** (2 nodes): `PlanificadorSemanal.jsx`, `PlanificadorSemanal()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 227`** (2 nodes): `PlanificadorSemanal.jsx`, `PlanificadorSemanal()`
+- **Thin community `Community 229`** (2 nodes): `Usuarios.jsx`, `Usuarios()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 228`** (2 nodes): `Usuarios.jsx`, `Usuarios()`
+- **Thin community `Community 230`** (2 nodes): `Alimentacion()`, `Alimentacion.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 229`** (2 nodes): `Alimentacion()`, `Alimentacion.jsx`
+- **Thin community `Community 231`** (2 nodes): `AvisoLegal()`, `AvisoLegal.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 230`** (2 nodes): `AvisoLegal()`, `AvisoLegal.jsx`
+- **Thin community `Community 232`** (2 nodes): `Blog()`, `Blog.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 231`** (2 nodes): `Blog()`, `Blog.jsx`
+- **Thin community `Community 233`** (2 nodes): `Contacto()`, `Contacto.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 232`** (2 nodes): `Contacto()`, `Contacto.jsx`
+- **Thin community `Community 234`** (2 nodes): `CrearDieta()`, `CrearDieta.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 233`** (2 nodes): `CrearDieta()`, `CrearDieta.jsx`
+- **Thin community `Community 235`** (2 nodes): `DetallePlato()`, `DetallePlato.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 234`** (2 nodes): `DetallePlato()`, `DetallePlato.jsx`
+- **Thin community `Community 236`** (2 nodes): `DetalleRutina()`, `DetalleRutina.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 235`** (2 nodes): `DetalleRutina()`, `DetalleRutina.jsx`
+- **Thin community `Community 237`** (2 nodes): `Gym.jsx`, `Gym()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 236`** (2 nodes): `Gym.jsx`, `Gym()`
+- **Thin community `Community 238`** (2 nodes): `Login.jsx`, `Login()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 237`** (2 nodes): `Login.jsx`, `Login()`
+- **Thin community `Community 239`** (2 nodes): `PoliticaCookies.jsx`, `PoliticaCookies()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 238`** (2 nodes): `PoliticaCookies.jsx`, `PoliticaCookies()`
+- **Thin community `Community 240`** (2 nodes): `PoliticaPrivacidad.jsx`, `PoliticaPrivacidad()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 239`** (2 nodes): `PoliticaPrivacidad.jsx`, `PoliticaPrivacidad()`
+- **Thin community `Community 241`** (2 nodes): `Register.jsx`, `Register()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 240`** (2 nodes): `Register.jsx`, `Register()`
+- **Thin community `Community 242`** (2 nodes): `Servicios.jsx`, `Servicios()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 241`** (2 nodes): `Servicios.jsx`, `Servicios()`
+- **Thin community `Community 243`** (2 nodes): `Suplementos.jsx`, `Suplementos()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 242`** (2 nodes): `Suplementos.jsx`, `Suplementos()`
+- **Thin community `Community 244`** (2 nodes): `TerminosCondiciones.jsx`, `TerminosCondiciones()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 243`** (2 nodes): `TerminosCondiciones.jsx`, `TerminosCondiciones()`
+- **Thin community `Community 245`** (2 nodes): `UpgradePremium.jsx`, `UpgradePremium()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 244`** (2 nodes): `UpgradePremium.jsx`, `UpgradePremium()`
+- **Thin community `Community 246`** (2 nodes): `VerificarEmail.jsx`, `VerificarEmail()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 245`** (2 nodes): `VerificarEmail.jsx`, `VerificarEmail()`
+- **Thin community `Community 247`** (2 nodes): `Workout.jsx`, `Workout()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 246`** (2 nodes): `Workout.jsx`, `Workout()`
+- **Thin community `Community 248`** (2 nodes): `DescubrirEntrenadores()`, `DescubrirEntrenadores.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 247`** (2 nodes): `DescubrirEntrenadores()`, `DescubrirEntrenadores.jsx`
+- **Thin community `Community 249`** (2 nodes): `MiDieta.jsx`, `MiDieta()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 248`** (2 nodes): `MiDieta.jsx`, `MiDieta()`
+- **Thin community `Community 250`** (2 nodes): `MisDatosPersonales.jsx`, `MisDatosPersonales()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 249`** (2 nodes): `MisDatosPersonales.jsx`, `MisDatosPersonales()`
+- **Thin community `Community 251`** (2 nodes): `MiSuscripcion.jsx`, `MiSuscripcion()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 250`** (2 nodes): `MiSuscripcion.jsx`, `MiSuscripcion()`
+- **Thin community `Community 252`** (2 nodes): `isPublicUrl()`, `api.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 251`** (2 nodes): `isPublicUrl()`, `api.js`
+- **Thin community `Community 253`** (2 nodes): `progresoService.js`, `datos()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 252`** (2 nodes): `progresoService.js`, `datos()`
+- **Thin community `Community 254`** (2 nodes): `Header.jsx`, `Header()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 253`** (2 nodes): `Header.jsx`, `Header()`
+- **Thin community `Community 255`** (2 nodes): `Page.jsx`, `Page()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 254`** (2 nodes): `Page.jsx`, `Page()`
+- **Thin community `Community 256`** (2 nodes): `voz.ps1`, `Esperar()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 255`** (2 nodes): `voz.ps1`, `Esperar()`
+- **Thin community `Community 257`** (2 nodes): `Raiz()`, `index.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 256`** (2 nodes): `Raiz()`, `index.jsx`
+- **Thin community `Community 258`** (2 nodes): `facil()`, `comun.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 257`** (2 nodes): `facil()`, `comun.js`
+- **Thin community `Community 259`** (1 nodes): `bundles.php`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 258`** (1 nodes): `bundles.php`
+- **Thin community `Community 260`** (1 nodes): `preload.php`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 259`** (1 nodes): `preload.php`
+- **Thin community `Community 261`** (1 nodes): `contenido_ampliado.php`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 260`** (1 nodes): `contenido_ampliado.php`
+- **Thin community `Community 262`** (1 nodes): `contenido_inicial.php`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 261`** (1 nodes): `contenido_inicial.php`
+- **Thin community `Community 263`** (1 nodes): `correcciones.php`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 262`** (1 nodes): `correcciones.php`
+- **Thin community `Community 264`** (1 nodes): `index.php`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 263`** (1 nodes): `index.php`
+- **Thin community `Community 265`** (1 nodes): `Privacidad.php`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 264`** (1 nodes): `Privacidad.php`
+- **Thin community `Community 266`** (1 nodes): `check_exact.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 265`** (1 nodes): `check_exact.js`
+- **Thin community `Community 267`** (1 nodes): `eslint.config.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 266`** (1 nodes): `eslint.config.js`
+- **Thin community `Community 268`** (1 nodes): `postcss.config.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 267`** (1 nodes): `postcss.config.js`
+- **Thin community `Community 269`** (1 nodes): `vite.config.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 268`** (1 nodes): `vite.config.js`
+- **Thin community `Community 270`** (1 nodes): `main.jsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 269`** (1 nodes): `main.jsx`
+- **Thin community `Community 271`** (1 nodes): `index.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 270`** (1 nodes): `index.js`
+- **Thin community `Community 272`** (1 nodes): `funciones.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 271`** (1 nodes): `funciones.js`
+- **Thin community `Community 273`** (1 nodes): `authServiceEntrenador.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 272`** (1 nodes): `authServiceEntrenador.js`
+- **Thin community `Community 274`** (1 nodes): `solicitudesService.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 273`** (1 nodes): `solicitudesService.js`
+- **Thin community `Community 275`** (1 nodes): `Button.stories.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 274`** (1 nodes): `Button.stories.js`
+- **Thin community `Community 276`** (1 nodes): `Header.stories.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 275`** (1 nodes): `Header.stories.js`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 276`** (1 nodes): `Page.stories.js`
+- **Thin community `Community 277`** (1 nodes): `Page.stories.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 
 ## Suggested Questions

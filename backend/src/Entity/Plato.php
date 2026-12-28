@@ -19,6 +19,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'idx_tipo', columns: ['tipo_comida'])]
 #[ORM\Index(name: 'idx_publico', columns: ['es_publico'])]
 #[ORM\Index(name: 'idx_valoracion', columns: ['valoracion_promedio'])]
+#[ORM\Index(name: 'idx_platos_creador_usuario', columns: ['creador_usuario_id'])]
 class Plato
 {
     #[ORM\Id]
@@ -88,8 +89,13 @@ class Plato
     #[ORM\Column(type: 'integer', options: ['default' => 0])]
     private int $totalValoraciones = 0;
 
+    /** Entrenador que lo creó (en datos antiguos también puede ser un usuario: la columna mezclaba tablas) */
     #[ORM\Column(type: 'integer', nullable: true)]
     private ?int $creadorId = null;
+
+    /** Usuario que lo creó (null en platos del catálogo o de entrenadores) */
+    #[ORM\Column(name: 'creador_usuario_id', type: 'integer', nullable: true)]
+    private ?int $creadorUsuarioId = null;
 
     #[ORM\Column(type: 'datetime', options: ['default' => 'CURRENT_TIMESTAMP'])]
     private ?\DateTimeInterface $fechaCreacion = null;
@@ -287,6 +293,17 @@ class Plato
     public function setCreadorId(?int $creadorId): self
     {
         $this->creadorId = $creadorId;
+        return $this;
+    }
+
+    public function getCreadorUsuarioId(): ?int
+    {
+        return $this->creadorUsuarioId;
+    }
+
+    public function setCreadorUsuarioId(?int $creadorUsuarioId): self
+    {
+        $this->creadorUsuarioId = $creadorUsuarioId;
         return $this;
     }
 

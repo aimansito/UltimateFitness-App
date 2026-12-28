@@ -3,6 +3,9 @@ import Toast from '../components/common/Toast';
 
 const ToastContext = createContext();
 
+// Contador propio: con Date.now() dos avisos en el mismo milisegundo compartían id
+let siguienteId = 0;
+
 export const useToast = () => {
     const context = useContext(ToastContext);
     if (!context) {
@@ -15,7 +18,7 @@ export const ToastProvider = ({ children }) => {
     const [toasts, setToasts] = useState([]);
 
     const addToast = useCallback((message, type = 'info') => {
-        const id = Date.now();
+        const id = ++siguienteId;
         setToasts(prev => [...prev, { id, message, type }]);
     }, []);
 

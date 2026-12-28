@@ -73,11 +73,11 @@ class SubscripcionController extends AbstractController
 
         // AHORA consulta correcta: estado = 'activo'
         $sql = "
-            SELECT s.*, p.metodo, p.ultimos_4_digitos
+            SELECT s.*, p.metodo_pago AS metodo
             FROM suscripciones s
             LEFT JOIN historial_pagos p ON s.id = p.suscripcion_id
             WHERE s.usuario_id = ? AND s.estado = 'activo'
-            ORDER BY s.id DESC LIMIT 1
+            ORDER BY s.id DESC, p.id DESC LIMIT 1
         ";
 
         $suscripcion = $connection->fetchAssociative($sql, [$usuario->getId()]);
@@ -100,7 +100,7 @@ class SubscripcionController extends AbstractController
                 'estado' => $suscripcion['estado'],
                 'auto_renovacion' => (bool)$suscripcion['auto_renovacion'],
                 'metodo_pago' => $suscripcion['metodo'] ?? null,
-                'ultimos4_digitos' => $suscripcion['ultimos_4_digitos'] ?? null
+                'ultimos4_digitos' => null
             ]
         ]);
     }

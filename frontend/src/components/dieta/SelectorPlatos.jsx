@@ -4,12 +4,20 @@
 // ============================================
 import { useState, useEffect } from "react";
 import api from "../../services/api";
-import { Clock, Star } from 'lucide-react';
+import { Clock, Search, Star } from 'lucide-react';
+
+const normalizar = (texto) => (texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function SelectorPlatos({ tipoComida, onSeleccionar, onCerrar }) {
   const [platos, setPlatos] = useState([]);
   const [platoSeleccionado, setPlatoSeleccionado] = useState(null);
   const [cargando, setCargando] = useState(true);
+  const [busqueda, setBusqueda] = useState('');
+
+  const termino = normalizar(busqueda.trim());
+  const visibles = termino
+    ? platos.filter((p) => normalizar(`${p.nombre} ${p.descripcion}`).includes(termino))
+    : platos;
 
   const iconosDificultad = {
     facil: { icon: "bg-green-500", text: "Fácil" },
@@ -23,7 +31,8 @@ function SelectorPlatos({ tipoComida, onSeleccionar, onCerrar }) {
 
   const cargarPlatos = async () => {
     try {
-      const response = await api.get("/platos");
+      // Todo el catálogo: con el límite por defecto (50) los platos nuevos o propios no aparecían
+      const response = await api.get("/platos", { params: { limit: 500 } });
       const data = response.data;
 
       if (data.success) {
@@ -126,8 +135,23 @@ function SelectorPlatos({ tipoComida, onSeleccionar, onCerrar }) {
                   <p className="text-gray-400">Cargando platos...</p>
                 </div>
               ) : platos.length > 0 ? (
+                <>
+                <label className="relative mb-5 block">
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" aria-hidden="true" />
+                  <input
+                    type="search"
+                    value={busqueda}
+                    onChange={(e) => setBusqueda(e.target.value)}
+                    placeholder="Busca un plato o un ingrediente (pollo, avena...)"
+                    aria-label="Buscar plato"
+                    className="w-full rounded-xl border border-gray-700 bg-black/50 py-3 pl-10 pr-4 text-sm text-white placeholder-gray-500 focus:border-uf-gold focus:outline-none"
+                  />
+                </label>
+                {visibles.length === 0 && (
+                  <p className="py-10 text-center text-gray-400">No hay platos que coincidan con &laquo;{busqueda.trim()}&raquo;.</p>
+                )}
                 <div className="grid md:grid-cols-2 gap-4">
-                  {platos.map((plato) => (
+                  {visibles.map((plato) => (
                     <button
                       key={plato.id}
                       onClick={() => seleccionarPlato(plato.id)}
@@ -188,6 +212,7 @@ function SelectorPlatos({ tipoComida, onSeleccionar, onCerrar }) {
                     </button>
                   ))}
                 </div>
+                </>
               ) : (
                 <div className="text-center py-12 text-gray-500">
                   <svg

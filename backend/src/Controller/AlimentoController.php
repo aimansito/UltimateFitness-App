@@ -80,7 +80,7 @@ class AlimentoController extends AbstractController
      * Obtener un alimento por ID
      * GET /api/alimentos/{id}
      */
-    #[Route('/alimentos/{id}', name: 'detail', methods: ['GET'])]
+    #[Route('/alimentos/{id}', name: 'detail', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function obtenerAlimento(int $id): JsonResponse
     {
         try {
@@ -133,7 +133,7 @@ class AlimentoController extends AbstractController
                 ], Response::HTTP_BAD_REQUEST);
             }
 
-            $alimentos = $this->alimentoRepository->buscarPorNombre($query);
+            $alimentos = $this->alimentoRepository->searchAlimentos($query, null, null, 1, 30);
 
             $data = array_map(function($alimento) {
                 return [
@@ -249,7 +249,7 @@ class AlimentoController extends AbstractController
      * Actualizar alimento (admin)
      * PUT /api/admin/alimentos/{id}
      */
-    #[Route('/admin/alimentos/{id}', name: 'update', methods: ['PUT'])]
+    #[Route('/admin/alimentos/{id}', name: 'update', requirements: ['id' => '\d+'], methods: ['PUT'])]
     public function actualizarAlimento(int $id, Request $request): JsonResponse
     {
         try {
@@ -292,7 +292,7 @@ class AlimentoController extends AbstractController
      * Eliminar alimento (admin)
      * DELETE /api/admin/alimentos/{id}
      */
-    #[Route('/admin/alimentos/{id}', name: 'delete', methods: ['DELETE'])]
+    #[Route('/admin/alimentos/{id}', name: 'delete', requirements: ['id' => '\d+'], methods: ['DELETE'])]
     public function eliminarAlimento(int $id): JsonResponse
     {
         try {

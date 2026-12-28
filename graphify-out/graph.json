@@ -9,7 +9,7 @@
       "source_file": "backend\\config\\bundles.php",
       "source_location": "L1",
       "id": "backend_config_bundles_php",
-      "community": 258,
+      "community": 259,
       "norm_label": "bundles.php"
     },
     {
@@ -18,7 +18,7 @@
       "source_file": "backend\\config\\preload.php",
       "source_location": "L1",
       "id": "backend_config_preload_php",
-      "community": 259,
+      "community": 260,
       "norm_label": "preload.php"
     },
     {
@@ -27,7 +27,7 @@
       "source_file": "backend\\datos\\contenido_ampliado.php",
       "source_location": "L1",
       "id": "backend_datos_contenido_ampliado_php",
-      "community": 260,
+      "community": 261,
       "norm_label": "contenido_ampliado.php"
     },
     {
@@ -36,7 +36,7 @@
       "source_file": "backend\\datos\\contenido_inicial.php",
       "source_location": "L1",
       "id": "backend_datos_contenido_inicial_php",
-      "community": 261,
+      "community": 262,
       "norm_label": "contenido_inicial.php"
     },
     {
@@ -45,7 +45,7 @@
       "source_file": "backend\\datos\\correcciones.php",
       "source_location": "L1",
       "id": "backend_datos_correcciones_php",
-      "community": 262,
+      "community": 263,
       "norm_label": "correcciones.php"
     },
     {
@@ -643,12 +643,57 @@
       "norm_label": ".down()"
     },
     {
+      "label": "Version20261228100000.php",
+      "file_type": "code",
+      "source_file": "backend\\migrations\\Version20261228100000.php",
+      "source_location": "L1",
+      "id": "backend_migrations_version20261228100000_php",
+      "community": 104,
+      "norm_label": "version20261228100000.php"
+    },
+    {
+      "label": "Version20261228100000",
+      "file_type": "code",
+      "source_file": "backend\\migrations\\Version20261228100000.php",
+      "source_location": "L15",
+      "id": "version20261228100000_version20261228100000",
+      "community": 104,
+      "norm_label": "version20261228100000"
+    },
+    {
+      "label": ".getDescription()",
+      "file_type": "code",
+      "source_file": "backend\\migrations\\Version20261228100000.php",
+      "source_location": "L17",
+      "id": "version20261228100000_version20261228100000_getdescription",
+      "community": 104,
+      "norm_label": ".getdescription()"
+    },
+    {
+      "label": ".up()",
+      "file_type": "code",
+      "source_file": "backend\\migrations\\Version20261228100000.php",
+      "source_location": "L22",
+      "id": "version20261228100000_version20261228100000_up",
+      "community": 104,
+      "norm_label": ".up()"
+    },
+    {
+      "label": ".down()",
+      "file_type": "code",
+      "source_file": "backend\\migrations\\Version20261228100000.php",
+      "source_location": "L28",
+      "id": "version20261228100000_version20261228100000_down",
+      "community": 104,
+      "norm_label": ".down()"
+    },
+    {
       "label": "index.php",
       "file_type": "code",
       "source_file": "backend\\public\\index.php",
       "source_location": "L1",
       "id": "backend_public_index_php",
-      "community": 263,
+      "community": 264,
       "norm_label": "index.php"
     },
     {
@@ -657,7 +702,7 @@
       "source_file": "backend\\src\\Kernel.php",
       "source_location": "L1",
       "id": "backend_src_kernel_php",
-      "community": 138,
+      "community": 139,
       "norm_label": "kernel.php"
     },
     {
@@ -666,7 +711,7 @@
       "source_file": "backend\\src\\Kernel.php",
       "source_location": "L8",
       "id": "kernel_kernel",
-      "community": 138,
+      "community": 139,
       "norm_label": "kernel"
     },
     {
@@ -675,7 +720,7 @@
       "source_file": "backend\\src\\Kernel.php",
       "source_location": "L12",
       "id": "kernel_kernel_registerbundles",
-      "community": 138,
+      "community": 139,
       "norm_label": ".registerbundles()"
     },
     {
@@ -1035,7 +1080,7 @@
       "source_file": "backend\\src\\Command\\SincronizarMigracionesCommand.php",
       "source_location": "L1",
       "id": "backend_src_command_sincronizarmigracionescommand_php",
-      "community": 104,
+      "community": 105,
       "norm_label": "sincronizarmigracionescommand.php"
     },
     {
@@ -1044,7 +1089,7 @@
       "source_file": "backend\\src\\Command\\SincronizarMigracionesCommand.php",
       "source_location": "L22",
       "id": "sincronizarmigracionescommand_sincronizarmigracionescommand",
-      "community": 104,
+      "community": 105,
       "norm_label": "sincronizarmigracionescommand"
     },
     {
@@ -1053,7 +1098,7 @@
       "source_file": "backend\\src\\Command\\SincronizarMigracionesCommand.php",
       "source_location": "L39",
       "id": "sincronizarmigracionescommand_sincronizarmigracionescommand_construct",
-      "community": 104,
+      "community": 105,
       "norm_label": ".__construct()"
     },
     {
@@ -1062,7 +1107,7 @@
       "source_file": "backend\\src\\Command\\SincronizarMigracionesCommand.php",
       "source_location": "L44",
       "id": "sincronizarmigracionescommand_sincronizarmigracionescommand_execute",
-      "community": 104,
+      "community": 105,
       "norm_label": ".execute()"
     },
     {
@@ -1071,7 +1116,7 @@
       "source_file": "backend\\src\\Command\\SincronizarMigracionesCommand.php",
       "source_location": "L100",
       "id": "sincronizarmigracionescommand_sincronizarmigracionescommand_ejecutar",
-      "community": 104,
+      "community": 105,
       "norm_label": ".ejecutar()"
     },
     {
@@ -1503,7 +1548,7 @@
       "source_file": "backend\\src\\Controller\\AuthController.php",
       "source_location": "L1",
       "id": "backend_src_controller_authcontroller_php",
-      "community": 139,
+      "community": 140,
       "norm_label": "authcontroller.php"
     },
     {
@@ -1512,7 +1557,7 @@
       "source_file": "backend\\src\\Controller\\AuthController.php",
       "source_location": "L9",
       "id": "authcontroller_authcontroller",
-      "community": 139,
+      "community": 140,
       "norm_label": "authcontroller"
     },
     {
@@ -1521,7 +1566,7 @@
       "source_file": "backend\\src\\Controller\\AuthController.php",
       "source_location": "L11",
       "id": "authcontroller_authcontroller_login",
-      "community": 139,
+      "community": 140,
       "norm_label": ".login()"
     },
     {
@@ -1555,7 +1600,7 @@
       "label": ".listarPosts()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L50",
+      "source_location": "L53",
       "id": "blogcontroller_blogcontroller_listarposts",
       "community": 33,
       "norm_label": ".listarposts()"
@@ -1564,7 +1609,7 @@
       "label": ".listarPostsPremium()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L120",
+      "source_location": "L123",
       "id": "blogcontroller_blogcontroller_listarpostspremium",
       "community": 33,
       "norm_label": ".listarpostspremium()"
@@ -1573,7 +1618,7 @@
       "label": ".buscarPosts()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L176",
+      "source_location": "L179",
       "id": "blogcontroller_blogcontroller_buscarposts",
       "community": 33,
       "norm_label": ".buscarposts()"
@@ -1582,7 +1627,7 @@
       "label": ".listarPorCategoria()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L239",
+      "source_location": "L242",
       "id": "blogcontroller_blogcontroller_listarporcategoria",
       "community": 33,
       "norm_label": ".listarporcategoria()"
@@ -1591,7 +1636,7 @@
       "label": ".detallePost()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L295",
+      "source_location": "L298",
       "id": "blogcontroller_blogcontroller_detallepost",
       "community": 33,
       "norm_label": ".detallepost()"
@@ -1600,7 +1645,7 @@
       "label": ".listarCategorias()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L335",
+      "source_location": "L338",
       "id": "blogcontroller_blogcontroller_listarcategorias",
       "community": 33,
       "norm_label": ".listarcategorias()"
@@ -1609,7 +1654,7 @@
       "label": ".uploadImage()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L361",
+      "source_location": "L364",
       "id": "blogcontroller_blogcontroller_uploadimage",
       "community": 33,
       "norm_label": ".uploadimage()"
@@ -1618,7 +1663,7 @@
       "label": ".crearPost()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L443",
+      "source_location": "L446",
       "id": "blogcontroller_blogcontroller_crearpost",
       "community": 33,
       "norm_label": ".crearpost()"
@@ -1627,7 +1672,7 @@
       "label": ".actualizarPost()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L504",
+      "source_location": "L507",
       "id": "blogcontroller_blogcontroller_actualizarpost",
       "community": 33,
       "norm_label": ".actualizarpost()"
@@ -1636,7 +1681,7 @@
       "label": ".eliminarPost()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L570",
+      "source_location": "L573",
       "id": "blogcontroller_blogcontroller_eliminarpost",
       "community": 33,
       "norm_label": ".eliminarpost()"
@@ -1645,7 +1690,7 @@
       "label": ".accesoCompleto()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L617",
+      "source_location": "L620",
       "id": "blogcontroller_blogcontroller_accesocompleto",
       "community": 33,
       "norm_label": ".accesocompleto()"
@@ -1654,7 +1699,7 @@
       "label": ".serializePost()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L628",
+      "source_location": "L631",
       "id": "blogcontroller_blogcontroller_serializepost",
       "community": 33,
       "norm_label": ".serializepost()"
@@ -1728,7 +1773,7 @@
       "source_file": "backend\\src\\Controller\\ContactoController.php",
       "source_location": "L1",
       "id": "backend_src_controller_contactocontroller_php",
-      "community": 105,
+      "community": 106,
       "norm_label": "contactocontroller.php"
     },
     {
@@ -1737,7 +1782,7 @@
       "source_file": "backend\\src\\Controller\\ContactoController.php",
       "source_location": "L18",
       "id": "contactocontroller_contactocontroller",
-      "community": 105,
+      "community": 106,
       "norm_label": "contactocontroller"
     },
     {
@@ -1746,7 +1791,7 @@
       "source_file": "backend\\src\\Controller\\ContactoController.php",
       "source_location": "L28",
       "id": "contactocontroller_contactocontroller_construct",
-      "community": 105,
+      "community": 106,
       "norm_label": ".__construct()"
     },
     {
@@ -1755,7 +1800,7 @@
       "source_file": "backend\\src\\Controller\\ContactoController.php",
       "source_location": "L35",
       "id": "contactocontroller_contactocontroller_enviar",
-      "community": 105,
+      "community": 106,
       "norm_label": ".enviar()"
     },
     {
@@ -1764,7 +1809,7 @@
       "source_file": "backend\\src\\Controller\\ContactoController.php",
       "source_location": "L81",
       "id": "contactocontroller_contactocontroller_error",
-      "community": 105,
+      "community": 106,
       "norm_label": ".error()"
     },
     {
@@ -1773,7 +1818,7 @@
       "source_file": "backend\\src\\Controller\\CrearEntrenamientoController.php",
       "source_location": "L1",
       "id": "backend_src_controller_crearentrenamientocontroller_php",
-      "community": 114,
+      "community": 115,
       "norm_label": "crearentrenamientocontroller.php"
     },
     {
@@ -1782,7 +1827,7 @@
       "source_file": "backend\\src\\Controller\\CrearEntrenamientoController.php",
       "source_location": "L13",
       "id": "crearentrenamientocontroller_crearentrenamientocontroller",
-      "community": 114,
+      "community": 115,
       "norm_label": "crearentrenamientocontroller"
     },
     {
@@ -1791,7 +1836,7 @@
       "source_file": "backend\\src\\Controller\\CrearEntrenamientoController.php",
       "source_location": "L18",
       "id": "crearentrenamientocontroller_crearentrenamientocontroller_construct",
-      "community": 114,
+      "community": 115,
       "norm_label": ".__construct()"
     },
     {
@@ -1800,7 +1845,7 @@
       "source_file": "backend\\src\\Controller\\CrearEntrenamientoController.php",
       "source_location": "L23",
       "id": "crearentrenamientocontroller_crearentrenamientocontroller_crearentrenamiento",
-      "community": 114,
+      "community": 115,
       "norm_label": ".crearentrenamiento()"
     },
     {
@@ -2052,7 +2097,7 @@
       "source_file": "backend\\src\\Controller\\DietasPublicasController.php",
       "source_location": "L1",
       "id": "backend_src_controller_dietaspublicascontroller_php",
-      "community": 140,
+      "community": 141,
       "norm_label": "dietaspublicascontroller.php"
     },
     {
@@ -2061,7 +2106,7 @@
       "source_file": "backend\\src\\Controller\\DietasPublicasController.php",
       "source_location": "L11",
       "id": "dietaspublicascontroller_dietaspublicascontroller",
-      "community": 140,
+      "community": 141,
       "norm_label": "dietaspublicascontroller"
     },
     {
@@ -2070,7 +2115,7 @@
       "source_file": "backend\\src\\Controller\\DietasPublicasController.php",
       "source_location": "L17",
       "id": "dietaspublicascontroller_dietaspublicascontroller_listardietaspublicas",
-      "community": 140,
+      "community": 141,
       "norm_label": ".listardietaspublicas()"
     },
     {
@@ -2322,7 +2367,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorAuthController.php",
       "source_location": "L1",
       "id": "backend_src_controller_entrenadorauthcontroller_php",
-      "community": 141,
+      "community": 142,
       "norm_label": "entrenadorauthcontroller.php"
     },
     {
@@ -2331,7 +2376,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorAuthController.php",
       "source_location": "L9",
       "id": "entrenadorauthcontroller_entrenadorauthcontroller",
-      "community": 141,
+      "community": 142,
       "norm_label": "entrenadorauthcontroller"
     },
     {
@@ -2340,7 +2385,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorAuthController.php",
       "source_location": "L11",
       "id": "entrenadorauthcontroller_entrenadorauthcontroller_login",
-      "community": 141,
+      "community": 142,
       "norm_label": ".login()"
     },
     {
@@ -2493,7 +2538,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorDietasController.php",
       "source_location": "L1",
       "id": "backend_src_controller_entrenadordietascontroller_php",
-      "community": 106,
+      "community": 107,
       "norm_label": "entrenadordietascontroller.php"
     },
     {
@@ -2502,7 +2547,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorDietasController.php",
       "source_location": "L16",
       "id": "entrenadordietascontroller_entrenadordietascontroller",
-      "community": 106,
+      "community": 107,
       "norm_label": "entrenadordietascontroller"
     },
     {
@@ -2511,7 +2556,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorDietasController.php",
       "source_location": "L22",
       "id": "entrenadordietascontroller_entrenadordietascontroller_listardietas",
-      "community": 106,
+      "community": 107,
       "norm_label": ".listardietas()"
     },
     {
@@ -2520,7 +2565,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorDietasController.php",
       "source_location": "L87",
       "id": "entrenadordietascontroller_entrenadordietascontroller_usuariosasignados",
-      "community": 106,
+      "community": 107,
       "norm_label": ".usuariosasignados()"
     },
     {
@@ -2529,7 +2574,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorDietasController.php",
       "source_location": "L143",
       "id": "entrenadordietascontroller_entrenadordietascontroller_eliminardieta",
-      "community": 106,
+      "community": 107,
       "norm_label": ".eliminardieta()"
     },
     {
@@ -2538,7 +2583,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorEntrenamientoDetalleController.php",
       "source_location": "L1",
       "id": "backend_src_controller_entrenadorentrenamientodetallecontroller_php",
-      "community": 115,
+      "community": 116,
       "norm_label": "entrenadorentrenamientodetallecontroller.php"
     },
     {
@@ -2547,7 +2592,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorEntrenamientoDetalleController.php",
       "source_location": "L11",
       "id": "entrenadorentrenamientodetallecontroller_entrenadorentrenamientodetallecontroller",
-      "community": 115,
+      "community": 116,
       "norm_label": "entrenadorentrenamientodetallecontroller"
     },
     {
@@ -2556,7 +2601,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorEntrenamientoDetalleController.php",
       "source_location": "L18",
       "id": "entrenadorentrenamientodetallecontroller_entrenadorentrenamientodetallecontroller_detalle",
-      "community": 115,
+      "community": 116,
       "norm_label": ".detalle()"
     },
     {
@@ -2565,7 +2610,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorEntrenamientoDetalleController.php",
       "source_location": "L92",
       "id": "entrenadorentrenamientodetallecontroller_entrenadorentrenamientodetallecontroller_agregardiasyejercicios",
-      "community": 115,
+      "community": 116,
       "norm_label": ".agregardiasyejercicios()"
     },
     {
@@ -2574,7 +2619,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorEntrenamientosController.php",
       "source_location": "L1",
       "id": "backend_src_controller_entrenadorentrenamientoscontroller_php",
-      "community": 116,
+      "community": 117,
       "norm_label": "entrenadorentrenamientoscontroller.php"
     },
     {
@@ -2583,7 +2628,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorEntrenamientosController.php",
       "source_location": "L11",
       "id": "entrenadorentrenamientoscontroller_entrenadorentrenamientoscontroller",
-      "community": 116,
+      "community": 117,
       "norm_label": "entrenadorentrenamientoscontroller"
     },
     {
@@ -2592,7 +2637,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorEntrenamientosController.php",
       "source_location": "L18",
       "id": "entrenadorentrenamientoscontroller_entrenadorentrenamientoscontroller_listarentrenamientos",
-      "community": 116,
+      "community": 117,
       "norm_label": ".listarentrenamientos()"
     },
     {
@@ -2601,7 +2646,7 @@
       "source_file": "backend\\src\\Controller\\EntrenadorEntrenamientosController.php",
       "source_location": "L79",
       "id": "entrenadorentrenamientoscontroller_entrenadorentrenamientoscontroller_agregardiasyejercicios",
-      "community": 116,
+      "community": 117,
       "norm_label": ".agregardiasyejercicios()"
     },
     {
@@ -2745,7 +2790,7 @@
       "source_file": "backend\\src\\Controller\\GuardarDietaController.php",
       "source_location": "L1",
       "id": "backend_src_controller_guardardietacontroller_php",
-      "community": 117,
+      "community": 118,
       "norm_label": "guardardietacontroller.php"
     },
     {
@@ -2754,7 +2799,7 @@
       "source_file": "backend\\src\\Controller\\GuardarDietaController.php",
       "source_location": "L14",
       "id": "guardardietacontroller_guardardietacontroller",
-      "community": 117,
+      "community": 118,
       "norm_label": "guardardietacontroller"
     },
     {
@@ -2763,7 +2808,7 @@
       "source_file": "backend\\src\\Controller\\GuardarDietaController.php",
       "source_location": "L17",
       "id": "guardardietacontroller_guardardietacontroller_construct",
-      "community": 117,
+      "community": 118,
       "norm_label": ".__construct()"
     },
     {
@@ -2772,7 +2817,7 @@
       "source_file": "backend\\src\\Controller\\GuardarDietaController.php",
       "source_location": "L23",
       "id": "guardardietacontroller_guardardietacontroller_creardieta",
-      "community": 117,
+      "community": 118,
       "norm_label": ".creardieta()"
     },
     {
@@ -2781,7 +2826,7 @@
       "source_file": "backend\\src\\Controller\\HealthController.php",
       "source_location": "L1",
       "id": "backend_src_controller_healthcontroller_php",
-      "community": 142,
+      "community": 143,
       "norm_label": "healthcontroller.php"
     },
     {
@@ -2790,7 +2835,7 @@
       "source_file": "backend\\src\\Controller\\HealthController.php",
       "source_location": "L8",
       "id": "healthcontroller_healthcontroller",
-      "community": 142,
+      "community": 143,
       "norm_label": "healthcontroller"
     },
     {
@@ -2799,7 +2844,7 @@
       "source_file": "backend\\src\\Controller\\HealthController.php",
       "source_location": "L10",
       "id": "healthcontroller_healthcontroller_health",
-      "community": 142,
+      "community": 143,
       "norm_label": ".health()"
     },
     {
@@ -2808,7 +2853,7 @@
       "source_file": "backend\\src\\Controller\\ImagenController.php",
       "source_location": "L1",
       "id": "backend_src_controller_imagencontroller_php",
-      "community": 143,
+      "community": 144,
       "norm_label": "imagencontroller.php"
     },
     {
@@ -2817,7 +2862,7 @@
       "source_file": "backend\\src\\Controller\\ImagenController.php",
       "source_location": "L14",
       "id": "imagencontroller_imagencontroller",
-      "community": 143,
+      "community": 144,
       "norm_label": "imagencontroller"
     },
     {
@@ -2826,7 +2871,7 @@
       "source_file": "backend\\src\\Controller\\ImagenController.php",
       "source_location": "L16",
       "id": "imagencontroller_imagencontroller_ver",
-      "community": 143,
+      "community": 144,
       "norm_label": ".ver()"
     },
     {
@@ -2889,7 +2934,7 @@
       "source_file": "backend\\src\\Controller\\MisDietasController.php",
       "source_location": "L1",
       "id": "backend_src_controller_misdietascontroller_php",
-      "community": 118,
+      "community": 119,
       "norm_label": "misdietascontroller.php"
     },
     {
@@ -2898,7 +2943,7 @@
       "source_file": "backend\\src\\Controller\\MisDietasController.php",
       "source_location": "L13",
       "id": "misdietascontroller_misdietascontroller",
-      "community": 118,
+      "community": 119,
       "norm_label": "misdietascontroller"
     },
     {
@@ -2907,7 +2952,7 @@
       "source_file": "backend\\src\\Controller\\MisDietasController.php",
       "source_location": "L16",
       "id": "misdietascontroller_misdietascontroller_construct",
-      "community": 118,
+      "community": 119,
       "norm_label": ".__construct()"
     },
     {
@@ -2916,7 +2961,7 @@
       "source_file": "backend\\src\\Controller\\MisDietasController.php",
       "source_location": "L26",
       "id": "misdietascontroller_misdietascontroller_getmisdietas",
-      "community": 118,
+      "community": 119,
       "norm_label": ".getmisdietas()"
     },
     {
@@ -2925,7 +2970,7 @@
       "source_file": "backend\\src\\Controller\\PagoController.php",
       "source_location": "L1",
       "id": "backend_src_controller_pagocontroller_php",
-      "community": 119,
+      "community": 120,
       "norm_label": "pagocontroller.php"
     },
     {
@@ -2934,7 +2979,7 @@
       "source_file": "backend\\src\\Controller\\PagoController.php",
       "source_location": "L20",
       "id": "pagocontroller_pagocontroller",
-      "community": 119,
+      "community": 120,
       "norm_label": "pagocontroller"
     },
     {
@@ -2943,7 +2988,7 @@
       "source_file": "backend\\src\\Controller\\PagoController.php",
       "source_location": "L23",
       "id": "pagocontroller_pagocontroller_construct",
-      "community": 119,
+      "community": 120,
       "norm_label": ".__construct()"
     },
     {
@@ -2952,7 +2997,7 @@
       "source_file": "backend\\src\\Controller\\PagoController.php",
       "source_location": "L33",
       "id": "pagocontroller_pagocontroller_historialusuario",
-      "community": 119,
+      "community": 120,
       "norm_label": ".historialusuario()"
     },
     {
@@ -3166,7 +3211,7 @@
       "label": ".detalle()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L76",
+      "source_location": "L88",
       "id": "platocontroller_platocontroller_detalle",
       "community": 43,
       "norm_label": ".detalle()"
@@ -3175,7 +3220,7 @@
       "label": ".crear()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L112",
+      "source_location": "L127",
       "id": "platocontroller_platocontroller_crear",
       "community": 43,
       "norm_label": ".crear()"
@@ -3184,7 +3229,7 @@
       "label": ".actualizar()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L194",
+      "source_location": "L213",
       "id": "platocontroller_platocontroller_actualizar",
       "community": 43,
       "norm_label": ".actualizar()"
@@ -3193,7 +3238,7 @@
       "label": ".eliminar()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L271",
+      "source_location": "L290",
       "id": "platocontroller_platocontroller_eliminar",
       "community": 43,
       "norm_label": ".eliminar()"
@@ -3202,7 +3247,7 @@
       "label": ".buscar()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L310",
+      "source_location": "L329",
       "id": "platocontroller_platocontroller_buscar",
       "community": 43,
       "norm_label": ".buscar()"
@@ -3211,7 +3256,7 @@
       "label": ".valorar()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L346",
+      "source_location": "L365",
       "id": "platocontroller_platocontroller_valorar",
       "community": 43,
       "norm_label": ".valorar()"
@@ -3220,7 +3265,7 @@
       "label": ".serializePlato()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L392",
+      "source_location": "L411",
       "id": "platocontroller_platocontroller_serializeplato",
       "community": 43,
       "norm_label": ".serializeplato()"
@@ -3229,7 +3274,7 @@
       "label": ".platosEntrenador()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L440",
+      "source_location": "L459",
       "id": "platocontroller_platocontroller_platosentrenador",
       "community": 43,
       "norm_label": ".platosentrenador()"
@@ -3238,7 +3283,7 @@
       "label": ".platosUsuario()",
       "file_type": "code",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L472",
+      "source_location": "L491",
       "id": "platocontroller_platocontroller_platosusuario",
       "community": 43,
       "norm_label": ".platosusuario()"
@@ -3438,7 +3483,7 @@
       "source_file": "backend\\src\\Controller\\RegistroController.php",
       "source_location": "L1",
       "id": "backend_src_controller_registrocontroller_php",
-      "community": 120,
+      "community": 121,
       "norm_label": "registrocontroller.php"
     },
     {
@@ -3447,7 +3492,7 @@
       "source_file": "backend\\src\\Controller\\RegistroController.php",
       "source_location": "L17",
       "id": "registrocontroller_registrocontroller",
-      "community": 120,
+      "community": 121,
       "norm_label": "registrocontroller"
     },
     {
@@ -3456,7 +3501,7 @@
       "source_file": "backend\\src\\Controller\\RegistroController.php",
       "source_location": "L23",
       "id": "registrocontroller_registrocontroller_construct",
-      "community": 120,
+      "community": 121,
       "norm_label": ".__construct()"
     },
     {
@@ -3465,7 +3510,7 @@
       "source_file": "backend\\src\\Controller\\RegistroController.php",
       "source_location": "L39",
       "id": "registrocontroller_registrocontroller_register",
-      "community": 120,
+      "community": 121,
       "norm_label": ".register()"
     },
     {
@@ -4185,7 +4230,7 @@
       "source_file": "backend\\src\\Controller\\UsuarioDietasController.php",
       "source_location": "L1",
       "id": "backend_src_controller_usuariodietascontroller_php",
-      "community": 121,
+      "community": 122,
       "norm_label": "usuariodietascontroller.php"
     },
     {
@@ -4194,7 +4239,7 @@
       "source_file": "backend\\src\\Controller\\UsuarioDietasController.php",
       "source_location": "L15",
       "id": "usuariodietascontroller_usuariodietascontroller",
-      "community": 121,
+      "community": 122,
       "norm_label": "usuariodietascontroller"
     },
     {
@@ -4203,7 +4248,7 @@
       "source_file": "backend\\src\\Controller\\UsuarioDietasController.php",
       "source_location": "L18",
       "id": "usuariodietascontroller_usuariodietascontroller_construct",
-      "community": 121,
+      "community": 122,
       "norm_label": ".__construct()"
     },
     {
@@ -4212,7 +4257,7 @@
       "source_file": "backend\\src\\Controller\\UsuarioDietasController.php",
       "source_location": "L25",
       "id": "usuariodietascontroller_usuariodietascontroller_verdetalledieta",
-      "community": 121,
+      "community": 122,
       "norm_label": ".verdetalledieta()"
     },
     {
@@ -4275,7 +4320,7 @@
       "source_file": "backend\\src\\Controller\\VerificacionEmailController.php",
       "source_location": "L1",
       "id": "backend_src_controller_verificacionemailcontroller_php",
-      "community": 107,
+      "community": 108,
       "norm_label": "verificacionemailcontroller.php"
     },
     {
@@ -4284,7 +4329,7 @@
       "source_file": "backend\\src\\Controller\\VerificacionEmailController.php",
       "source_location": "L16",
       "id": "verificacionemailcontroller_verificacionemailcontroller",
-      "community": 107,
+      "community": 108,
       "norm_label": "verificacionemailcontroller"
     },
     {
@@ -4293,7 +4338,7 @@
       "source_file": "backend\\src\\Controller\\VerificacionEmailController.php",
       "source_location": "L18",
       "id": "verificacionemailcontroller_verificacionemailcontroller_construct",
-      "community": 107,
+      "community": 108,
       "norm_label": ".__construct()"
     },
     {
@@ -4302,7 +4347,7 @@
       "source_file": "backend\\src\\Controller\\VerificacionEmailController.php",
       "source_location": "L25",
       "id": "verificacionemailcontroller_verificacionemailcontroller_verificar",
-      "community": 107,
+      "community": 108,
       "norm_label": ".verificar()"
     },
     {
@@ -4311,7 +4356,7 @@
       "source_file": "backend\\src\\Controller\\VerificacionEmailController.php",
       "source_location": "L43",
       "id": "verificacionemailcontroller_verificacionemailcontroller_reenviar",
-      "community": 107,
+      "community": 108,
       "norm_label": ".reenviar()"
     },
     {
@@ -7002,7 +7047,7 @@
       "source_file": "backend\\src\\Entity\\Guardado.php",
       "source_location": "L1",
       "id": "backend_src_entity_guardado_php",
-      "community": 144,
+      "community": 145,
       "norm_label": "guardado.php"
     },
     {
@@ -7011,7 +7056,7 @@
       "source_file": "backend\\src\\Entity\\Guardado.php",
       "source_location": "L11",
       "id": "guardado_guardado",
-      "community": 144,
+      "community": 145,
       "norm_label": "guardado"
     },
     {
@@ -7020,7 +7065,7 @@
       "source_file": "backend\\src\\Entity\\Guardado.php",
       "source_location": "L36",
       "id": "guardado_guardado_getid",
-      "community": 144,
+      "community": 145,
       "norm_label": ".getid()"
     },
     {
@@ -7450,7 +7495,7 @@
       "label": ".__construct()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L112",
+      "source_location": "L118",
       "id": "plato_plato_construct",
       "community": 3,
       "norm_label": ".__construct()"
@@ -7459,7 +7504,7 @@
       "label": ".getId()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L123",
+      "source_location": "L129",
       "id": "plato_plato_getid",
       "community": 3,
       "norm_label": ".getid()"
@@ -7468,7 +7513,7 @@
       "label": ".getNombre()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L128",
+      "source_location": "L134",
       "id": "plato_plato_getnombre",
       "community": 3,
       "norm_label": ".getnombre()"
@@ -7477,7 +7522,7 @@
       "label": ".setNombre()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L133",
+      "source_location": "L139",
       "id": "plato_plato_setnombre",
       "community": 3,
       "norm_label": ".setnombre()"
@@ -7486,7 +7531,7 @@
       "label": ".getDescripcion()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L139",
+      "source_location": "L145",
       "id": "plato_plato_getdescripcion",
       "community": 3,
       "norm_label": ".getdescripcion()"
@@ -7495,7 +7540,7 @@
       "label": ".setDescripcion()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L144",
+      "source_location": "L150",
       "id": "plato_plato_setdescripcion",
       "community": 3,
       "norm_label": ".setdescripcion()"
@@ -7504,7 +7549,7 @@
       "label": ".getInstrucciones()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L150",
+      "source_location": "L156",
       "id": "plato_plato_getinstrucciones",
       "community": 3,
       "norm_label": ".getinstrucciones()"
@@ -7513,7 +7558,7 @@
       "label": ".setInstrucciones()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L155",
+      "source_location": "L161",
       "id": "plato_plato_setinstrucciones",
       "community": 3,
       "norm_label": ".setinstrucciones()"
@@ -7522,7 +7567,7 @@
       "label": ".getImagenUrl()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L161",
+      "source_location": "L167",
       "id": "plato_plato_getimagenurl",
       "community": 3,
       "norm_label": ".getimagenurl()"
@@ -7531,7 +7576,7 @@
       "label": ".setImagenUrl()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L166",
+      "source_location": "L172",
       "id": "plato_plato_setimagenurl",
       "community": 3,
       "norm_label": ".setimagenurl()"
@@ -7540,7 +7585,7 @@
       "label": ".getTipoComida()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L172",
+      "source_location": "L178",
       "id": "plato_plato_gettipocomida",
       "community": 3,
       "norm_label": ".gettipocomida()"
@@ -7549,7 +7594,7 @@
       "label": ".setTipoComida()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L177",
+      "source_location": "L183",
       "id": "plato_plato_settipocomida",
       "community": 3,
       "norm_label": ".settipocomida()"
@@ -7558,7 +7603,7 @@
       "label": ".getTiempoPreparacion()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L183",
+      "source_location": "L189",
       "id": "plato_plato_gettiempopreparacion",
       "community": 3,
       "norm_label": ".gettiempopreparacion()"
@@ -7567,7 +7612,7 @@
       "label": ".setTiempoPreparacion()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L188",
+      "source_location": "L194",
       "id": "plato_plato_settiempopreparacion",
       "community": 3,
       "norm_label": ".settiempopreparacion()"
@@ -7576,7 +7621,7 @@
       "label": ".getDificultad()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L194",
+      "source_location": "L200",
       "id": "plato_plato_getdificultad",
       "community": 3,
       "norm_label": ".getdificultad()"
@@ -7585,7 +7630,7 @@
       "label": ".setDificultad()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L199",
+      "source_location": "L205",
       "id": "plato_plato_setdificultad",
       "community": 3,
       "norm_label": ".setdificultad()"
@@ -7594,7 +7639,7 @@
       "label": ".getCaloriasTotales()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L205",
+      "source_location": "L211",
       "id": "plato_plato_getcaloriastotales",
       "community": 3,
       "norm_label": ".getcaloriastotales()"
@@ -7603,7 +7648,7 @@
       "label": ".setCaloriasTotales()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L210",
+      "source_location": "L216",
       "id": "plato_plato_setcaloriastotales",
       "community": 3,
       "norm_label": ".setcaloriastotales()"
@@ -7612,7 +7657,7 @@
       "label": ".getProteinasTotales()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L216",
+      "source_location": "L222",
       "id": "plato_plato_getproteinastotales",
       "community": 3,
       "norm_label": ".getproteinastotales()"
@@ -7621,7 +7666,7 @@
       "label": ".setProteinasTotales()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L221",
+      "source_location": "L227",
       "id": "plato_plato_setproteinastotales",
       "community": 3,
       "norm_label": ".setproteinastotales()"
@@ -7630,7 +7675,7 @@
       "label": ".getCarbohidratosTotales()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L227",
+      "source_location": "L233",
       "id": "plato_plato_getcarbohidratostotales",
       "community": 3,
       "norm_label": ".getcarbohidratostotales()"
@@ -7639,7 +7684,7 @@
       "label": ".setCarbohidratosTotales()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L232",
+      "source_location": "L238",
       "id": "plato_plato_setcarbohidratostotales",
       "community": 3,
       "norm_label": ".setcarbohidratostotales()"
@@ -7648,7 +7693,7 @@
       "label": ".getGrasasTotales()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L238",
+      "source_location": "L244",
       "id": "plato_plato_getgrasastotales",
       "community": 3,
       "norm_label": ".getgrasastotales()"
@@ -7657,7 +7702,7 @@
       "label": ".setGrasasTotales()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L243",
+      "source_location": "L249",
       "id": "plato_plato_setgrasastotales",
       "community": 3,
       "norm_label": ".setgrasastotales()"
@@ -7666,7 +7711,7 @@
       "label": ".isEsPublico()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L249",
+      "source_location": "L255",
       "id": "plato_plato_isespublico",
       "community": 3,
       "norm_label": ".isespublico()"
@@ -7675,7 +7720,7 @@
       "label": ".setEsPublico()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L254",
+      "source_location": "L260",
       "id": "plato_plato_setespublico",
       "community": 3,
       "norm_label": ".setespublico()"
@@ -7684,7 +7729,7 @@
       "label": ".getValoracionPromedio()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L260",
+      "source_location": "L266",
       "id": "plato_plato_getvaloracionpromedio",
       "community": 3,
       "norm_label": ".getvaloracionpromedio()"
@@ -7693,7 +7738,7 @@
       "label": ".setValoracionPromedio()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L265",
+      "source_location": "L271",
       "id": "plato_plato_setvaloracionpromedio",
       "community": 3,
       "norm_label": ".setvaloracionpromedio()"
@@ -7702,7 +7747,7 @@
       "label": ".getTotalValoraciones()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L271",
+      "source_location": "L277",
       "id": "plato_plato_gettotalvaloraciones",
       "community": 3,
       "norm_label": ".gettotalvaloraciones()"
@@ -7711,7 +7756,7 @@
       "label": ".setTotalValoraciones()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L276",
+      "source_location": "L282",
       "id": "plato_plato_settotalvaloraciones",
       "community": 3,
       "norm_label": ".settotalvaloraciones()"
@@ -7720,7 +7765,7 @@
       "label": ".getCreadorId()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L282",
+      "source_location": "L288",
       "id": "plato_plato_getcreadorid",
       "community": 3,
       "norm_label": ".getcreadorid()"
@@ -7729,16 +7774,34 @@
       "label": ".setCreadorId()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L287",
+      "source_location": "L293",
       "id": "plato_plato_setcreadorid",
       "community": 3,
       "norm_label": ".setcreadorid()"
     },
     {
+      "label": ".getCreadorUsuarioId()",
+      "file_type": "code",
+      "source_file": "backend\\src\\Entity\\Plato.php",
+      "source_location": "L299",
+      "id": "plato_plato_getcreadorusuarioid",
+      "community": 3,
+      "norm_label": ".getcreadorusuarioid()"
+    },
+    {
+      "label": ".setCreadorUsuarioId()",
+      "file_type": "code",
+      "source_file": "backend\\src\\Entity\\Plato.php",
+      "source_location": "L304",
+      "id": "plato_plato_setcreadorusuarioid",
+      "community": 3,
+      "norm_label": ".setcreadorusuarioid()"
+    },
+    {
       "label": ".getFechaCreacion()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L293",
+      "source_location": "L310",
       "id": "plato_plato_getfechacreacion",
       "community": 3,
       "norm_label": ".getfechacreacion()"
@@ -7747,7 +7810,7 @@
       "label": ".setFechaCreacion()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L298",
+      "source_location": "L315",
       "id": "plato_plato_setfechacreacion",
       "community": 3,
       "norm_label": ".setfechacreacion()"
@@ -7756,7 +7819,7 @@
       "label": ".getIngredientes()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L307",
+      "source_location": "L324",
       "id": "plato_plato_getingredientes",
       "community": 3,
       "norm_label": ".getingredientes()"
@@ -7765,7 +7828,7 @@
       "label": ".addIngrediente()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L312",
+      "source_location": "L329",
       "id": "plato_plato_addingrediente",
       "community": 3,
       "norm_label": ".addingrediente()"
@@ -7774,7 +7837,7 @@
       "label": ".removeIngrediente()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L322",
+      "source_location": "L339",
       "id": "plato_plato_removeingrediente",
       "community": 3,
       "norm_label": ".removeingrediente()"
@@ -7783,7 +7846,7 @@
       "label": ".getDietaPlatos()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L336",
+      "source_location": "L353",
       "id": "plato_plato_getdietaplatos",
       "community": 3,
       "norm_label": ".getdietaplatos()"
@@ -7792,7 +7855,7 @@
       "label": ".calcularValoresNutricionales()",
       "file_type": "code",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L344",
+      "source_location": "L361",
       "id": "plato_plato_calcularvaloresnutricionales",
       "community": 3,
       "norm_label": ".calcularvaloresnutricionales()"
@@ -7938,7 +8001,7 @@
       "source_file": "backend\\src\\Entity\\RegistroSerie.php",
       "source_location": "L1",
       "id": "backend_src_entity_registroserie_php",
-      "community": 145,
+      "community": 146,
       "norm_label": "registroserie.php"
     },
     {
@@ -7947,7 +8010,7 @@
       "source_file": "backend\\src\\Entity\\RegistroSerie.php",
       "source_location": "L11",
       "id": "registroserie_registroserie",
-      "community": 145,
+      "community": 146,
       "norm_label": "registroserie"
     },
     {
@@ -7956,7 +8019,7 @@
       "source_file": "backend\\src\\Entity\\RegistroSerie.php",
       "source_location": "L47",
       "id": "registroserie_registroserie_getid",
-      "community": 145,
+      "community": 146,
       "norm_label": ".getid()"
     },
     {
@@ -7965,7 +8028,7 @@
       "source_file": "backend\\src\\Entity\\Seguimiento.php",
       "source_location": "L1",
       "id": "backend_src_entity_seguimiento_php",
-      "community": 146,
+      "community": 147,
       "norm_label": "seguimiento.php"
     },
     {
@@ -7974,7 +8037,7 @@
       "source_file": "backend\\src\\Entity\\Seguimiento.php",
       "source_location": "L11",
       "id": "seguimiento_seguimiento",
-      "community": 146,
+      "community": 147,
       "norm_label": "seguimiento"
     },
     {
@@ -7983,7 +8046,7 @@
       "source_file": "backend\\src\\Entity\\Seguimiento.php",
       "source_location": "L37",
       "id": "seguimiento_seguimiento_getid",
-      "community": 146,
+      "community": 147,
       "norm_label": ".getid()"
     },
     {
@@ -9234,7 +9297,7 @@
       "source_file": "backend\\src\\Enum\\Privacidad.php",
       "source_location": "L1",
       "id": "backend_src_enum_privacidad_php",
-      "community": 264,
+      "community": 265,
       "norm_label": "privacidad.php"
     },
     {
@@ -9243,7 +9306,7 @@
       "source_file": "backend\\src\\EventListener\\AdminAccessSubscriber.php",
       "source_location": "L1",
       "id": "backend_src_eventlistener_adminaccesssubscriber_php",
-      "community": 122,
+      "community": 123,
       "norm_label": "adminaccesssubscriber.php"
     },
     {
@@ -9252,7 +9315,7 @@
       "source_file": "backend\\src\\EventListener\\AdminAccessSubscriber.php",
       "source_location": "L16",
       "id": "adminaccesssubscriber_adminaccesssubscriber",
-      "community": 122,
+      "community": 123,
       "norm_label": "adminaccesssubscriber"
     },
     {
@@ -9261,7 +9324,7 @@
       "source_file": "backend\\src\\EventListener\\AdminAccessSubscriber.php",
       "source_location": "L19",
       "id": "adminaccesssubscriber_adminaccesssubscriber_construct",
-      "community": 122,
+      "community": 123,
       "norm_label": ".__construct()"
     },
     {
@@ -9270,7 +9333,7 @@
       "source_file": "backend\\src\\EventListener\\AdminAccessSubscriber.php",
       "source_location": "L25",
       "id": "adminaccesssubscriber_adminaccesssubscriber_invoke",
-      "community": 122,
+      "community": 123,
       "norm_label": ".__invoke()"
     },
     {
@@ -9369,7 +9432,7 @@
       "source_file": "backend\\src\\EventListener\\OwnerAccessSubscriber.php",
       "source_location": "L1",
       "id": "backend_src_eventlistener_owneraccesssubscriber_php",
-      "community": 123,
+      "community": 124,
       "norm_label": "owneraccesssubscriber.php"
     },
     {
@@ -9378,7 +9441,7 @@
       "source_file": "backend\\src\\EventListener\\OwnerAccessSubscriber.php",
       "source_location": "L19",
       "id": "owneraccesssubscriber_owneraccesssubscriber",
-      "community": 123,
+      "community": 124,
       "norm_label": "owneraccesssubscriber"
     },
     {
@@ -9387,7 +9450,7 @@
       "source_file": "backend\\src\\EventListener\\OwnerAccessSubscriber.php",
       "source_location": "L42",
       "id": "owneraccesssubscriber_owneraccesssubscriber_construct",
-      "community": 123,
+      "community": 124,
       "norm_label": ".__construct()"
     },
     {
@@ -9396,7 +9459,7 @@
       "source_file": "backend\\src\\EventListener\\OwnerAccessSubscriber.php",
       "source_location": "L49",
       "id": "owneraccesssubscriber_owneraccesssubscriber_invoke",
-      "community": 123,
+      "community": 124,
       "norm_label": ".__invoke()"
     },
     {
@@ -9405,7 +9468,7 @@
       "source_file": "backend\\src\\EventListener\\ResponseListener.php",
       "source_location": "L1",
       "id": "backend_src_eventlistener_responselistener_php",
-      "community": 147,
+      "community": 148,
       "norm_label": "responselistener.php"
     },
     {
@@ -9414,7 +9477,7 @@
       "source_file": "backend\\src\\EventListener\\ResponseListener.php",
       "source_location": "L9",
       "id": "responselistener_responselistener",
-      "community": 147,
+      "community": 148,
       "norm_label": "responselistener"
     },
     {
@@ -9423,7 +9486,7 @@
       "source_file": "backend\\src\\EventListener\\ResponseListener.php",
       "source_location": "L12",
       "id": "responselistener_responselistener_invoke",
-      "community": 147,
+      "community": 148,
       "norm_label": ".__invoke()"
     },
     {
@@ -9432,7 +9495,7 @@
       "source_file": "backend\\src\\EventListener\\SeguridadRespuestaSubscriber.php",
       "source_location": "L1",
       "id": "backend_src_eventlistener_seguridadrespuestasubscriber_php",
-      "community": 124,
+      "community": 125,
       "norm_label": "seguridadrespuestasubscriber.php"
     },
     {
@@ -9441,7 +9504,7 @@
       "source_file": "backend\\src\\EventListener\\SeguridadRespuestaSubscriber.php",
       "source_location": "L18",
       "id": "seguridadrespuestasubscriber_seguridadrespuestasubscriber",
-      "community": 124,
+      "community": 125,
       "norm_label": "seguridadrespuestasubscriber"
     },
     {
@@ -9450,7 +9513,7 @@
       "source_file": "backend\\src\\EventListener\\SeguridadRespuestaSubscriber.php",
       "source_location": "L20",
       "id": "seguridadrespuestasubscriber_seguridadrespuestasubscriber_construct",
-      "community": 124,
+      "community": 125,
       "norm_label": ".__construct()"
     },
     {
@@ -9459,7 +9522,7 @@
       "source_file": "backend\\src\\EventListener\\SeguridadRespuestaSubscriber.php",
       "source_location": "L26",
       "id": "seguridadrespuestasubscriber_seguridadrespuestasubscriber_invoke",
-      "community": 124,
+      "community": 125,
       "norm_label": ".__invoke()"
     },
     {
@@ -9909,7 +9972,7 @@
       "source_file": "backend\\src\\Repository\\DiaEjercicioRepository.php",
       "source_location": "L1",
       "id": "backend_src_repository_diaejerciciorepository_php",
-      "community": 148,
+      "community": 149,
       "norm_label": "diaejerciciorepository.php"
     },
     {
@@ -9918,7 +9981,7 @@
       "source_file": "backend\\src\\Repository\\DiaEjercicioRepository.php",
       "source_location": "L12",
       "id": "diaejerciciorepository_diaejerciciorepository",
-      "community": 148,
+      "community": 149,
       "norm_label": "diaejerciciorepository"
     },
     {
@@ -9927,7 +9990,7 @@
       "source_file": "backend\\src\\Repository\\DiaEjercicioRepository.php",
       "source_location": "L14",
       "id": "diaejerciciorepository_diaejerciciorepository_construct",
-      "community": 148,
+      "community": 149,
       "norm_label": ".__construct()"
     },
     {
@@ -9936,7 +9999,7 @@
       "source_file": "backend\\src\\Repository\\DiaEntrenamientoRepository.php",
       "source_location": "L1",
       "id": "backend_src_repository_diaentrenamientorepository_php",
-      "community": 149,
+      "community": 150,
       "norm_label": "diaentrenamientorepository.php"
     },
     {
@@ -9945,7 +10008,7 @@
       "source_file": "backend\\src\\Repository\\DiaEntrenamientoRepository.php",
       "source_location": "L12",
       "id": "diaentrenamientorepository_diaentrenamientorepository",
-      "community": 149,
+      "community": 150,
       "norm_label": "diaentrenamientorepository"
     },
     {
@@ -9954,7 +10017,7 @@
       "source_file": "backend\\src\\Repository\\DiaEntrenamientoRepository.php",
       "source_location": "L14",
       "id": "diaentrenamientorepository_diaentrenamientorepository_construct",
-      "community": 149,
+      "community": 150,
       "norm_label": ".__construct()"
     },
     {
@@ -9963,7 +10026,7 @@
       "source_file": "backend\\src\\Repository\\DietaPlatoRepository.php",
       "source_location": "L1",
       "id": "backend_src_repository_dietaplatorepository_php",
-      "community": 108,
+      "community": 109,
       "norm_label": "dietaplatorepository.php"
     },
     {
@@ -9972,7 +10035,7 @@
       "source_file": "backend\\src\\Repository\\DietaPlatoRepository.php",
       "source_location": "L12",
       "id": "dietaplatorepository_dietaplatorepository",
-      "community": 108,
+      "community": 109,
       "norm_label": "dietaplatorepository"
     },
     {
@@ -9981,7 +10044,7 @@
       "source_file": "backend\\src\\Repository\\DietaPlatoRepository.php",
       "source_location": "L14",
       "id": "dietaplatorepository_dietaplatorepository_construct",
-      "community": 108,
+      "community": 109,
       "norm_label": ".__construct()"
     },
     {
@@ -9990,7 +10053,7 @@
       "source_file": "backend\\src\\Repository\\DietaPlatoRepository.php",
       "source_location": "L22",
       "id": "dietaplatorepository_dietaplatorepository_findbydietaanddia",
-      "community": 108,
+      "community": 109,
       "norm_label": ".findbydietaanddia()"
     },
     {
@@ -9999,7 +10062,7 @@
       "source_file": "backend\\src\\Repository\\DietaPlatoRepository.php",
       "source_location": "L37",
       "id": "dietaplatorepository_dietaplatorepository_findbydietadiaandtipo",
-      "community": 108,
+      "community": 109,
       "norm_label": ".findbydietadiaandtipo()"
     },
     {
@@ -10404,7 +10467,7 @@
       "source_file": "backend\\src\\Repository\\EntrenamientoEjercicioRepository.php",
       "source_location": "L1",
       "id": "backend_src_repository_entrenamientoejerciciorepository_php",
-      "community": 150,
+      "community": 151,
       "norm_label": "entrenamientoejerciciorepository.php"
     },
     {
@@ -10413,7 +10476,7 @@
       "source_file": "backend\\src\\Repository\\EntrenamientoEjercicioRepository.php",
       "source_location": "L12",
       "id": "entrenamientoejerciciorepository_entrenamientoejerciciorepository",
-      "community": 150,
+      "community": 151,
       "norm_label": "entrenamientoejerciciorepository"
     },
     {
@@ -10422,7 +10485,7 @@
       "source_file": "backend\\src\\Repository\\EntrenamientoEjercicioRepository.php",
       "source_location": "L14",
       "id": "entrenamientoejerciciorepository_entrenamientoejerciciorepository_construct",
-      "community": 150,
+      "community": 151,
       "norm_label": ".__construct()"
     },
     {
@@ -11268,7 +11331,7 @@
       "source_file": "backend\\src\\Security\\EntrenadorLoginSuccessHandler.php",
       "source_location": "L1",
       "id": "backend_src_security_entrenadorloginsuccesshandler_php",
-      "community": 125,
+      "community": 126,
       "norm_label": "entrenadorloginsuccesshandler.php"
     },
     {
@@ -11277,7 +11340,7 @@
       "source_file": "backend\\src\\Security\\EntrenadorLoginSuccessHandler.php",
       "source_location": "L10",
       "id": "entrenadorloginsuccesshandler_entrenadorloginsuccesshandler",
-      "community": 125,
+      "community": 126,
       "norm_label": "entrenadorloginsuccesshandler"
     },
     {
@@ -11286,7 +11349,7 @@
       "source_file": "backend\\src\\Security\\EntrenadorLoginSuccessHandler.php",
       "source_location": "L15",
       "id": "entrenadorloginsuccesshandler_entrenadorloginsuccesshandler_construct",
-      "community": 125,
+      "community": 126,
       "norm_label": ".__construct()"
     },
     {
@@ -11295,7 +11358,7 @@
       "source_file": "backend\\src\\Security\\EntrenadorLoginSuccessHandler.php",
       "source_location": "L21",
       "id": "entrenadorloginsuccesshandler_entrenadorloginsuccesshandler_onauthenticationsuccess",
-      "community": 125,
+      "community": 126,
       "norm_label": ".onauthenticationsuccess()"
     },
     {
@@ -11304,7 +11367,7 @@
       "source_file": "backend\\src\\Security\\LoginFailureHandler.php",
       "source_location": "L1",
       "id": "backend_src_security_loginfailurehandler_php",
-      "community": 126,
+      "community": 127,
       "norm_label": "loginfailurehandler.php"
     },
     {
@@ -11313,7 +11376,7 @@
       "source_file": "backend\\src\\Security\\LoginFailureHandler.php",
       "source_location": "L17",
       "id": "loginfailurehandler_loginfailurehandler",
-      "community": 126,
+      "community": 127,
       "norm_label": "loginfailurehandler"
     },
     {
@@ -11322,7 +11385,7 @@
       "source_file": "backend\\src\\Security\\LoginFailureHandler.php",
       "source_location": "L19",
       "id": "loginfailurehandler_loginfailurehandler_construct",
-      "community": 126,
+      "community": 127,
       "norm_label": ".__construct()"
     },
     {
@@ -11331,7 +11394,7 @@
       "source_file": "backend\\src\\Security\\LoginFailureHandler.php",
       "source_location": "L25",
       "id": "loginfailurehandler_loginfailurehandler_onauthenticationfailure",
-      "community": 126,
+      "community": 127,
       "norm_label": ".onauthenticationfailure()"
     },
     {
@@ -11430,7 +11493,7 @@
       "source_file": "backend\\src\\Security\\UsuarioLoginSuccessHandler.php",
       "source_location": "L1",
       "id": "backend_src_security_usuariologinsuccesshandler_php",
-      "community": 127,
+      "community": 128,
       "norm_label": "usuariologinsuccesshandler.php"
     },
     {
@@ -11439,7 +11502,7 @@
       "source_file": "backend\\src\\Security\\UsuarioLoginSuccessHandler.php",
       "source_location": "L10",
       "id": "usuariologinsuccesshandler_usuariologinsuccesshandler",
-      "community": 127,
+      "community": 128,
       "norm_label": "usuariologinsuccesshandler"
     },
     {
@@ -11448,7 +11511,7 @@
       "source_file": "backend\\src\\Security\\UsuarioLoginSuccessHandler.php",
       "source_location": "L15",
       "id": "usuariologinsuccesshandler_usuariologinsuccesshandler_construct",
-      "community": 127,
+      "community": 128,
       "norm_label": ".__construct()"
     },
     {
@@ -11457,7 +11520,7 @@
       "source_file": "backend\\src\\Security\\UsuarioLoginSuccessHandler.php",
       "source_location": "L21",
       "id": "usuariologinsuccesshandler_usuariologinsuccesshandler_onauthenticationsuccess",
-      "community": 127,
+      "community": 128,
       "norm_label": ".onauthenticationsuccess()"
     },
     {
@@ -11529,7 +11592,7 @@
       "source_file": "backend\\src\\Security\\VerificacionEmailChecker.php",
       "source_location": "L1",
       "id": "backend_src_security_verificacionemailchecker_php",
-      "community": 128,
+      "community": 129,
       "norm_label": "verificacionemailchecker.php"
     },
     {
@@ -11538,7 +11601,7 @@
       "source_file": "backend\\src\\Security\\VerificacionEmailChecker.php",
       "source_location": "L15",
       "id": "verificacionemailchecker_verificacionemailchecker",
-      "community": 128,
+      "community": 129,
       "norm_label": "verificacionemailchecker"
     },
     {
@@ -11547,7 +11610,7 @@
       "source_file": "backend\\src\\Security\\VerificacionEmailChecker.php",
       "source_location": "L19",
       "id": "verificacionemailchecker_verificacionemailchecker_checkpreauth",
-      "community": 128,
+      "community": 129,
       "norm_label": ".checkpreauth()"
     },
     {
@@ -11556,7 +11619,7 @@
       "source_file": "backend\\src\\Security\\VerificacionEmailChecker.php",
       "source_location": "L23",
       "id": "verificacionemailchecker_verificacionemailchecker_checkpostauth",
-      "community": 128,
+      "community": 129,
       "norm_label": ".checkpostauth()"
     },
     {
@@ -12663,7 +12726,7 @@
       "source_file": "frontend\\check_exact.js",
       "source_location": "L1",
       "id": "frontend_check_exact_js",
-      "community": 265,
+      "community": 266,
       "norm_label": "check_exact.js"
     },
     {
@@ -12672,7 +12735,7 @@
       "source_file": "frontend\\check_links.js",
       "source_location": "L1",
       "id": "frontend_check_links_js",
-      "community": 170,
+      "community": 172,
       "norm_label": "check_links.js"
     },
     {
@@ -12681,7 +12744,7 @@
       "source_file": "frontend\\check_links.js",
       "source_location": "L4",
       "id": "check_links_walk",
-      "community": 170,
+      "community": 172,
       "norm_label": "walk()"
     },
     {
@@ -12690,7 +12753,7 @@
       "source_file": "frontend\\eslint.config.js",
       "source_location": "L1",
       "id": "frontend_eslint_config_js",
-      "community": 266,
+      "community": 267,
       "norm_label": "eslint.config.js"
     },
     {
@@ -12699,7 +12762,7 @@
       "source_file": "frontend\\postcss.config.js",
       "source_location": "L1",
       "id": "frontend_postcss_config_js",
-      "community": 267,
+      "community": 268,
       "norm_label": "postcss.config.js"
     },
     {
@@ -12708,7 +12771,7 @@
       "source_file": "frontend\\replace-emojis.js",
       "source_location": "L1",
       "id": "frontend_replace_emojis_js",
-      "community": 171,
+      "community": 173,
       "norm_label": "replace-emojis.js"
     },
     {
@@ -12717,7 +12780,7 @@
       "source_file": "frontend\\replace-emojis.js",
       "source_location": "L50",
       "id": "replace_emojis_processfile",
-      "community": 171,
+      "community": 173,
       "norm_label": "processfile()"
     },
     {
@@ -12726,7 +12789,7 @@
       "source_file": "frontend\\vite.config.js",
       "source_location": "L1",
       "id": "frontend_vite_config_js",
-      "community": 268,
+      "community": 269,
       "norm_label": "vite.config.js"
     },
     {
@@ -12735,7 +12798,7 @@
       "source_file": "frontend\\src\\App.jsx",
       "source_location": "L1",
       "id": "frontend_src_app_jsx",
-      "community": 151,
+      "community": 152,
       "norm_label": "app.jsx"
     },
     {
@@ -12744,7 +12807,7 @@
       "source_file": "frontend\\src\\App.jsx",
       "source_location": "L77",
       "id": "app_cargando",
-      "community": 151,
+      "community": 152,
       "norm_label": "cargando()"
     },
     {
@@ -12753,7 +12816,7 @@
       "source_file": "frontend\\src\\App.jsx",
       "source_location": "L86",
       "id": "app_app",
-      "community": 151,
+      "community": 152,
       "norm_label": "app()"
     },
     {
@@ -12762,7 +12825,7 @@
       "source_file": "frontend\\src\\main.jsx",
       "source_location": "L1",
       "id": "frontend_src_main_jsx",
-      "community": 269,
+      "community": 270,
       "norm_label": "main.jsx"
     },
     {
@@ -12771,7 +12834,7 @@
       "source_file": "frontend\\src\\components\\ProtectedRouteEntrenador.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_protectedrouteentrenador_jsx",
-      "community": 172,
+      "community": 174,
       "norm_label": "protectedrouteentrenador.jsx"
     },
     {
@@ -12780,7 +12843,7 @@
       "source_file": "frontend\\src\\components\\ProtectedRouteEntrenador.jsx",
       "source_location": "L4",
       "id": "protectedrouteentrenador_protectedrouteentrenador",
-      "community": 172,
+      "community": 174,
       "norm_label": "protectedrouteentrenador()"
     },
     {
@@ -12789,7 +12852,7 @@
       "source_file": "frontend\\src\\components\\admin\\Modal.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_admin_modal_jsx",
-      "community": 173,
+      "community": 175,
       "norm_label": "modal.jsx"
     },
     {
@@ -12798,7 +12861,7 @@
       "source_file": "frontend\\src\\components\\admin\\Modal.jsx",
       "source_location": "L3",
       "id": "modal_modal",
-      "community": 173,
+      "community": 175,
       "norm_label": "modal()"
     },
     {
@@ -12807,7 +12870,7 @@
       "source_file": "frontend\\src\\components\\blog\\BlogCard.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_blog_blogcard_jsx",
-      "community": 174,
+      "community": 176,
       "norm_label": "blogcard.jsx"
     },
     {
@@ -12816,7 +12879,7 @@
       "source_file": "frontend\\src\\components\\blog\\BlogCard.jsx",
       "source_location": "L6",
       "id": "blogcard_blogcard",
-      "community": 174,
+      "community": 176,
       "norm_label": "blogcard()"
     },
     {
@@ -12825,7 +12888,7 @@
       "source_file": "frontend\\src\\components\\calendario\\SelectorDietaDia.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_calendario_selectordietadia_jsx",
-      "community": 175,
+      "community": 177,
       "norm_label": "selectordietadia.jsx"
     },
     {
@@ -12834,7 +12897,7 @@
       "source_file": "frontend\\src\\components\\calendario\\SelectorDietaDia.jsx",
       "source_location": "L23",
       "id": "selectordietadia_selectordietadia",
-      "community": 175,
+      "community": 177,
       "norm_label": "selectordietadia()"
     },
     {
@@ -12843,7 +12906,7 @@
       "source_file": "frontend\\src\\components\\common\\AvisoPlanGratis.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_avisoplangratis_jsx",
-      "community": 176,
+      "community": 178,
       "norm_label": "avisoplangratis.jsx"
     },
     {
@@ -12852,7 +12915,7 @@
       "source_file": "frontend\\src\\components\\common\\AvisoPlanGratis.jsx",
       "source_location": "L6",
       "id": "avisoplangratis_avisoplangratis",
-      "community": 176,
+      "community": 178,
       "norm_label": "avisoplangratis()"
     },
     {
@@ -12861,7 +12924,7 @@
       "source_file": "frontend\\src\\components\\common\\Badge.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_badge_jsx",
-      "community": 177,
+      "community": 179,
       "norm_label": "badge.jsx"
     },
     {
@@ -12870,7 +12933,7 @@
       "source_file": "frontend\\src\\components\\common\\Badge.jsx",
       "source_location": "L3",
       "id": "badge_badge",
-      "community": 177,
+      "community": 179,
       "norm_label": "badge()"
     },
     {
@@ -12879,7 +12942,7 @@
       "source_file": "frontend\\src\\components\\common\\Button.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_button_jsx",
-      "community": 152,
+      "community": 153,
       "norm_label": "button.jsx"
     },
     {
@@ -12888,7 +12951,7 @@
       "source_file": "frontend\\src\\stories\\Button.jsx",
       "source_location": "L8",
       "id": "button_button",
-      "community": 152,
+      "community": 153,
       "norm_label": "button()"
     },
     {
@@ -12897,7 +12960,7 @@
       "source_file": "frontend\\src\\components\\common\\Card.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_card_jsx",
-      "community": 178,
+      "community": 180,
       "norm_label": "card.jsx"
     },
     {
@@ -12906,7 +12969,7 @@
       "source_file": "frontend\\src\\components\\common\\Card.jsx",
       "source_location": "L1",
       "id": "card_card",
-      "community": 178,
+      "community": 180,
       "norm_label": "card()"
     },
     {
@@ -12915,7 +12978,7 @@
       "source_file": "frontend\\src\\components\\common\\CookieBanner.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_cookiebanner_jsx",
-      "community": 179,
+      "community": 181,
       "norm_label": "cookiebanner.jsx"
     },
     {
@@ -12924,7 +12987,7 @@
       "source_file": "frontend\\src\\components\\common\\CookieBanner.jsx",
       "source_location": "L14",
       "id": "cookiebanner_cookiebanner",
-      "community": 179,
+      "community": 181,
       "norm_label": "cookiebanner()"
     },
     {
@@ -12933,7 +12996,7 @@
       "source_file": "frontend\\src\\components\\common\\Icono.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_icono_jsx",
-      "community": 180,
+      "community": 182,
       "norm_label": "icono.jsx"
     },
     {
@@ -12942,7 +13005,7 @@
       "source_file": "frontend\\src\\components\\common\\Icono.jsx",
       "source_location": "L2",
       "id": "icono_icono",
-      "community": 180,
+      "community": 182,
       "norm_label": "icono()"
     },
     {
@@ -12951,7 +13014,7 @@
       "source_file": "frontend\\src\\components\\common\\index.js",
       "source_location": "L1",
       "id": "frontend_src_components_common_index_js",
-      "community": 270,
+      "community": 271,
       "norm_label": "index.js"
     },
     {
@@ -12960,7 +13023,7 @@
       "source_file": "frontend\\src\\components\\common\\Input.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_input_jsx",
-      "community": 181,
+      "community": 183,
       "norm_label": "input.jsx"
     },
     {
@@ -12969,7 +13032,7 @@
       "source_file": "frontend\\src\\components\\common\\Input.jsx",
       "source_location": "L1",
       "id": "input_input",
-      "community": 181,
+      "community": 183,
       "norm_label": "input()"
     },
     {
@@ -12978,7 +13041,7 @@
       "source_file": "frontend\\src\\components\\common\\MuscleMap.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_musclemap_jsx",
-      "community": 109,
+      "community": 110,
       "norm_label": "musclemap.jsx"
     },
     {
@@ -12987,7 +13050,7 @@
       "source_file": "frontend\\src\\components\\common\\MuscleMap.jsx",
       "source_location": "L29",
       "id": "musclemap_normalizargrupo",
-      "community": 109,
+      "community": 110,
       "norm_label": "normalizargrupo()"
     },
     {
@@ -12996,7 +13059,7 @@
       "source_file": "frontend\\src\\components\\common\\MuscleMap.jsx",
       "source_location": "L39",
       "id": "musclemap_musculosde",
-      "community": 109,
+      "community": 110,
       "norm_label": "musculosde()"
     },
     {
@@ -13005,7 +13068,7 @@
       "source_file": "frontend\\src\\components\\common\\MuscleMap.jsx",
       "source_location": "L54",
       "id": "musclemap_grupodemusculo",
-      "community": 109,
+      "community": 110,
       "norm_label": "grupodemusculo()"
     },
     {
@@ -13014,7 +13077,7 @@
       "source_file": "frontend\\src\\components\\common\\MuscleMap.jsx",
       "source_location": "L62",
       "id": "musclemap_musclemap",
-      "community": 109,
+      "community": 110,
       "norm_label": "musclemap()"
     },
     {
@@ -13023,7 +13086,7 @@
       "source_file": "frontend\\src\\components\\common\\PageHeader.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_pageheader_jsx",
-      "community": 182,
+      "community": 184,
       "norm_label": "pageheader.jsx"
     },
     {
@@ -13032,7 +13095,7 @@
       "source_file": "frontend\\src\\components\\common\\PageHeader.jsx",
       "source_location": "L2",
       "id": "pageheader_pageheader",
-      "community": 182,
+      "community": 184,
       "norm_label": "pageheader()"
     },
     {
@@ -13041,7 +13104,7 @@
       "source_file": "frontend\\src\\components\\common\\PantallaCarga.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_pantallacarga_jsx",
-      "community": 183,
+      "community": 185,
       "norm_label": "pantallacarga.jsx"
     },
     {
@@ -13050,7 +13113,7 @@
       "source_file": "frontend\\src\\components\\common\\PantallaCarga.jsx",
       "source_location": "L15",
       "id": "pantallacarga_pantallacarga",
-      "community": 183,
+      "community": 185,
       "norm_label": "pantallacarga()"
     },
     {
@@ -13059,7 +13122,7 @@
       "source_file": "frontend\\src\\components\\common\\ProtectedRoute.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_protectedroute_jsx",
-      "community": 184,
+      "community": 186,
       "norm_label": "protectedroute.jsx"
     },
     {
@@ -13068,7 +13131,7 @@
       "source_file": "frontend\\src\\components\\common\\ProtectedRoute.jsx",
       "source_location": "L15",
       "id": "protectedroute_protectedroute",
-      "community": 184,
+      "community": 186,
       "norm_label": "protectedroute()"
     },
     {
@@ -13077,7 +13140,7 @@
       "source_file": "frontend\\src\\components\\common\\Reveal.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_reveal_jsx",
-      "community": 185,
+      "community": 187,
       "norm_label": "reveal.jsx"
     },
     {
@@ -13086,7 +13149,7 @@
       "source_file": "frontend\\src\\components\\common\\Reveal.jsx",
       "source_location": "L6",
       "id": "reveal_reveal",
-      "community": 185,
+      "community": 187,
       "norm_label": "reveal()"
     },
     {
@@ -13095,7 +13158,7 @@
       "source_file": "frontend\\src\\components\\common\\ScrollToTop.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_scrolltotop_jsx",
-      "community": 186,
+      "community": 188,
       "norm_label": "scrolltotop.jsx"
     },
     {
@@ -13104,7 +13167,7 @@
       "source_file": "frontend\\src\\components\\common\\ScrollToTop.jsx",
       "source_location": "L4",
       "id": "scrolltotop_scrolltotop",
-      "community": 186,
+      "community": 188,
       "norm_label": "scrolltotop()"
     },
     {
@@ -13113,7 +13176,7 @@
       "source_file": "frontend\\src\\components\\common\\SEO.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_seo_jsx",
-      "community": 187,
+      "community": 189,
       "norm_label": "seo.jsx"
     },
     {
@@ -13122,7 +13185,7 @@
       "source_file": "frontend\\src\\components\\common\\SEO.jsx",
       "source_location": "L5",
       "id": "seo_seo",
-      "community": 187,
+      "community": 189,
       "norm_label": "seo()"
     },
     {
@@ -13131,7 +13194,7 @@
       "source_file": "frontend\\src\\components\\common\\TarjetaEntrenador.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_tarjetaentrenador_jsx",
-      "community": 188,
+      "community": 190,
       "norm_label": "tarjetaentrenador.jsx"
     },
     {
@@ -13140,7 +13203,7 @@
       "source_file": "frontend\\src\\components\\common\\TarjetaEntrenador.jsx",
       "source_location": "L6",
       "id": "tarjetaentrenador_tarjetaentrenador",
-      "community": 188,
+      "community": 190,
       "norm_label": "tarjetaentrenador()"
     },
     {
@@ -13149,7 +13212,7 @@
       "source_file": "frontend\\src\\components\\common\\Toast.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_common_toast_jsx",
-      "community": 189,
+      "community": 191,
       "norm_label": "toast.jsx"
     },
     {
@@ -13158,7 +13221,7 @@
       "source_file": "frontend\\src\\components\\common\\Toast.jsx",
       "source_location": "L4",
       "id": "toast_toast",
-      "community": 189,
+      "community": 191,
       "norm_label": "toast()"
     },
     {
@@ -13167,7 +13230,7 @@
       "source_file": "frontend\\src\\components\\dieta\\BuscadorAlimentos.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dieta_buscadoralimentos_jsx",
-      "community": 190,
+      "community": 192,
       "norm_label": "buscadoralimentos.jsx"
     },
     {
@@ -13176,7 +13239,7 @@
       "source_file": "frontend\\src\\components\\dieta\\BuscadorAlimentos.jsx",
       "source_location": "L8",
       "id": "buscadoralimentos_buscadoralimentos",
-      "community": 190,
+      "community": 192,
       "norm_label": "buscadoralimentos()"
     },
     {
@@ -13185,7 +13248,7 @@
       "source_file": "frontend\\src\\components\\dieta\\CalculadoraNutricional.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dieta_calculadoranutricional_jsx",
-      "community": 153,
+      "community": 154,
       "norm_label": "calculadoranutricional.jsx"
     },
     {
@@ -13194,7 +13257,7 @@
       "source_file": "frontend\\src\\components\\dieta\\CalculadoraNutricional.jsx",
       "source_location": "L24",
       "id": "calculadoranutricional_calculadoranutricional",
-      "community": 153,
+      "community": 154,
       "norm_label": "calculadoranutricional()"
     },
     {
@@ -13203,7 +13266,7 @@
       "source_file": "frontend\\src\\components\\dieta\\CalculadoraNutricional.jsx",
       "source_location": "L171",
       "id": "calculadoranutricional_dato",
-      "community": 153,
+      "community": 154,
       "norm_label": "dato()"
     },
     {
@@ -13275,7 +13338,7 @@
       "source_file": "frontend\\src\\components\\dieta\\ConstructorPlatos.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dieta_constructorplatos_jsx",
-      "community": 191,
+      "community": 193,
       "norm_label": "constructorplatos.jsx"
     },
     {
@@ -13284,7 +13347,7 @@
       "source_file": "frontend\\src\\components\\dieta\\ConstructorPlatos.jsx",
       "source_location": "L11",
       "id": "constructorplatos_constructorplatos",
-      "community": 191,
+      "community": 193,
       "norm_label": "constructorplatos()"
     },
     {
@@ -13365,7 +13428,7 @@
       "source_file": "frontend\\src\\components\\dieta\\PanelTotales.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dieta_paneltotales_jsx",
-      "community": 192,
+      "community": 194,
       "norm_label": "paneltotales.jsx"
     },
     {
@@ -13374,7 +13437,7 @@
       "source_file": "frontend\\src\\components\\dieta\\PanelTotales.jsx",
       "source_location": "L7",
       "id": "paneltotales_paneltotales",
-      "community": 192,
+      "community": 194,
       "norm_label": "paneltotales()"
     },
     {
@@ -13383,7 +13446,7 @@
       "source_file": "frontend\\src\\components\\dieta\\SeccionComida.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dieta_seccioncomida_jsx",
-      "community": 193,
+      "community": 195,
       "norm_label": "seccioncomida.jsx"
     },
     {
@@ -13392,7 +13455,7 @@
       "source_file": "frontend\\src\\components\\dieta\\SeccionComida.jsx",
       "source_location": "L10",
       "id": "seccioncomida_seccioncomida",
-      "community": 193,
+      "community": 195,
       "norm_label": "seccioncomida()"
     },
     {
@@ -13401,16 +13464,25 @@
       "source_file": "frontend\\src\\components\\dieta\\SelectorPlatos.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dieta_selectorplatos_jsx",
-      "community": 194,
+      "community": 155,
       "norm_label": "selectorplatos.jsx"
+    },
+    {
+      "label": "normalizar()",
+      "file_type": "code",
+      "source_file": "frontend\\src\\components\\dieta\\SelectorPlatos.jsx",
+      "source_location": "L9",
+      "id": "selectorplatos_normalizar",
+      "community": 155,
+      "norm_label": "normalizar()"
     },
     {
       "label": "SelectorPlatos()",
       "file_type": "code",
       "source_file": "frontend\\src\\components\\dieta\\SelectorPlatos.jsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "id": "selectorplatos_selectorplatos",
-      "community": 194,
+      "community": 155,
       "norm_label": "selectorplatos()"
     },
     {
@@ -13473,7 +13545,7 @@
       "source_file": "frontend\\src\\components\\dieta\\VistaDieta.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dieta_vistadieta_jsx",
-      "community": 154,
+      "community": 156,
       "norm_label": "vistadieta.jsx"
     },
     {
@@ -13482,7 +13554,7 @@
       "source_file": "frontend\\src\\components\\dieta\\VistaDieta.jsx",
       "source_location": "L17",
       "id": "vistadieta_autor",
-      "community": 154,
+      "community": 156,
       "norm_label": "autor()"
     },
     {
@@ -13491,7 +13563,7 @@
       "source_file": "frontend\\src\\components\\dieta\\VistaDieta.jsx",
       "source_location": "L40",
       "id": "vistadieta_vistadieta",
-      "community": 154,
+      "community": 156,
       "norm_label": "vistadieta()"
     },
     {
@@ -13500,7 +13572,7 @@
       "source_file": "frontend\\src\\components\\gym\\BarraFiltros.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_gym_barrafiltros_jsx",
-      "community": 195,
+      "community": 196,
       "norm_label": "barrafiltros.jsx"
     },
     {
@@ -13509,7 +13581,7 @@
       "source_file": "frontend\\src\\components\\gym\\BarraFiltros.jsx",
       "source_location": "L11",
       "id": "barrafiltros_barrafiltros",
-      "community": 195,
+      "community": 196,
       "norm_label": "barrafiltros()"
     },
     {
@@ -13518,7 +13590,7 @@
       "source_file": "frontend\\src\\components\\gym\\biblioteca.js",
       "source_location": "L1",
       "id": "frontend_src_components_gym_biblioteca_js",
-      "community": 129,
+      "community": 130,
       "norm_label": "biblioteca.js"
     },
     {
@@ -13527,7 +13599,7 @@
       "source_file": "frontend\\src\\components\\gym\\biblioteca.js",
       "source_location": "L30",
       "id": "biblioteca_nombregrupo",
-      "community": 129,
+      "community": 130,
       "norm_label": "nombregrupo()"
     },
     {
@@ -13536,7 +13608,7 @@
       "source_file": "frontend\\src\\components\\gym\\biblioteca.js",
       "source_location": "L36",
       "id": "biblioteca_guardarcache",
-      "community": 129,
+      "community": 130,
       "norm_label": "guardarcache()"
     },
     {
@@ -13545,7 +13617,7 @@
       "source_file": "frontend\\src\\components\\gym\\biblioteca.js",
       "source_location": "L40",
       "id": "biblioteca_usebiblioteca",
-      "community": 129,
+      "community": 130,
       "norm_label": "usebiblioteca()"
     },
     {
@@ -13554,7 +13626,7 @@
       "source_file": "frontend\\src\\components\\gym\\BibliotecaEjercicios.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_gym_bibliotecaejercicios_jsx",
-      "community": 196,
+      "community": 197,
       "norm_label": "bibliotecaejercicios.jsx"
     },
     {
@@ -13563,7 +13635,7 @@
       "source_file": "frontend\\src\\components\\gym\\BibliotecaEjercicios.jsx",
       "source_location": "L32",
       "id": "bibliotecaejercicios_bibliotecaejercicios",
-      "community": 196,
+      "community": 197,
       "norm_label": "bibliotecaejercicios()"
     },
     {
@@ -13572,7 +13644,7 @@
       "source_file": "frontend\\src\\components\\gym\\ModalEjercicio.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_gym_modalejercicio_jsx",
-      "community": 197,
+      "community": 198,
       "norm_label": "modalejercicio.jsx"
     },
     {
@@ -13581,7 +13653,7 @@
       "source_file": "frontend\\src\\components\\gym\\ModalEjercicio.jsx",
       "source_location": "L16",
       "id": "modalejercicio_modalejercicio",
-      "community": 197,
+      "community": 198,
       "norm_label": "modalejercicio()"
     },
     {
@@ -13590,7 +13662,7 @@
       "source_file": "frontend\\src\\components\\gym\\PanelEjercicios.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_gym_panelejercicios_jsx",
-      "community": 155,
+      "community": 157,
       "norm_label": "panelejercicios.jsx"
     },
     {
@@ -13599,7 +13671,7 @@
       "source_file": "frontend\\src\\components\\gym\\PanelEjercicios.jsx",
       "source_location": "L24",
       "id": "panelejercicios_sinacentos",
-      "community": 155,
+      "community": 157,
       "norm_label": "sinacentos()"
     },
     {
@@ -13608,7 +13680,7 @@
       "source_file": "frontend\\src\\components\\gym\\PanelEjercicios.jsx",
       "source_location": "L26",
       "id": "panelejercicios_panelejercicios",
-      "community": 155,
+      "community": 157,
       "norm_label": "panelejercicios()"
     },
     {
@@ -13617,7 +13689,7 @@
       "source_file": "frontend\\src\\components\\gym\\SelectorMusculos.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_gym_selectormusculos_jsx",
-      "community": 156,
+      "community": 158,
       "norm_label": "selectormusculos.jsx"
     },
     {
@@ -13626,7 +13698,7 @@
       "source_file": "frontend\\src\\components\\gym\\SelectorMusculos.jsx",
       "source_location": "L11",
       "id": "selectormusculos_sinacentos",
-      "community": 156,
+      "community": 158,
       "norm_label": "sinacentos()"
     },
     {
@@ -13635,7 +13707,7 @@
       "source_file": "frontend\\src\\components\\gym\\SelectorMusculos.jsx",
       "source_location": "L19",
       "id": "selectormusculos_selectormusculos",
-      "community": 156,
+      "community": 158,
       "norm_label": "selectormusculos()"
     },
     {
@@ -13644,7 +13716,7 @@
       "source_file": "frontend\\src\\components\\gym\\TarjetaEjercicio.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_gym_tarjetaejercicio_jsx",
-      "community": 198,
+      "community": 199,
       "norm_label": "tarjetaejercicio.jsx"
     },
     {
@@ -13653,7 +13725,7 @@
       "source_file": "frontend\\src\\components\\gym\\TarjetaEjercicio.jsx",
       "source_location": "L13",
       "id": "tarjetaejercicio_tarjetaejercicio",
-      "community": 198,
+      "community": 199,
       "norm_label": "tarjetaejercicio()"
     },
     {
@@ -13662,7 +13734,7 @@
       "source_file": "frontend\\src\\components\\layout\\Footer.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_layout_footer_jsx",
-      "community": 199,
+      "community": 200,
       "norm_label": "footer.jsx"
     },
     {
@@ -13671,7 +13743,7 @@
       "source_file": "frontend\\src\\components\\layout\\Footer.jsx",
       "source_location": "L8",
       "id": "footer_footer",
-      "community": 199,
+      "community": 200,
       "norm_label": "footer()"
     },
     {
@@ -13680,7 +13752,7 @@
       "source_file": "frontend\\src\\components\\layout\\Navbar.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_layout_navbar_jsx",
-      "community": 200,
+      "community": 201,
       "norm_label": "navbar.jsx"
     },
     {
@@ -13689,7 +13761,7 @@
       "source_file": "frontend\\src\\components\\layout\\Navbar.jsx",
       "source_location": "L27",
       "id": "navbar_navbar",
-      "community": 200,
+      "community": 201,
       "norm_label": "navbar()"
     },
     {
@@ -13698,7 +13770,7 @@
       "source_file": "frontend\\src\\components\\legal\\PaginaLegal.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_legal_paginalegal_jsx",
-      "community": 110,
+      "community": 111,
       "norm_label": "paginalegal.jsx"
     },
     {
@@ -13707,7 +13779,7 @@
       "source_file": "frontend\\src\\components\\legal\\PaginaLegal.jsx",
       "source_location": "L8",
       "id": "paginalegal_paginalegal",
-      "community": 110,
+      "community": 111,
       "norm_label": "paginalegal()"
     },
     {
@@ -13716,7 +13788,7 @@
       "source_file": "frontend\\src\\components\\legal\\PaginaLegal.jsx",
       "source_location": "L56",
       "id": "paginalegal_lista",
-      "community": 110,
+      "community": 111,
       "norm_label": "lista()"
     },
     {
@@ -13725,7 +13797,7 @@
       "source_file": "frontend\\src\\components\\legal\\PaginaLegal.jsx",
       "source_location": "L60",
       "id": "paginalegal_tabla",
-      "community": 110,
+      "community": 111,
       "norm_label": "tabla()"
     },
     {
@@ -13734,7 +13806,7 @@
       "source_file": "frontend\\src\\components\\legal\\PaginaLegal.jsx",
       "source_location": "L89",
       "id": "paginalegal_correo",
-      "community": 110,
+      "community": 111,
       "norm_label": "correo()"
     },
     {
@@ -13743,7 +13815,7 @@
       "source_file": "frontend\\src\\components\\progreso\\CompletarEntreno.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_progreso_completarentreno_jsx",
-      "community": 201,
+      "community": 202,
       "norm_label": "completarentreno.jsx"
     },
     {
@@ -13752,7 +13824,7 @@
       "source_file": "frontend\\src\\components\\progreso\\CompletarEntreno.jsx",
       "source_location": "L24",
       "id": "completarentreno_completarentreno",
-      "community": 201,
+      "community": 202,
       "norm_label": "completarentreno()"
     },
     {
@@ -13761,7 +13833,7 @@
       "source_file": "frontend\\src\\components\\progreso\\formato.js",
       "source_location": "L1",
       "id": "frontend_src_components_progreso_formato_js",
-      "community": 157,
+      "community": 159,
       "norm_label": "formato.js"
     },
     {
@@ -13770,7 +13842,7 @@
       "source_file": "frontend\\src\\components\\progreso\\formato.js",
       "source_location": "L4",
       "id": "formato_ultimasesion",
-      "community": 157,
+      "community": 159,
       "norm_label": "ultimasesion()"
     },
     {
@@ -13779,7 +13851,7 @@
       "source_file": "frontend\\src\\components\\progreso\\formato.js",
       "source_location": "L11",
       "id": "formato_objetivotexto",
-      "community": 157,
+      "community": 159,
       "norm_label": "objetivotexto()"
     },
     {
@@ -13788,7 +13860,7 @@
       "source_file": "frontend\\src\\components\\progreso\\GraficoProgreso.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_progreso_graficoprogreso_jsx",
-      "community": 202,
+      "community": 203,
       "norm_label": "graficoprogreso.jsx"
     },
     {
@@ -13797,7 +13869,7 @@
       "source_file": "frontend\\src\\components\\progreso\\GraficoProgreso.jsx",
       "source_location": "L5",
       "id": "graficoprogreso_graficoprogreso",
-      "community": 202,
+      "community": 203,
       "norm_label": "graficoprogreso()"
     },
     {
@@ -13806,7 +13878,7 @@
       "source_file": "frontend\\src\\components\\progreso\\ObjetivosCumplidos.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_progreso_objetivoscumplidos_jsx",
-      "community": 158,
+      "community": 160,
       "norm_label": "objetivoscumplidos.jsx"
     },
     {
@@ -13815,7 +13887,7 @@
       "source_file": "frontend\\src\\components\\progreso\\ObjetivosCumplidos.jsx",
       "source_location": "L11",
       "id": "objetivoscumplidos_fechacorta",
-      "community": 158,
+      "community": 160,
       "norm_label": "fechacorta()"
     },
     {
@@ -13824,7 +13896,7 @@
       "source_file": "frontend\\src\\components\\progreso\\ObjetivosCumplidos.jsx",
       "source_location": "L13",
       "id": "objetivoscumplidos_objetivoscumplidos",
-      "community": 158,
+      "community": 160,
       "norm_label": "objetivoscumplidos()"
     },
     {
@@ -13896,7 +13968,7 @@
       "source_file": "frontend\\src\\components\\progreso\\ProgresoRutinas.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_progreso_progresorutinas_jsx",
-      "community": 203,
+      "community": 204,
       "norm_label": "progresorutinas.jsx"
     },
     {
@@ -13905,7 +13977,7 @@
       "source_file": "frontend\\src\\components\\progreso\\ProgresoRutinas.jsx",
       "source_location": "L11",
       "id": "progresorutinas_progresorutinas",
-      "community": 203,
+      "community": 204,
       "norm_label": "progresorutinas()"
     },
     {
@@ -13968,7 +14040,7 @@
       "source_file": "frontend\\src\\components\\progreso\\SugerenciaProxima.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_progreso_sugerenciaproxima_jsx",
-      "community": 159,
+      "community": 161,
       "norm_label": "sugerenciaproxima.jsx"
     },
     {
@@ -13977,7 +14049,7 @@
       "source_file": "frontend\\src\\components\\progreso\\SugerenciaProxima.jsx",
       "source_location": "L19",
       "id": "sugerenciaproxima_objetivoproximo",
-      "community": 159,
+      "community": 161,
       "norm_label": "objetivoproximo()"
     },
     {
@@ -13986,7 +14058,7 @@
       "source_file": "frontend\\src\\components\\progreso\\SugerenciaProxima.jsx",
       "source_location": "L36",
       "id": "sugerenciaproxima_sugerenciaproxima",
-      "community": 159,
+      "community": 161,
       "norm_label": "sugerenciaproxima()"
     },
     {
@@ -14157,7 +14229,7 @@
       "source_file": "frontend\\src\\components\\rutina\\SeccionRutinas.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_rutina_seccionrutinas_jsx",
-      "community": 204,
+      "community": 205,
       "norm_label": "seccionrutinas.jsx"
     },
     {
@@ -14166,7 +14238,7 @@
       "source_file": "frontend\\src\\components\\rutina\\SeccionRutinas.jsx",
       "source_location": "L5",
       "id": "seccionrutinas_seccionrutinas",
-      "community": 204,
+      "community": 205,
       "norm_label": "seccionrutinas()"
     },
     {
@@ -14175,7 +14247,7 @@
       "source_file": "frontend\\src\\components\\rutina\\SemanaRutina.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_rutina_semanarutina_jsx",
-      "community": 130,
+      "community": 131,
       "norm_label": "semanarutina.jsx"
     },
     {
@@ -14184,7 +14256,7 @@
       "source_file": "frontend\\src\\components\\rutina\\SemanaRutina.jsx",
       "source_location": "L13",
       "id": "semanarutina_notautil",
-      "community": 130,
+      "community": 131,
       "norm_label": "notautil()"
     },
     {
@@ -14193,7 +14265,7 @@
       "source_file": "frontend\\src\\components\\rutina\\SemanaRutina.jsx",
       "source_location": "L15",
       "id": "semanarutina_ejercicio",
-      "community": 130,
+      "community": 131,
       "norm_label": "ejercicio()"
     },
     {
@@ -14202,7 +14274,7 @@
       "source_file": "frontend\\src\\components\\rutina\\SemanaRutina.jsx",
       "source_location": "L55",
       "id": "semanarutina_semanarutina",
-      "community": 130,
+      "community": 131,
       "norm_label": "semanarutina()"
     },
     {
@@ -14211,7 +14283,7 @@
       "source_file": "frontend\\src\\components\\rutina\\VistaRutina.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_rutina_vistarutina_jsx",
-      "community": 131,
+      "community": 132,
       "norm_label": "vistarutina.jsx"
     },
     {
@@ -14220,7 +14292,7 @@
       "source_file": "frontend\\src\\components\\rutina\\VistaRutina.jsx",
       "source_location": "L20",
       "id": "vistarutina_dato",
-      "community": 131,
+      "community": 132,
       "norm_label": "dato()"
     },
     {
@@ -14229,7 +14301,7 @@
       "source_file": "frontend\\src\\components\\rutina\\VistaRutina.jsx",
       "source_location": "L30",
       "id": "vistarutina_comoejercicio",
-      "community": 131,
+      "community": 132,
       "norm_label": "comoejercicio()"
     },
     {
@@ -14238,7 +14310,7 @@
       "source_file": "frontend\\src\\components\\rutina\\VistaRutina.jsx",
       "source_location": "L41",
       "id": "vistarutina_vistarutina",
-      "community": 131,
+      "community": 132,
       "norm_label": "vistarutina()"
     },
     {
@@ -14247,7 +14319,7 @@
       "source_file": "frontend\\src\\components\\social\\AjustesPrivacidad.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_social_ajustesprivacidad_jsx",
-      "community": 205,
+      "community": 206,
       "norm_label": "ajustesprivacidad.jsx"
     },
     {
@@ -14256,7 +14328,7 @@
       "source_file": "frontend\\src\\components\\social\\AjustesPrivacidad.jsx",
       "source_location": "L20",
       "id": "ajustesprivacidad_ajustesprivacidad",
-      "community": 205,
+      "community": 206,
       "norm_label": "ajustesprivacidad()"
     },
     {
@@ -14265,7 +14337,7 @@
       "source_file": "frontend\\src\\components\\social\\Avatar.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_social_avatar_jsx",
-      "community": 160,
+      "community": 162,
       "norm_label": "avatar.jsx"
     },
     {
@@ -14274,7 +14346,7 @@
       "source_file": "frontend\\src\\components\\social\\Avatar.jsx",
       "source_location": "L11",
       "id": "avatar_iniciales",
-      "community": 160,
+      "community": 162,
       "norm_label": "iniciales()"
     },
     {
@@ -14283,7 +14355,7 @@
       "source_file": "frontend\\src\\components\\social\\Avatar.jsx",
       "source_location": "L20",
       "id": "avatar_avatar",
-      "community": 160,
+      "community": 162,
       "norm_label": "avatar()"
     },
     {
@@ -14292,7 +14364,7 @@
       "source_file": "frontend\\src\\components\\social\\BotonSeguir.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_social_botonseguir_jsx",
-      "community": 206,
+      "community": 207,
       "norm_label": "botonseguir.jsx"
     },
     {
@@ -14301,7 +14373,7 @@
       "source_file": "frontend\\src\\components\\social\\BotonSeguir.jsx",
       "source_location": "L9",
       "id": "botonseguir_botonseguir",
-      "community": 206,
+      "community": 207,
       "norm_label": "botonseguir()"
     },
     {
@@ -14310,7 +14382,7 @@
       "source_file": "frontend\\src\\components\\social\\EntrenoHoy.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_social_entrenohoy_jsx",
-      "community": 161,
+      "community": 163,
       "norm_label": "entrenohoy.jsx"
     },
     {
@@ -14319,7 +14391,7 @@
       "source_file": "frontend\\src\\components\\social\\EntrenoHoy.jsx",
       "source_location": "L9",
       "id": "entrenohoy_entrenohoy",
-      "community": 161,
+      "community": 163,
       "norm_label": "entrenohoy()"
     },
     {
@@ -14328,7 +14400,7 @@
       "source_file": "frontend\\src\\components\\social\\EntrenoHoy.jsx",
       "source_location": "L208",
       "id": "entrenohoy_interruptor",
-      "community": 161,
+      "community": 163,
       "norm_label": "interruptor()"
     },
     {
@@ -14337,7 +14409,7 @@
       "source_file": "frontend\\src\\components\\social\\FeedEntrenos.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_social_feedentrenos_jsx",
-      "community": 207,
+      "community": 208,
       "norm_label": "feedentrenos.jsx"
     },
     {
@@ -14346,7 +14418,7 @@
       "source_file": "frontend\\src\\components\\social\\FeedEntrenos.jsx",
       "source_location": "L11",
       "id": "feedentrenos_feedentrenos",
-      "community": 207,
+      "community": 208,
       "norm_label": "feedentrenos()"
     },
     {
@@ -14355,7 +14427,7 @@
       "source_file": "frontend\\src\\components\\social\\ListaCuentasModal.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_social_listacuentasmodal_jsx",
-      "community": 208,
+      "community": 209,
       "norm_label": "listacuentasmodal.jsx"
     },
     {
@@ -14364,7 +14436,7 @@
       "source_file": "frontend\\src\\components\\social\\ListaCuentasModal.jsx",
       "source_location": "L8",
       "id": "listacuentasmodal_listacuentasmodal",
-      "community": 208,
+      "community": 209,
       "norm_label": "listacuentasmodal()"
     },
     {
@@ -14373,7 +14445,7 @@
       "source_file": "frontend\\src\\components\\social\\PanelSocial.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_social_panelsocial_jsx",
-      "community": 209,
+      "community": 210,
       "norm_label": "panelsocial.jsx"
     },
     {
@@ -14382,7 +14454,7 @@
       "source_file": "frontend\\src\\components\\social\\PanelSocial.jsx",
       "source_location": "L11",
       "id": "panelsocial_panelsocial",
-      "community": 209,
+      "community": 210,
       "norm_label": "panelsocial()"
     },
     {
@@ -14391,7 +14463,7 @@
       "source_file": "frontend\\src\\components\\social\\RegistrarEntreno.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_social_registrarentreno_jsx",
-      "community": 210,
+      "community": 211,
       "norm_label": "registrarentreno.jsx"
     },
     {
@@ -14400,7 +14472,7 @@
       "source_file": "frontend\\src\\components\\social\\RegistrarEntreno.jsx",
       "source_location": "L16",
       "id": "registrarentreno_registrarentreno",
-      "community": 210,
+      "community": 211,
       "norm_label": "registrarentreno()"
     },
     {
@@ -14409,7 +14481,7 @@
       "source_file": "frontend\\src\\components\\social\\RutinasOficiales.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_social_rutinasoficiales_jsx",
-      "community": 211,
+      "community": 212,
       "norm_label": "rutinasoficiales.jsx"
     },
     {
@@ -14418,7 +14490,7 @@
       "source_file": "frontend\\src\\components\\social\\RutinasOficiales.jsx",
       "source_location": "L15",
       "id": "rutinasoficiales_rutinasoficiales",
-      "community": 211,
+      "community": 212,
       "norm_label": "rutinasoficiales()"
     },
     {
@@ -14427,7 +14499,7 @@
       "source_file": "frontend\\src\\components\\social\\SubirAvatar.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_social_subiravatar_jsx",
-      "community": 212,
+      "community": 213,
       "norm_label": "subiravatar.jsx"
     },
     {
@@ -14436,7 +14508,7 @@
       "source_file": "frontend\\src\\components\\social\\SubirAvatar.jsx",
       "source_location": "L13",
       "id": "subiravatar_subiravatar",
-      "community": 212,
+      "community": 213,
       "norm_label": "subiravatar()"
     },
     {
@@ -14445,7 +14517,7 @@
       "source_file": "frontend\\src\\components\\social\\TarjetaEntreno.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_social_tarjetaentreno_jsx",
-      "community": 213,
+      "community": 214,
       "norm_label": "tarjetaentreno.jsx"
     },
     {
@@ -14454,7 +14526,7 @@
       "source_file": "frontend\\src\\components\\social\\TarjetaEntreno.jsx",
       "source_location": "L5",
       "id": "tarjetaentreno_fechacorta",
-      "community": 213,
+      "community": 214,
       "norm_label": "fechacorta()"
     },
     {
@@ -14463,7 +14535,7 @@
       "source_file": "frontend\\src\\components\\social\\TarjetaItemSocial.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_social_tarjetaitemsocial_jsx",
-      "community": 132,
+      "community": 133,
       "norm_label": "tarjetaitemsocial.jsx"
     },
     {
@@ -14472,7 +14544,7 @@
       "source_file": "frontend\\src\\components\\social\\TarjetaItemSocial.jsx",
       "source_location": "L14",
       "id": "tarjetaitemsocial_enlacedetalle",
-      "community": 132,
+      "community": 133,
       "norm_label": "enlacedetalle()"
     },
     {
@@ -14481,7 +14553,7 @@
       "source_file": "frontend\\src\\components\\social\\TarjetaItemSocial.jsx",
       "source_location": "L20",
       "id": "tarjetaitemsocial_humanizar",
-      "community": 132,
+      "community": 133,
       "norm_label": "humanizar()"
     },
     {
@@ -14490,7 +14562,7 @@
       "source_file": "frontend\\src\\components\\social\\TarjetaItemSocial.jsx",
       "source_location": "L25",
       "id": "tarjetaitemsocial_tarjetaitemsocial",
-      "community": 132,
+      "community": 133,
       "norm_label": "tarjetaitemsocial()"
     },
     {
@@ -14499,7 +14571,7 @@
       "source_file": "frontend\\src\\components\\user\\BienvenidaPlan.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_user_bienvenidaplan_jsx",
-      "community": 162,
+      "community": 164,
       "norm_label": "bienvenidaplan.jsx"
     },
     {
@@ -14508,7 +14580,7 @@
       "source_file": "frontend\\src\\components\\user\\BienvenidaPlan.jsx",
       "source_location": "L10",
       "id": "bienvenidaplan_clave",
-      "community": 162,
+      "community": 164,
       "norm_label": "clave()"
     },
     {
@@ -14517,7 +14589,7 @@
       "source_file": "frontend\\src\\components\\user\\BienvenidaPlan.jsx",
       "source_location": "L12",
       "id": "bienvenidaplan_bienvenidaplan",
-      "community": 162,
+      "community": 164,
       "norm_label": "bienvenidaplan()"
     },
     {
@@ -14526,7 +14598,7 @@
       "source_file": "frontend\\src\\components\\user\\EntrenadorCard.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_user_entrenadorcard_jsx",
-      "community": 214,
+      "community": 215,
       "norm_label": "entrenadorcard.jsx"
     },
     {
@@ -14535,7 +14607,7 @@
       "source_file": "frontend\\src\\components\\user\\EntrenadorCard.jsx",
       "source_location": "L4",
       "id": "entrenadorcard_entrenadorcard",
-      "community": 214,
+      "community": 215,
       "norm_label": "entrenadorcard()"
     },
     {
@@ -14544,7 +14616,7 @@
       "source_file": "frontend\\src\\config\\funciones.js",
       "source_location": "L1",
       "id": "frontend_src_config_funciones_js",
-      "community": 271,
+      "community": 272,
       "norm_label": "funciones.js"
     },
     {
@@ -14553,7 +14625,7 @@
       "source_file": "frontend\\src\\config\\legal.js",
       "source_location": "L1",
       "id": "frontend_src_config_legal_js",
-      "community": 215,
+      "community": 216,
       "norm_label": "legal.js"
     },
     {
@@ -14562,7 +14634,7 @@
       "source_file": "frontend\\src\\config\\legal.js",
       "source_location": "L18",
       "id": "legal_dato",
-      "community": 215,
+      "community": 216,
       "norm_label": "dato()"
     },
     {
@@ -14571,7 +14643,7 @@
       "source_file": "frontend\\src\\context\\AuthContext.jsx",
       "source_location": "L1",
       "id": "frontend_src_context_authcontext_jsx",
-      "community": 133,
+      "community": 134,
       "norm_label": "authcontext.jsx"
     },
     {
@@ -14580,7 +14652,7 @@
       "source_file": "frontend\\src\\context\\AuthContext.jsx",
       "source_location": "L11",
       "id": "authcontext_usuarioguardado",
-      "community": 133,
+      "community": 134,
       "norm_label": "usuarioguardado()"
     },
     {
@@ -14589,7 +14661,7 @@
       "source_file": "frontend\\src\\context\\AuthContext.jsx",
       "source_location": "L21",
       "id": "authcontext_authprovider",
-      "community": 133,
+      "community": 134,
       "norm_label": "authprovider()"
     },
     {
@@ -14598,7 +14670,7 @@
       "source_file": "frontend\\src\\context\\AuthContext.jsx",
       "source_location": "L133",
       "id": "authcontext_useauth",
-      "community": 133,
+      "community": 134,
       "norm_label": "useauth()"
     },
     {
@@ -14607,7 +14679,7 @@
       "source_file": "frontend\\src\\context\\AuthContextEntrenador.jsx",
       "source_location": "L1",
       "id": "frontend_src_context_authcontextentrenador_jsx",
-      "community": 163,
+      "community": 165,
       "norm_label": "authcontextentrenador.jsx"
     },
     {
@@ -14616,7 +14688,7 @@
       "source_file": "frontend\\src\\context\\AuthContextEntrenador.jsx",
       "source_location": "L6",
       "id": "authcontextentrenador_authproviderentrenador",
-      "community": 163,
+      "community": 165,
       "norm_label": "authproviderentrenador()"
     },
     {
@@ -14625,7 +14697,7 @@
       "source_file": "frontend\\src\\context\\AuthContextEntrenador.jsx",
       "source_location": "L38",
       "id": "authcontextentrenador_useauthentrenador",
-      "community": 163,
+      "community": 165,
       "norm_label": "useauthentrenador()"
     },
     {
@@ -14634,25 +14706,25 @@
       "source_file": "frontend\\src\\context\\ToastContext.jsx",
       "source_location": "L1",
       "id": "frontend_src_context_toastcontext_jsx",
-      "community": 164,
+      "community": 166,
       "norm_label": "toastcontext.jsx"
     },
     {
       "label": "useToast()",
       "file_type": "code",
       "source_file": "frontend\\src\\context\\ToastContext.jsx",
-      "source_location": "L6",
+      "source_location": "L9",
       "id": "toastcontext_usetoast",
-      "community": 164,
+      "community": 166,
       "norm_label": "usetoast()"
     },
     {
       "label": "ToastProvider()",
       "file_type": "code",
       "source_file": "frontend\\src\\context\\ToastContext.jsx",
-      "source_location": "L14",
+      "source_location": "L17",
       "id": "toastcontext_toastprovider",
-      "community": 164,
+      "community": 166,
       "norm_label": "toastprovider()"
     },
     {
@@ -14661,7 +14733,7 @@
       "source_file": "frontend\\src\\pages\\DashboardRouter.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_dashboardrouter_jsx",
-      "community": 216,
+      "community": 217,
       "norm_label": "dashboardrouter.jsx"
     },
     {
@@ -14670,7 +14742,7 @@
       "source_file": "frontend\\src\\pages\\DashboardRouter.jsx",
       "source_location": "L5",
       "id": "dashboardrouter_dashboardrouter",
-      "community": 216,
+      "community": 217,
       "norm_label": "dashboardrouter()"
     },
     {
@@ -14679,7 +14751,7 @@
       "source_file": "frontend\\src\\pages\\admin\\DashboardAdmin.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_admin_dashboardadmin_jsx",
-      "community": 217,
+      "community": 218,
       "norm_label": "dashboardadmin.jsx"
     },
     {
@@ -14688,7 +14760,7 @@
       "source_file": "frontend\\src\\pages\\admin\\DashboardAdmin.jsx",
       "source_location": "L12",
       "id": "dashboardadmin_dashboardadmin",
-      "community": 217,
+      "community": 218,
       "norm_label": "dashboardadmin()"
     },
     {
@@ -14697,7 +14769,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\CrearDietaCliente.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_entrenador_creardietacliente_jsx",
-      "community": 218,
+      "community": 219,
       "norm_label": "creardietacliente.jsx"
     },
     {
@@ -14706,7 +14778,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\CrearDietaCliente.jsx",
       "source_location": "L12",
       "id": "creardietacliente_creardietacliente",
-      "community": 218,
+      "community": 219,
       "norm_label": "creardietacliente()"
     },
     {
@@ -14715,7 +14787,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\CrearEntrenamientoCliente.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_entrenador_crearentrenamientocliente_jsx",
-      "community": 219,
+      "community": 220,
       "norm_label": "crearentrenamientocliente.jsx"
     },
     {
@@ -14724,7 +14796,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\CrearEntrenamientoCliente.jsx",
       "source_location": "L27",
       "id": "crearentrenamientocliente_crearentrenamientocliente",
-      "community": 219,
+      "community": 220,
       "norm_label": "crearentrenamientocliente()"
     },
     {
@@ -14733,7 +14805,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\CrearPlato.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_entrenador_crearplato_jsx",
-      "community": 165,
+      "community": 167,
       "norm_label": "crearplato.jsx"
     },
     {
@@ -14742,7 +14814,7 @@
       "source_file": "frontend\\src\\pages\\user\\CrearPlato.jsx",
       "source_location": "L10",
       "id": "crearplato_crearplato",
-      "community": 165,
+      "community": 167,
       "norm_label": "crearplato()"
     },
     {
@@ -14751,7 +14823,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\DashboardEntrenador.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_entrenador_dashboardentrenador_jsx",
-      "community": 220,
+      "community": 221,
       "norm_label": "dashboardentrenador.jsx"
     },
     {
@@ -14760,7 +14832,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\DashboardEntrenador.jsx",
       "source_location": "L22",
       "id": "dashboardentrenador_dashboardentrenador",
-      "community": 220,
+      "community": 221,
       "norm_label": "dashboardentrenador()"
     },
     {
@@ -14769,7 +14841,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\DetalleDietaEntrenador.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_entrenador_detalledietaentrenador_jsx",
-      "community": 221,
+      "community": 222,
       "norm_label": "detalledietaentrenador.jsx"
     },
     {
@@ -14778,7 +14850,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\DetalleDietaEntrenador.jsx",
       "source_location": "L8",
       "id": "detalledietaentrenador_detalledietaentrenador",
-      "community": 221,
+      "community": 222,
       "norm_label": "detalledietaentrenador()"
     },
     {
@@ -14787,7 +14859,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\LoginEntrenador.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_entrenador_loginentrenador_jsx",
-      "community": 222,
+      "community": 223,
       "norm_label": "loginentrenador.jsx"
     },
     {
@@ -14796,7 +14868,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\LoginEntrenador.jsx",
       "source_location": "L6",
       "id": "loginentrenador_loginentrenador",
-      "community": 222,
+      "community": 223,
       "norm_label": "loginentrenador()"
     },
     {
@@ -14805,7 +14877,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\MisDietasEntrenador.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_entrenador_misdietasentrenador_jsx",
-      "community": 223,
+      "community": 224,
       "norm_label": "misdietasentrenador.jsx"
     },
     {
@@ -14814,7 +14886,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\MisDietasEntrenador.jsx",
       "source_location": "L18",
       "id": "misdietasentrenador_misdietasentrenador",
-      "community": 223,
+      "community": 224,
       "norm_label": "misdietasentrenador()"
     },
     {
@@ -14823,7 +14895,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\MisEntrenamientosEntrenador.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_entrenador_misentrenamientosentrenador_jsx",
-      "community": 224,
+      "community": 225,
       "norm_label": "misentrenamientosentrenador.jsx"
     },
     {
@@ -14832,7 +14904,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\MisEntrenamientosEntrenador.jsx",
       "source_location": "L19",
       "id": "misentrenamientosentrenador_misentrenamientosentrenador",
-      "community": 224,
+      "community": 225,
       "norm_label": "misentrenamientosentrenador()"
     },
     {
@@ -14841,7 +14913,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\MisPlatosEntrenador.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_entrenador_misplatosentrenador_jsx",
-      "community": 225,
+      "community": 226,
       "norm_label": "misplatosentrenador.jsx"
     },
     {
@@ -14850,7 +14922,7 @@
       "source_file": "frontend\\src\\pages\\entrenador\\MisPlatosEntrenador.jsx",
       "source_location": "L17",
       "id": "misplatosentrenador_misplatosentrenador",
-      "community": 225,
+      "community": 226,
       "norm_label": "misplatosentrenador()"
     },
     {
@@ -14859,7 +14931,7 @@
       "source_file": "frontend\\src\\pages\\private\\Dashboard.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_private_dashboard_jsx",
-      "community": 226,
+      "community": 227,
       "norm_label": "dashboard.jsx"
     },
     {
@@ -14868,7 +14940,7 @@
       "source_file": "frontend\\src\\pages\\private\\Dashboard.jsx",
       "source_location": "L7",
       "id": "dashboard_dashboard",
-      "community": 226,
+      "community": 227,
       "norm_label": "dashboard()"
     },
     {
@@ -14877,7 +14949,7 @@
       "source_file": "frontend\\src\\pages\\private\\PlanificadorSemanal.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_private_planificadorsemanal_jsx",
-      "community": 227,
+      "community": 228,
       "norm_label": "planificadorsemanal.jsx"
     },
     {
@@ -14886,7 +14958,7 @@
       "source_file": "frontend\\src\\pages\\private\\PlanificadorSemanal.jsx",
       "source_location": "L14",
       "id": "planificadorsemanal_planificadorsemanal",
-      "community": 227,
+      "community": 228,
       "norm_label": "planificadorsemanal()"
     },
     {
@@ -14895,7 +14967,7 @@
       "source_file": "frontend\\src\\pages\\private\\admin\\Usuarios.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_private_admin_usuarios_jsx",
-      "community": 228,
+      "community": 229,
       "norm_label": "usuarios.jsx"
     },
     {
@@ -14904,7 +14976,7 @@
       "source_file": "frontend\\src\\pages\\private\\admin\\Usuarios.jsx",
       "source_location": "L6",
       "id": "usuarios_usuarios",
-      "community": 228,
+      "community": 229,
       "norm_label": "usuarios()"
     },
     {
@@ -14913,7 +14985,7 @@
       "source_file": "frontend\\src\\pages\\public\\Alimentacion.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_alimentacion_jsx",
-      "community": 229,
+      "community": 230,
       "norm_label": "alimentacion.jsx"
     },
     {
@@ -14922,7 +14994,7 @@
       "source_file": "frontend\\src\\pages\\public\\Alimentacion.jsx",
       "source_location": "L18",
       "id": "alimentacion_alimentacion",
-      "community": 229,
+      "community": 230,
       "norm_label": "alimentacion()"
     },
     {
@@ -14931,7 +15003,7 @@
       "source_file": "frontend\\src\\pages\\public\\AvisoLegal.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_avisolegal_jsx",
-      "community": 230,
+      "community": 231,
       "norm_label": "avisolegal.jsx"
     },
     {
@@ -14940,7 +15012,7 @@
       "source_file": "frontend\\src\\pages\\public\\AvisoLegal.jsx",
       "source_location": "L9",
       "id": "avisolegal_avisolegal",
-      "community": 230,
+      "community": 231,
       "norm_label": "avisolegal()"
     },
     {
@@ -14949,7 +15021,7 @@
       "source_file": "frontend\\src\\pages\\public\\Blog.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_blog_jsx",
-      "community": 231,
+      "community": 232,
       "norm_label": "blog.jsx"
     },
     {
@@ -14958,7 +15030,7 @@
       "source_file": "frontend\\src\\pages\\public\\Blog.jsx",
       "source_location": "L12",
       "id": "blog_blog",
-      "community": 231,
+      "community": 232,
       "norm_label": "blog()"
     },
     {
@@ -14976,7 +15048,7 @@
       "source_file": "frontend\\src\\pages\\public\\Contacto.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_contacto_jsx",
-      "community": 232,
+      "community": 233,
       "norm_label": "contacto.jsx"
     },
     {
@@ -14985,7 +15057,7 @@
       "source_file": "frontend\\src\\pages\\public\\Contacto.jsx",
       "source_location": "L13",
       "id": "contacto_contacto",
-      "community": 232,
+      "community": 233,
       "norm_label": "contacto()"
     },
     {
@@ -14994,16 +15066,16 @@
       "source_file": "frontend\\src\\pages\\public\\CrearDieta.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_creardieta_jsx",
-      "community": 233,
+      "community": 234,
       "norm_label": "creardieta.jsx"
     },
     {
       "label": "CrearDieta()",
       "file_type": "code",
       "source_file": "frontend\\src\\pages\\public\\CrearDieta.jsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "id": "creardieta_creardieta",
-      "community": 233,
+      "community": 234,
       "norm_label": "creardieta()"
     },
     {
@@ -15012,7 +15084,7 @@
       "source_file": "frontend\\src\\pages\\public\\DetalleDieta.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_detalledieta_jsx",
-      "community": 166,
+      "community": 168,
       "norm_label": "detalledieta.jsx"
     },
     {
@@ -15021,7 +15093,7 @@
       "source_file": "frontend\\src\\pages\\user\\DetalleDieta.jsx",
       "source_location": "L7",
       "id": "detalledieta_detalledieta",
-      "community": 166,
+      "community": 168,
       "norm_label": "detalledieta()"
     },
     {
@@ -15030,7 +15102,7 @@
       "source_file": "frontend\\src\\pages\\public\\DetallePlato.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_detalleplato_jsx",
-      "community": 234,
+      "community": 235,
       "norm_label": "detalleplato.jsx"
     },
     {
@@ -15039,7 +15111,7 @@
       "source_file": "frontend\\src\\pages\\public\\DetallePlato.jsx",
       "source_location": "L8",
       "id": "detalleplato_detalleplato",
-      "community": 234,
+      "community": 235,
       "norm_label": "detalleplato()"
     },
     {
@@ -15048,7 +15120,7 @@
       "source_file": "frontend\\src\\pages\\public\\DetalleRutina.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_detallerutina_jsx",
-      "community": 235,
+      "community": 236,
       "norm_label": "detallerutina.jsx"
     },
     {
@@ -15057,7 +15129,7 @@
       "source_file": "frontend\\src\\pages\\public\\DetalleRutina.jsx",
       "source_location": "L7",
       "id": "detallerutina_detallerutina",
-      "community": 235,
+      "community": 236,
       "norm_label": "detallerutina()"
     },
     {
@@ -15066,7 +15138,7 @@
       "source_file": "frontend\\src\\pages\\public\\Gym.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_gym_jsx",
-      "community": 236,
+      "community": 237,
       "norm_label": "gym.jsx"
     },
     {
@@ -15075,7 +15147,7 @@
       "source_file": "frontend\\src\\pages\\public\\Gym.jsx",
       "source_location": "L76",
       "id": "gym_gym",
-      "community": 236,
+      "community": 237,
       "norm_label": "gym()"
     },
     {
@@ -15084,7 +15156,7 @@
       "source_file": "frontend\\src\\pages\\public\\Home.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_home_jsx",
-      "community": 167,
+      "community": 169,
       "norm_label": "home.jsx"
     },
     {
@@ -15093,7 +15165,7 @@
       "source_file": "frontend\\src\\pages\\public\\Home.jsx",
       "source_location": "L156",
       "id": "home_sectionheader",
-      "community": 167,
+      "community": 169,
       "norm_label": "sectionheader()"
     },
     {
@@ -15102,7 +15174,7 @@
       "source_file": "frontend\\src\\pages\\public\\Home.jsx",
       "source_location": "L179",
       "id": "home_home",
-      "community": 167,
+      "community": 169,
       "norm_label": "home()"
     },
     {
@@ -15111,7 +15183,7 @@
       "source_file": "frontend\\src\\pages\\public\\Login.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_login_jsx",
-      "community": 237,
+      "community": 238,
       "norm_label": "login.jsx"
     },
     {
@@ -15120,7 +15192,7 @@
       "source_file": "frontend\\src\\pages\\public\\Login.jsx",
       "source_location": "L10",
       "id": "login_login",
-      "community": 237,
+      "community": 238,
       "norm_label": "login()"
     },
     {
@@ -15129,7 +15201,7 @@
       "source_file": "frontend\\src\\pages\\public\\MisPlatos.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_misplatos_jsx",
-      "community": 168,
+      "community": 170,
       "norm_label": "misplatos.jsx"
     },
     {
@@ -15138,7 +15210,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisPlatos.jsx",
       "source_location": "L14",
       "id": "misplatos_misplatos",
-      "community": 168,
+      "community": 170,
       "norm_label": "misplatos()"
     },
     {
@@ -15147,7 +15219,7 @@
       "source_file": "frontend\\src\\pages\\public\\PerfilPublico.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_perfilpublico_jsx",
-      "community": 111,
+      "community": 112,
       "norm_label": "perfilpublico.jsx"
     },
     {
@@ -15156,7 +15228,7 @@
       "source_file": "frontend\\src\\pages\\public\\PerfilPublico.jsx",
       "source_location": "L29",
       "id": "perfilpublico_perfilpublico",
-      "community": 111,
+      "community": 112,
       "norm_label": "perfilpublico()"
     },
     {
@@ -15165,7 +15237,7 @@
       "source_file": "frontend\\src\\pages\\public\\PerfilPublico.jsx",
       "source_location": "L297",
       "id": "perfilpublico_fechacorta",
-      "community": 111,
+      "community": 112,
       "norm_label": "fechacorta()"
     },
     {
@@ -15174,7 +15246,7 @@
       "source_file": "frontend\\src\\pages\\public\\PerfilPublico.jsx",
       "source_location": "L299",
       "id": "perfilpublico_tarjetapublicacion",
-      "community": 111,
+      "community": 112,
       "norm_label": "tarjetapublicacion()"
     },
     {
@@ -15183,7 +15255,7 @@
       "source_file": "frontend\\src\\pages\\public\\PerfilPublico.jsx",
       "source_location": "L335",
       "id": "perfilpublico_estadobloqueado",
-      "community": 111,
+      "community": 112,
       "norm_label": "estadobloqueado()"
     },
     {
@@ -15192,7 +15264,7 @@
       "source_file": "frontend\\src\\pages\\public\\PoliticaCookies.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_politicacookies_jsx",
-      "community": 238,
+      "community": 239,
       "norm_label": "politicacookies.jsx"
     },
     {
@@ -15201,7 +15273,7 @@
       "source_file": "frontend\\src\\pages\\public\\PoliticaCookies.jsx",
       "source_location": "L8",
       "id": "politicacookies_politicacookies",
-      "community": 238,
+      "community": 239,
       "norm_label": "politicacookies()"
     },
     {
@@ -15210,7 +15282,7 @@
       "source_file": "frontend\\src\\pages\\public\\PoliticaPrivacidad.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_politicaprivacidad_jsx",
-      "community": 239,
+      "community": 240,
       "norm_label": "politicaprivacidad.jsx"
     },
     {
@@ -15219,7 +15291,7 @@
       "source_file": "frontend\\src\\pages\\public\\PoliticaPrivacidad.jsx",
       "source_location": "L11",
       "id": "politicaprivacidad_politicaprivacidad",
-      "community": 239,
+      "community": 240,
       "norm_label": "politicaprivacidad()"
     },
     {
@@ -15228,7 +15300,7 @@
       "source_file": "frontend\\src\\pages\\public\\Register.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_register_jsx",
-      "community": 240,
+      "community": 241,
       "norm_label": "register.jsx"
     },
     {
@@ -15237,7 +15309,7 @@
       "source_file": "frontend\\src\\pages\\public\\Register.jsx",
       "source_location": "L9",
       "id": "register_register",
-      "community": 240,
+      "community": 241,
       "norm_label": "register()"
     },
     {
@@ -15246,7 +15318,7 @@
       "source_file": "frontend\\src\\pages\\public\\Servicios.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_servicios_jsx",
-      "community": 241,
+      "community": 242,
       "norm_label": "servicios.jsx"
     },
     {
@@ -15255,7 +15327,7 @@
       "source_file": "frontend\\src\\pages\\public\\Servicios.jsx",
       "source_location": "L9",
       "id": "servicios_servicios",
-      "community": 241,
+      "community": 242,
       "norm_label": "servicios()"
     },
     {
@@ -15264,7 +15336,7 @@
       "source_file": "frontend\\src\\pages\\public\\Suplementos.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_suplementos_jsx",
-      "community": 242,
+      "community": 243,
       "norm_label": "suplementos.jsx"
     },
     {
@@ -15273,7 +15345,7 @@
       "source_file": "frontend\\src\\pages\\public\\Suplementos.jsx",
       "source_location": "L4",
       "id": "suplementos_suplementos",
-      "community": 242,
+      "community": 243,
       "norm_label": "suplementos()"
     },
     {
@@ -15282,7 +15354,7 @@
       "source_file": "frontend\\src\\pages\\public\\TerminosCondiciones.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_terminoscondiciones_jsx",
-      "community": 243,
+      "community": 244,
       "norm_label": "terminoscondiciones.jsx"
     },
     {
@@ -15291,7 +15363,7 @@
       "source_file": "frontend\\src\\pages\\public\\TerminosCondiciones.jsx",
       "source_location": "L9",
       "id": "terminoscondiciones_terminoscondiciones",
-      "community": 243,
+      "community": 244,
       "norm_label": "terminoscondiciones()"
     },
     {
@@ -15300,7 +15372,7 @@
       "source_file": "frontend\\src\\pages\\public\\UpgradePremium.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_upgradepremium_jsx",
-      "community": 244,
+      "community": 245,
       "norm_label": "upgradepremium.jsx"
     },
     {
@@ -15309,7 +15381,7 @@
       "source_file": "frontend\\src\\pages\\public\\UpgradePremium.jsx",
       "source_location": "L8",
       "id": "upgradepremium_upgradepremium",
-      "community": 244,
+      "community": 245,
       "norm_label": "upgradepremium()"
     },
     {
@@ -15318,7 +15390,7 @@
       "source_file": "frontend\\src\\pages\\public\\VerificarEmail.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_verificaremail_jsx",
-      "community": 245,
+      "community": 246,
       "norm_label": "verificaremail.jsx"
     },
     {
@@ -15327,7 +15399,7 @@
       "source_file": "frontend\\src\\pages\\public\\VerificarEmail.jsx",
       "source_location": "L11",
       "id": "verificaremail_verificaremail",
-      "community": 245,
+      "community": 246,
       "norm_label": "verificaremail()"
     },
     {
@@ -15336,7 +15408,7 @@
       "source_file": "frontend\\src\\pages\\public\\Workout.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_public_workout_jsx",
-      "community": 246,
+      "community": 247,
       "norm_label": "workout.jsx"
     },
     {
@@ -15345,7 +15417,7 @@
       "source_file": "frontend\\src\\pages\\public\\Workout.jsx",
       "source_location": "L54",
       "id": "workout_workout",
-      "community": 246,
+      "community": 247,
       "norm_label": "workout()"
     },
     {
@@ -15354,7 +15426,7 @@
       "source_file": "frontend\\src\\pages\\user\\Calculadora.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_user_calculadora_jsx",
-      "community": 169,
+      "community": 171,
       "norm_label": "calculadora.jsx"
     },
     {
@@ -15363,7 +15435,7 @@
       "source_file": "frontend\\src\\pages\\user\\Calculadora.jsx",
       "source_location": "L23",
       "id": "calculadora_calculadora",
-      "community": 169,
+      "community": 171,
       "norm_label": "calculadora()"
     },
     {
@@ -15372,7 +15444,7 @@
       "source_file": "frontend\\src\\pages\\user\\Calculadora.jsx",
       "source_location": "L151",
       "id": "calculadora_macro",
-      "community": 169,
+      "community": 171,
       "norm_label": "macro()"
     },
     {
@@ -15444,7 +15516,7 @@
       "source_file": "frontend\\src\\pages\\user\\CrearPlato.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_user_crearplato_jsx",
-      "community": 165,
+      "community": 167,
       "norm_label": "crearplato.jsx"
     },
     {
@@ -15507,7 +15579,7 @@
       "source_file": "frontend\\src\\pages\\user\\DescubrirEntrenadores.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_user_descubrirentrenadores_jsx",
-      "community": 247,
+      "community": 248,
       "norm_label": "descubrirentrenadores.jsx"
     },
     {
@@ -15516,7 +15588,7 @@
       "source_file": "frontend\\src\\pages\\user\\DescubrirEntrenadores.jsx",
       "source_location": "L9",
       "id": "descubrirentrenadores_descubrirentrenadores",
-      "community": 247,
+      "community": 248,
       "norm_label": "descubrirentrenadores()"
     },
     {
@@ -15525,7 +15597,7 @@
       "source_file": "frontend\\src\\pages\\user\\DetalleDieta.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_user_detalledieta_jsx",
-      "community": 166,
+      "community": 168,
       "norm_label": "detalledieta.jsx"
     },
     {
@@ -15777,7 +15849,7 @@
       "source_file": "frontend\\src\\pages\\user\\MiDieta.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_user_midieta_jsx",
-      "community": 248,
+      "community": 249,
       "norm_label": "midieta.jsx"
     },
     {
@@ -15786,7 +15858,7 @@
       "source_file": "frontend\\src\\pages\\user\\MiDieta.jsx",
       "source_location": "L16",
       "id": "midieta_midieta",
-      "community": 248,
+      "community": 249,
       "norm_label": "midieta()"
     },
     {
@@ -15795,7 +15867,7 @@
       "source_file": "frontend\\src\\pages\\user\\MiProgreso.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_user_miprogreso_jsx",
-      "community": 134,
+      "community": 135,
       "norm_label": "miprogreso.jsx"
     },
     {
@@ -15804,7 +15876,7 @@
       "source_file": "frontend\\src\\pages\\user\\MiProgreso.jsx",
       "source_location": "L14",
       "id": "miprogreso_fechacorta",
-      "community": 134,
+      "community": 135,
       "norm_label": "fechacorta()"
     },
     {
@@ -15813,7 +15885,7 @@
       "source_file": "frontend\\src\\pages\\user\\MiProgreso.jsx",
       "source_location": "L16",
       "id": "miprogreso_miprogreso",
-      "community": 134,
+      "community": 135,
       "norm_label": "miprogreso()"
     },
     {
@@ -15822,7 +15894,7 @@
       "source_file": "frontend\\src\\pages\\user\\MiProgreso.jsx",
       "source_location": "L145",
       "id": "miprogreso_total",
-      "community": 134,
+      "community": 135,
       "norm_label": "total()"
     },
     {
@@ -15831,7 +15903,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisDatosPersonales.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_user_misdatospersonales_jsx",
-      "community": 249,
+      "community": 250,
       "norm_label": "misdatospersonales.jsx"
     },
     {
@@ -15840,7 +15912,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisDatosPersonales.jsx",
       "source_location": "L27",
       "id": "misdatospersonales_misdatospersonales",
-      "community": 249,
+      "community": 250,
       "norm_label": "misdatospersonales()"
     },
     {
@@ -15849,7 +15921,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisDietas.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_user_misdietas_jsx",
-      "community": 135,
+      "community": 136,
       "norm_label": "misdietas.jsx"
     },
     {
@@ -15858,7 +15930,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisDietas.jsx",
       "source_location": "L19",
       "id": "misdietas_vacio",
-      "community": 135,
+      "community": 136,
       "norm_label": "vacio()"
     },
     {
@@ -15867,7 +15939,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisDietas.jsx",
       "source_location": "L30",
       "id": "misdietas_rejilla",
-      "community": 135,
+      "community": 136,
       "norm_label": "rejilla()"
     },
     {
@@ -15876,7 +15948,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisDietas.jsx",
       "source_location": "L40",
       "id": "misdietas_misdietas",
-      "community": 135,
+      "community": 136,
       "norm_label": "misdietas()"
     },
     {
@@ -15885,7 +15957,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisEntrenamientos.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_user_misentrenamientos_jsx",
-      "community": 112,
+      "community": 113,
       "norm_label": "misentrenamientos.jsx"
     },
     {
@@ -15894,7 +15966,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisEntrenamientos.jsx",
       "source_location": "L21",
       "id": "misentrenamientos_vacio",
-      "community": 112,
+      "community": 113,
       "norm_label": "vacio()"
     },
     {
@@ -15903,7 +15975,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisEntrenamientos.jsx",
       "source_location": "L33",
       "id": "misentrenamientos_comotarjeta",
-      "community": 112,
+      "community": 113,
       "norm_label": "comotarjeta()"
     },
     {
@@ -15912,7 +15984,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisEntrenamientos.jsx",
       "source_location": "L41",
       "id": "misentrenamientos_rejilla",
-      "community": 112,
+      "community": 113,
       "norm_label": "rejilla()"
     },
     {
@@ -15921,7 +15993,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisEntrenamientos.jsx",
       "source_location": "L51",
       "id": "misentrenamientos_misentrenamientos",
-      "community": 112,
+      "community": 113,
       "norm_label": "misentrenamientos()"
     },
     {
@@ -15930,7 +16002,7 @@
       "source_file": "frontend\\src\\pages\\user\\MisPlatos.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_user_misplatos_jsx",
-      "community": 168,
+      "community": 170,
       "norm_label": "misplatos.jsx"
     },
     {
@@ -15939,7 +16011,7 @@
       "source_file": "frontend\\src\\pages\\user\\MiSuscripcion.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_user_misuscripcion_jsx",
-      "community": 250,
+      "community": 251,
       "norm_label": "misuscripcion.jsx"
     },
     {
@@ -15948,7 +16020,7 @@
       "source_file": "frontend\\src\\pages\\user\\MiSuscripcion.jsx",
       "source_location": "L18",
       "id": "misuscripcion_misuscripcion",
-      "community": 250,
+      "community": 251,
       "norm_label": "misuscripcion()"
     },
     {
@@ -15957,7 +16029,7 @@
       "source_file": "frontend\\src\\services\\api.js",
       "source_location": "L1",
       "id": "frontend_src_services_api_js",
-      "community": 251,
+      "community": 252,
       "norm_label": "api.js"
     },
     {
@@ -15966,7 +16038,7 @@
       "source_file": "frontend\\src\\services\\api.js",
       "source_location": "L25",
       "id": "api_ispublicurl",
-      "community": 251,
+      "community": 252,
       "norm_label": "ispublicurl()"
     },
     {
@@ -15975,7 +16047,7 @@
       "source_file": "frontend\\src\\services\\authService.js",
       "source_location": "L1",
       "id": "frontend_src_services_authservice_js",
-      "community": 136,
+      "community": 137,
       "norm_label": "authservice.js"
     },
     {
@@ -15984,7 +16056,7 @@
       "source_file": "frontend\\src\\services\\authService.js",
       "source_location": "L45",
       "id": "authservice_logout",
-      "community": 136,
+      "community": 137,
       "norm_label": "logout()"
     },
     {
@@ -15993,7 +16065,7 @@
       "source_file": "frontend\\src\\services\\authService.js",
       "source_location": "L50",
       "id": "authservice_getuser",
-      "community": 136,
+      "community": 137,
       "norm_label": "getuser()"
     },
     {
@@ -16002,7 +16074,7 @@
       "source_file": "frontend\\src\\services\\authService.js",
       "source_location": "L54",
       "id": "authservice_gettoken",
-      "community": 136,
+      "community": 137,
       "norm_label": "gettoken()"
     },
     {
@@ -16011,7 +16083,7 @@
       "source_file": "frontend\\src\\services\\authServiceEntrenador.js",
       "source_location": "L1",
       "id": "frontend_src_services_authserviceentrenador_js",
-      "community": 272,
+      "community": 273,
       "norm_label": "authserviceentrenador.js"
     },
     {
@@ -16128,7 +16200,7 @@
       "source_file": "frontend\\src\\services\\progresoService.js",
       "source_location": "L1",
       "id": "frontend_src_services_progresoservice_js",
-      "community": 252,
+      "community": 253,
       "norm_label": "progresoservice.js"
     },
     {
@@ -16137,7 +16209,7 @@
       "source_file": "frontend\\src\\services\\progresoService.js",
       "source_location": "L6",
       "id": "progresoservice_datos",
-      "community": 252,
+      "community": 253,
       "norm_label": "datos()"
     },
     {
@@ -16146,7 +16218,7 @@
       "source_file": "frontend\\src\\services\\socialService.js",
       "source_location": "L1",
       "id": "frontend_src_services_socialservice_js",
-      "community": 113,
+      "community": 114,
       "norm_label": "socialservice.js"
     },
     {
@@ -16155,7 +16227,7 @@
       "source_file": "frontend\\src\\services\\socialService.js",
       "source_location": "L9",
       "id": "socialservice_urlfoto",
-      "community": 113,
+      "community": 114,
       "norm_label": "urlfoto()"
     },
     {
@@ -16164,7 +16236,7 @@
       "source_file": "frontend\\src\\services\\socialService.js",
       "source_location": "L14",
       "id": "socialservice_rutaperfil",
-      "community": 113,
+      "community": 114,
       "norm_label": "rutaperfil()"
     },
     {
@@ -16173,7 +16245,7 @@
       "source_file": "frontend\\src\\services\\socialService.js",
       "source_location": "L17",
       "id": "socialservice_mensajeerror",
-      "community": 113,
+      "community": 114,
       "norm_label": "mensajeerror()"
     },
     {
@@ -16182,7 +16254,7 @@
       "source_file": "frontend\\src\\services\\socialService.js",
       "source_location": "L20",
       "id": "socialservice_datos",
-      "community": 113,
+      "community": 114,
       "norm_label": "datos()"
     },
     {
@@ -16191,7 +16263,7 @@
       "source_file": "frontend\\src\\services\\solicitudesService.js",
       "source_location": "L1",
       "id": "frontend_src_services_solicitudesservice_js",
-      "community": 273,
+      "community": 274,
       "norm_label": "solicitudesservice.js"
     },
     {
@@ -16200,7 +16272,7 @@
       "source_file": "frontend\\src\\stories\\Button.jsx",
       "source_location": "L1",
       "id": "frontend_src_stories_button_jsx",
-      "community": 152,
+      "community": 153,
       "norm_label": "button.jsx"
     },
     {
@@ -16209,7 +16281,7 @@
       "source_file": "frontend\\src\\stories\\Button.stories.js",
       "source_location": "L1",
       "id": "frontend_src_stories_button_stories_js",
-      "community": 274,
+      "community": 275,
       "norm_label": "button.stories.js"
     },
     {
@@ -16218,7 +16290,7 @@
       "source_file": "frontend\\src\\stories\\Header.jsx",
       "source_location": "L1",
       "id": "frontend_src_stories_header_jsx",
-      "community": 253,
+      "community": 254,
       "norm_label": "header.jsx"
     },
     {
@@ -16227,7 +16299,7 @@
       "source_file": "frontend\\src\\stories\\Header.jsx",
       "source_location": "L8",
       "id": "header_header",
-      "community": 253,
+      "community": 254,
       "norm_label": "header()"
     },
     {
@@ -16236,7 +16308,7 @@
       "source_file": "frontend\\src\\stories\\Header.stories.js",
       "source_location": "L1",
       "id": "frontend_src_stories_header_stories_js",
-      "community": 275,
+      "community": 276,
       "norm_label": "header.stories.js"
     },
     {
@@ -16245,7 +16317,7 @@
       "source_file": "frontend\\src\\stories\\Page.jsx",
       "source_location": "L1",
       "id": "frontend_src_stories_page_jsx",
-      "community": 254,
+      "community": 255,
       "norm_label": "page.jsx"
     },
     {
@@ -16254,7 +16326,7 @@
       "source_file": "frontend\\src\\stories\\Page.jsx",
       "source_location": "L6",
       "id": "page_page",
-      "community": 254,
+      "community": 255,
       "norm_label": "page()"
     },
     {
@@ -16263,7 +16335,7 @@
       "source_file": "frontend\\src\\stories\\Page.stories.js",
       "source_location": "L1",
       "id": "frontend_src_stories_page_stories_js",
-      "community": 276,
+      "community": 277,
       "norm_label": "page.stories.js"
     },
     {
@@ -16596,7 +16668,7 @@
       "source_file": "marketing\\contenido\\lib\\voz.ps1",
       "source_location": "L1",
       "id": "marketing_contenido_lib_voz_ps1",
-      "community": 255,
+      "community": 256,
       "norm_label": "voz.ps1"
     },
     {
@@ -16605,7 +16677,7 @@
       "source_file": "marketing\\contenido\\lib\\voz.ps1",
       "source_location": "L16",
       "id": "voz_esperar",
-      "community": 255,
+      "community": 256,
       "norm_label": "esperar()"
     },
     {
@@ -17361,7 +17433,7 @@
       "source_file": "marketing\\remotion\\src\\estilo.js",
       "source_location": "L1",
       "id": "marketing_remotion_src_estilo_js",
-      "community": 137,
+      "community": 138,
       "norm_label": "estilo.js"
     },
     {
@@ -17370,7 +17442,7 @@
       "source_file": "marketing\\remotion\\src\\estilo.js",
       "source_location": "L19",
       "id": "estilo_entrada",
-      "community": 137,
+      "community": 138,
       "norm_label": "entrada()"
     },
     {
@@ -17379,7 +17451,7 @@
       "source_file": "marketing\\remotion\\src\\estilo.js",
       "source_location": "L23",
       "id": "estilo_tramo",
-      "community": 137,
+      "community": 138,
       "norm_label": "tramo()"
     },
     {
@@ -17388,7 +17460,7 @@
       "source_file": "marketing\\remotion\\src\\estilo.js",
       "source_location": "L27",
       "id": "estilo_tamtitular",
-      "community": 137,
+      "community": 138,
       "norm_label": "tamtitular()"
     },
     {
@@ -17559,7 +17631,7 @@
       "source_file": "marketing\\remotion\\src\\index.jsx",
       "source_location": "L1",
       "id": "marketing_remotion_src_index_jsx",
-      "community": 256,
+      "community": 257,
       "norm_label": "index.jsx"
     },
     {
@@ -17568,7 +17640,7 @@
       "source_file": "marketing\\remotion\\src\\index.jsx",
       "source_location": "L7",
       "id": "index_raiz",
-      "community": 256,
+      "community": 257,
       "norm_label": "raiz()"
     },
     {
@@ -17811,7 +17883,7 @@
       "source_file": "marketing\\video-cambio\\escenas\\comun.js",
       "source_location": "L1",
       "id": "marketing_video_cambio_escenas_comun_js",
-      "community": 257,
+      "community": 258,
       "norm_label": "comun.js"
     },
     {
@@ -17820,7 +17892,7 @@
       "source_file": "marketing\\video-cambio\\escenas\\comun.js",
       "source_location": "L37",
       "id": "comun_facil",
-      "community": 257,
+      "community": 258,
       "norm_label": "facil()"
     }
   ],
@@ -18459,6 +18531,54 @@
       "_tgt": "version20261227100000_version20261227100000_down",
       "source": "version20261227100000_version20261227100000",
       "target": "version20261227100000_version20261227100000_down",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend\\migrations\\Version20261228100000.php",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_src": "backend_migrations_version20261228100000_php",
+      "_tgt": "version20261228100000_version20261228100000",
+      "source": "backend_migrations_version20261228100000_php",
+      "target": "version20261228100000_version20261228100000",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend\\migrations\\Version20261228100000.php",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_src": "version20261228100000_version20261228100000",
+      "_tgt": "version20261228100000_version20261228100000_getdescription",
+      "source": "version20261228100000_version20261228100000",
+      "target": "version20261228100000_version20261228100000_getdescription",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend\\migrations\\Version20261228100000.php",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_src": "version20261228100000_version20261228100000",
+      "_tgt": "version20261228100000_version20261228100000_up",
+      "source": "version20261228100000_version20261228100000",
+      "target": "version20261228100000_version20261228100000_up",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend\\migrations\\Version20261228100000.php",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_src": "version20261228100000_version20261228100000",
+      "_tgt": "version20261228100000_version20261228100000_down",
+      "source": "version20261228100000_version20261228100000",
+      "target": "version20261228100000_version20261228100000_down",
       "confidence_score": 1.0
     },
     {
@@ -20601,7 +20721,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L50",
+      "source_location": "L53",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller",
       "_tgt": "blogcontroller_blogcontroller_listarposts",
@@ -20613,7 +20733,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L120",
+      "source_location": "L123",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller",
       "_tgt": "blogcontroller_blogcontroller_listarpostspremium",
@@ -20625,7 +20745,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L176",
+      "source_location": "L179",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller",
       "_tgt": "blogcontroller_blogcontroller_buscarposts",
@@ -20637,7 +20757,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L239",
+      "source_location": "L242",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller",
       "_tgt": "blogcontroller_blogcontroller_listarporcategoria",
@@ -20649,7 +20769,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L295",
+      "source_location": "L298",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller",
       "_tgt": "blogcontroller_blogcontroller_detallepost",
@@ -20661,7 +20781,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L335",
+      "source_location": "L338",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller",
       "_tgt": "blogcontroller_blogcontroller_listarcategorias",
@@ -20673,7 +20793,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L361",
+      "source_location": "L364",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller",
       "_tgt": "blogcontroller_blogcontroller_uploadimage",
@@ -20685,7 +20805,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L443",
+      "source_location": "L446",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller",
       "_tgt": "blogcontroller_blogcontroller_crearpost",
@@ -20697,7 +20817,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L504",
+      "source_location": "L507",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller",
       "_tgt": "blogcontroller_blogcontroller_actualizarpost",
@@ -20709,7 +20829,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L570",
+      "source_location": "L573",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller",
       "_tgt": "blogcontroller_blogcontroller_eliminarpost",
@@ -20721,7 +20841,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L617",
+      "source_location": "L620",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller",
       "_tgt": "blogcontroller_blogcontroller_accesocompleto",
@@ -20733,7 +20853,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L628",
+      "source_location": "L631",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller",
       "_tgt": "blogcontroller_blogcontroller_serializepost",
@@ -20745,7 +20865,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L41",
+      "source_location": "L44",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_publicpreview",
       "_tgt": "blogcontroller_blogcontroller_serializepost",
@@ -20757,7 +20877,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L57",
+      "source_location": "L60",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_listarposts",
       "_tgt": "blogcontroller_blogcontroller_accesocompleto",
@@ -20769,7 +20889,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L105",
+      "source_location": "L108",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_listarposts",
       "_tgt": "blogcontroller_blogcontroller_serializepost",
@@ -20781,7 +20901,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L127",
+      "source_location": "L130",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_listarpostspremium",
       "_tgt": "blogcontroller_blogcontroller_accesocompleto",
@@ -20793,7 +20913,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L162",
+      "source_location": "L165",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_listarpostspremium",
       "_tgt": "blogcontroller_blogcontroller_serializepost",
@@ -20805,7 +20925,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L182",
+      "source_location": "L185",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_buscarposts",
       "_tgt": "blogcontroller_blogcontroller_accesocompleto",
@@ -20817,7 +20937,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L224",
+      "source_location": "L227",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_buscarposts",
       "_tgt": "blogcontroller_blogcontroller_serializepost",
@@ -20829,7 +20949,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L246",
+      "source_location": "L249",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_listarporcategoria",
       "_tgt": "blogcontroller_blogcontroller_accesocompleto",
@@ -20841,7 +20961,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L280",
+      "source_location": "L283",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_listarporcategoria",
       "_tgt": "blogcontroller_blogcontroller_serializepost",
@@ -20853,7 +20973,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L308",
+      "source_location": "L311",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_detallepost",
       "_tgt": "blogcontroller_blogcontroller_accesocompleto",
@@ -20865,7 +20985,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L327",
+      "source_location": "L330",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_detallepost",
       "_tgt": "blogcontroller_blogcontroller_serializepost",
@@ -20877,7 +20997,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L489",
+      "source_location": "L492",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_crearpost",
       "_tgt": "blogcontroller_blogcontroller_serializepost",
@@ -20889,7 +21009,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\BlogController.php",
-      "source_location": "L555",
+      "source_location": "L558",
       "weight": 1.0,
       "_src": "blogcontroller_blogcontroller_actualizarpost",
       "_tgt": "blogcontroller_blogcontroller_serializepost",
@@ -23577,7 +23697,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L76",
+      "source_location": "L88",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller",
       "_tgt": "platocontroller_platocontroller_detalle",
@@ -23589,7 +23709,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L112",
+      "source_location": "L127",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller",
       "_tgt": "platocontroller_platocontroller_crear",
@@ -23601,7 +23721,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L194",
+      "source_location": "L213",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller",
       "_tgt": "platocontroller_platocontroller_actualizar",
@@ -23613,7 +23733,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L271",
+      "source_location": "L290",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller",
       "_tgt": "platocontroller_platocontroller_eliminar",
@@ -23625,7 +23745,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L310",
+      "source_location": "L329",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller",
       "_tgt": "platocontroller_platocontroller_buscar",
@@ -23637,7 +23757,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L346",
+      "source_location": "L365",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller",
       "_tgt": "platocontroller_platocontroller_valorar",
@@ -23649,7 +23769,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L392",
+      "source_location": "L411",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller",
       "_tgt": "platocontroller_platocontroller_serializeplato",
@@ -23661,7 +23781,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L440",
+      "source_location": "L459",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller",
       "_tgt": "platocontroller_platocontroller_platosentrenador",
@@ -23673,7 +23793,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L472",
+      "source_location": "L491",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller",
       "_tgt": "platocontroller_platocontroller_platosusuario",
@@ -23685,7 +23805,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L68",
+      "source_location": "L80",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller_listar",
       "_tgt": "platocontroller_platocontroller_serializeplato",
@@ -23697,7 +23817,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L105",
+      "source_location": "L120",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller_detalle",
       "_tgt": "platocontroller_platocontroller_serializeplato",
@@ -23709,7 +23829,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L187",
+      "source_location": "L206",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller_crear",
       "_tgt": "platocontroller_platocontroller_serializeplato",
@@ -23721,7 +23841,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L264",
+      "source_location": "L283",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller_actualizar",
       "_tgt": "platocontroller_platocontroller_serializeplato",
@@ -23733,7 +23853,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L338",
+      "source_location": "L357",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller_buscar",
       "_tgt": "platocontroller_platocontroller_serializeplato",
@@ -23745,7 +23865,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L385",
+      "source_location": "L404",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller_valorar",
       "_tgt": "platocontroller_platocontroller_serializeplato",
@@ -23757,7 +23877,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Controller\\PlatoController.php",
-      "source_location": "L453",
+      "source_location": "L472",
       "weight": 1.0,
       "_src": "platocontroller_platocontroller_platosentrenador",
       "_tgt": "platocontroller_platocontroller_serializeplato",
@@ -29697,7 +29817,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L112",
+      "source_location": "L118",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_construct",
@@ -29709,7 +29829,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L123",
+      "source_location": "L129",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getid",
@@ -29721,7 +29841,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L128",
+      "source_location": "L134",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getnombre",
@@ -29733,7 +29853,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L133",
+      "source_location": "L139",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setnombre",
@@ -29745,7 +29865,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L139",
+      "source_location": "L145",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getdescripcion",
@@ -29757,7 +29877,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L144",
+      "source_location": "L150",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setdescripcion",
@@ -29769,7 +29889,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L150",
+      "source_location": "L156",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getinstrucciones",
@@ -29781,7 +29901,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L155",
+      "source_location": "L161",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setinstrucciones",
@@ -29793,7 +29913,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L161",
+      "source_location": "L167",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getimagenurl",
@@ -29805,7 +29925,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L166",
+      "source_location": "L172",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setimagenurl",
@@ -29817,7 +29937,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L172",
+      "source_location": "L178",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_gettipocomida",
@@ -29829,7 +29949,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L177",
+      "source_location": "L183",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_settipocomida",
@@ -29841,7 +29961,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L183",
+      "source_location": "L189",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_gettiempopreparacion",
@@ -29853,7 +29973,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L188",
+      "source_location": "L194",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_settiempopreparacion",
@@ -29865,7 +29985,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L194",
+      "source_location": "L200",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getdificultad",
@@ -29877,7 +29997,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L199",
+      "source_location": "L205",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setdificultad",
@@ -29889,7 +30009,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L205",
+      "source_location": "L211",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getcaloriastotales",
@@ -29901,7 +30021,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L210",
+      "source_location": "L216",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setcaloriastotales",
@@ -29913,7 +30033,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L216",
+      "source_location": "L222",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getproteinastotales",
@@ -29925,7 +30045,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L221",
+      "source_location": "L227",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setproteinastotales",
@@ -29937,7 +30057,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L227",
+      "source_location": "L233",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getcarbohidratostotales",
@@ -29949,7 +30069,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L232",
+      "source_location": "L238",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setcarbohidratostotales",
@@ -29961,7 +30081,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L238",
+      "source_location": "L244",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getgrasastotales",
@@ -29973,7 +30093,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L243",
+      "source_location": "L249",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setgrasastotales",
@@ -29985,7 +30105,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L249",
+      "source_location": "L255",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_isespublico",
@@ -29997,7 +30117,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L254",
+      "source_location": "L260",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setespublico",
@@ -30009,7 +30129,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L260",
+      "source_location": "L266",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getvaloracionpromedio",
@@ -30021,7 +30141,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L265",
+      "source_location": "L271",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setvaloracionpromedio",
@@ -30033,7 +30153,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L271",
+      "source_location": "L277",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_gettotalvaloraciones",
@@ -30045,7 +30165,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L276",
+      "source_location": "L282",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_settotalvaloraciones",
@@ -30057,7 +30177,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L282",
+      "source_location": "L288",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getcreadorid",
@@ -30069,7 +30189,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L287",
+      "source_location": "L293",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setcreadorid",
@@ -30081,7 +30201,31 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L293",
+      "source_location": "L299",
+      "weight": 1.0,
+      "_src": "plato_plato",
+      "_tgt": "plato_plato_getcreadorusuarioid",
+      "source": "plato_plato",
+      "target": "plato_plato_getcreadorusuarioid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend\\src\\Entity\\Plato.php",
+      "source_location": "L304",
+      "weight": 1.0,
+      "_src": "plato_plato",
+      "_tgt": "plato_plato_setcreadorusuarioid",
+      "source": "plato_plato",
+      "target": "plato_plato_setcreadorusuarioid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend\\src\\Entity\\Plato.php",
+      "source_location": "L310",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getfechacreacion",
@@ -30093,7 +30237,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L298",
+      "source_location": "L315",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_setfechacreacion",
@@ -30105,7 +30249,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L307",
+      "source_location": "L324",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getingredientes",
@@ -30117,7 +30261,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L312",
+      "source_location": "L329",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_addingrediente",
@@ -30129,7 +30273,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L322",
+      "source_location": "L339",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_removeingrediente",
@@ -30141,7 +30285,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L336",
+      "source_location": "L353",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_getdietaplatos",
@@ -30153,7 +30297,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend\\src\\Entity\\Plato.php",
-      "source_location": "L344",
+      "source_location": "L361",
       "weight": 1.0,
       "_src": "plato_plato",
       "_tgt": "plato_plato_calcularvaloresnutricionales",
@@ -37956,8 +38100,32 @@
       "source_location": "L9",
       "weight": 1.0,
       "_src": "frontend_src_components_dieta_selectorplatos_jsx",
+      "_tgt": "selectorplatos_normalizar",
+      "source": "frontend_src_components_dieta_selectorplatos_jsx",
+      "target": "selectorplatos_normalizar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend\\src\\components\\dieta\\SelectorPlatos.jsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_src": "frontend_src_components_dieta_selectorplatos_jsx",
       "_tgt": "selectorplatos_selectorplatos",
       "source": "frontend_src_components_dieta_selectorplatos_jsx",
+      "target": "selectorplatos_selectorplatos",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend\\src\\components\\dieta\\SelectorPlatos.jsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_src": "selectorplatos_selectorplatos",
+      "_tgt": "selectorplatos_normalizar",
+      "source": "selectorplatos_normalizar",
       "target": "selectorplatos_selectorplatos",
       "confidence_score": 1.0
     },
@@ -39165,7 +39333,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend\\src\\context\\ToastContext.jsx",
-      "source_location": "L6",
+      "source_location": "L9",
       "weight": 1.0,
       "_src": "frontend_src_context_toastcontext_jsx",
       "_tgt": "toastcontext_usetoast",
@@ -39177,7 +39345,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend\\src\\context\\ToastContext.jsx",
-      "source_location": "L14",
+      "source_location": "L17",
       "weight": 1.0,
       "_src": "frontend_src_context_toastcontext_jsx",
       "_tgt": "toastcontext_toastprovider",
@@ -39417,7 +39585,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend\\src\\pages\\public\\CrearDieta.jsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_src": "frontend_src_pages_public_creardieta_jsx",
       "_tgt": "creardieta_creardieta",

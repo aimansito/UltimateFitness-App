@@ -39,11 +39,22 @@ class PlatoController extends AbstractController
     ): JsonResponse {
         $tipo = $request->query->get('tipo'); // Filtrar por tipo_comida
         $dificultad = $request->query->get('dificultad');
-        $limite = $request->query->get('limit', 50);
+        $limite = (int) $request->query->get('limit', 50);
+        $limite = $limite > 0 ? min(500, $limite) : 50;
 
         $queryBuilder = $entityManager->getRepository(Plato::class)
             ->createQueryBuilder('p')
             ->where('p.esPublico = true');
+
+        // Los platos que ha creado el usuario salen siempre (aunque sean privados) y los primeros
+        $actual = $this->getUser();
+        if ($actual instanceof Usuario) {
+            $queryBuilder
+                ->orWhere('p.creadorUsuarioId = :yo')
+                ->addSelect('CASE WHEN p.creadorUsuarioId = :yo THEN 0 ELSE 1 END AS HIDDEN propio')
+                ->setParameter('yo', $actual->getId())
+                ->addOrderBy('propio', 'ASC');
+        }
 
         if ($tipo) {
             $queryBuilder->andWhere('p.tipoComida = :tipo')
@@ -56,7 +67,8 @@ class PlatoController extends AbstractController
         }
 
         $platos = $queryBuilder
-            ->orderBy('p.valoracionPromedio', 'DESC')
+            ->addOrderBy('p.valoracionPromedio', 'DESC')
+            ->addOrderBy('p.id', 'ASC')
             ->setMaxResults($limite)
             ->getQuery()
             ->getResult();
@@ -73,7 +85,7 @@ class PlatoController extends AbstractController
     // ============================================
     // OBTENER DETALLE DE UN PLATO
     // ============================================
-    #[Route('/{id}', name: 'platos_detalle', methods: ['GET'])]
+    #[Route('/{id}', name: 'platos_detalle', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function detalle(
         int $id,
         EntityManagerInterface $entityManager
@@ -90,7 +102,10 @@ class PlatoController extends AbstractController
         // Los públicos los ve cualquiera (también sin sesión); los privados, solo su creador o un admin
         if (!$plato->isEsPublico()) {
             $actual = $this->getUser();
-            $esCreador = ($actual instanceof Usuario || $actual instanceof Entrenador) && $actual->getId() === $plato->getCreadorId();
+            $esCreador = ($actual instanceof Entrenador && $actual->getId() === $plato->getCreadorId())
+                || ($actual instanceof Usuario && ($plato->getCreadorUsuarioId() !== null
+                    ? $actual->getId() === $plato->getCreadorUsuarioId()
+                    : $actual->getId() === $plato->getCreadorId())); // datos antiguos
             $esAdmin = $actual instanceof Usuario && $actual->isAdmin();
             if (!$esCreador && !$esAdmin) {
                 return $this->json([
@@ -147,7 +162,11 @@ public function crear(
     $plato->setTiempoPreparacion($data['tiempo_preparacion'] ?? null);
     $plato->setDificultad($data['dificultad'] ?? 'media');
     $plato->setEsPublico($data['es_publico'] ?? true);
-    $plato->setCreadorId($usuarioActual->getId());
+    if ($usuarioActual instanceof Usuario) {
+        $plato->setCreadorUsuarioId($usuarioActual->getId());
+    } else {
+        $plato->setCreadorId($usuarioActual->getId());
+    }
 
     // Persistir el plato primero
     $entityManager->persist($plato);
@@ -191,7 +210,7 @@ public function crear(
     // ============================================
     // ACTUALIZAR PLATO
     // ============================================
-    #[Route('/{id}', name: 'platos_actualizar', methods: ['PUT', 'PATCH'])]
+    #[Route('/{id}', name: 'platos_actualizar', requirements: ['id' => '\d+'], methods: ['PUT', 'PATCH'])]
     public function actualizar(
         int $id,
         Request $request,
@@ -268,7 +287,7 @@ public function crear(
     // ============================================
     // ELIMINAR PLATO
     // ============================================
-    #[Route('/{id}', name: 'platos_eliminar', methods: ['DELETE'])]
+    #[Route('/{id}', name: 'platos_eliminar', requirements: ['id' => '\d+'], methods: ['DELETE'])]
     public function eliminar(
         int $id,
         EntityManagerInterface $entityManager
@@ -343,7 +362,7 @@ public function crear(
     // ============================================
     // VALORAR PLATO
     // ============================================
-    #[Route('/{id}/valorar', name: 'platos_valorar', methods: ['POST'])]
+    #[Route('/{id}/valorar', name: 'platos_valorar', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function valorar(
         int $id,
         Request $request,
@@ -488,9 +507,9 @@ public function crear(
         try {
             $conn = $entityManager->getConnection();
 
-            // Obtener platos que el entrenador ha asignado al usuario a través de dietas
+            // Los platos que ha creado el usuario y los de las dietas que le ha asignado su entrenador
             $sql = "
-                SELECT DISTINCT
+                SELECT
                     p.id,
                     p.nombre,
                     p.descripcion,
@@ -507,13 +526,17 @@ public function crear(
                     p.valoracion_promedio,
                     p.total_valoraciones,
                     p.fecha_creacion,
-                    p.creador_id
+                    (p.creador_usuario_id = :usuarioId) AS es_mio
                 FROM platos p
-                INNER JOIN dieta_platos dp ON p.id = dp.plato_id
-                INNER JOIN dietas d ON dp.dieta_id = d.id
-                WHERE d.asignado_a_usuario_id = :usuarioId
-                AND d.creador_id IS NOT NULL
-                ORDER BY p.fecha_creacion DESC
+                WHERE p.creador_usuario_id = :usuarioId
+                OR p.id IN (
+                    SELECT dp.plato_id
+                    FROM dieta_platos dp
+                    INNER JOIN dietas d ON dp.dieta_id = d.id
+                    WHERE d.asignado_a_usuario_id = :usuarioId
+                    AND d.creador_id IS NOT NULL
+                )
+                ORDER BY es_mio DESC, p.fecha_creacion DESC
             ";
 
             $stmt = $conn->prepare($sql);
@@ -522,6 +545,7 @@ public function crear(
 
             foreach ($platos as &$plato) {
                 $plato['es_publico'] = (bool)$plato['es_publico'];
+                $plato['es_mio'] = (bool)$plato['es_mio'];
                 $plato['calorias_totales'] = (float)$plato['calorias_totales'];
                 $plato['proteinas_totales'] = (float)$plato['proteinas_totales'];
                 $plato['carbohidratos_totales'] = (float)$plato['carbohidratos_totales'];

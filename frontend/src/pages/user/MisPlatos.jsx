@@ -22,12 +22,9 @@ function MisPlatos() {
     const fetchPlatos = async () => {
       try {
         setLoading(true);
-        console.log('Cargando platos del usuario:', user.id);
-
         const response = await api.get(`/platos/usuario/${user.id}`);
 
         if (response.data.success) {
-          console.log('Platos cargados:', response.data);
           setPlatos(response.data.platos);
         }
       } catch (error) {
@@ -83,7 +80,7 @@ function MisPlatos() {
               <Utensils className="w-8 h-8 text-uf-gold" />
               Mis Platos
             </h1>
-            <p className="text-gray-400 mt-1">Platos que has creado en tus dietas</p>
+            <p className="text-gray-400 mt-1">Los platos que has creado tú</p>
           </div>
           <button
             onClick={() => navigate('/mis-platos/crear')}
@@ -117,14 +114,14 @@ function MisPlatos() {
               <p className="text-gray-400 text-lg">
                 {searchTerm
                   ? `No se encontraron platos con "${searchTerm}"`
-                  : 'Aún no has creado ningún plato en tus dietas.'}
+                  : 'Aún no has creado ningún plato.'}
               </p>
               {!searchTerm && (
                 <button
-                  onClick={() => navigate('/crear-dieta')}
+                  onClick={() => navigate('/mis-platos/crear')}
                   className="mt-4 text-uf-gold hover:underline font-bold"
                 >
-                  ¡Crea tu primera dieta ahora!
+                  Crea tu primer plato
                 </button>
               )}
             </div>
@@ -175,6 +172,11 @@ function MisPlatos() {
 
                   {/* Info adicional */}
                   <div className="flex flex-wrap gap-2">
+                    {plato.es_mio && (
+                      <span className="px-2 py-1 rounded text-xs font-bold bg-uf-gold text-black border border-uf-gold">
+                        Creado por ti
+                      </span>
+                    )}
                     {plato.dificultad && (
                       <span className={`px-2 py-1 rounded text-xs font-bold border ${getDificultadColor(plato.dificultad)}`}>
                         {plato.dificultad.toUpperCase()}
