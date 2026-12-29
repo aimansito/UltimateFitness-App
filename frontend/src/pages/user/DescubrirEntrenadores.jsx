@@ -115,7 +115,7 @@ function DescubrirEntrenadores() {
               </button>
             )}
             {miSolicitud.estado === 'aceptada' && (
-              <Link to="/user/dashboard" className="text-uf-gold hover:text-yellow-400 font-semibold">
+              <Link to="/" className="text-uf-gold hover:text-yellow-400 font-semibold">
                 Ir a mi panel
               </Link>
             )}

@@ -65,10 +65,13 @@ function BibliotecaEjercicios({ seo, eyebrow, title, highlight, subtitle, ejerci
       <PageHeader eyebrow={eyebrow} title={title} highlight={highlight} subtitle={subtitle} />
 
       <div className="container mx-auto px-4 py-10 sm:py-12">
-        <AvisoPlanGratis
-          titulo="¿Prefieres una rutina hecha para ti?"
-          texto="Regístrate gratis y te preparamos tu rutina y tu dieta con tus días, tu nivel, dónde entrenas y tu objetivo."
-        />
+        {/* Con catálogo de rutinas delante, la invitación va dentro, después de las recomendadas */}
+        {!intro && (
+          <AvisoPlanGratis
+            titulo="¿Prefieres una rutina hecha para ti?"
+            texto="Regístrate gratis y te preparamos tu rutina y tu dieta con tus días, tu nivel, dónde entrenas y tu objetivo."
+          />
+        )}
 
         {intro}
 

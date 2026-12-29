@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { EDAD_MINIMA } from "../../config/legal";
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { datosARegistro, leerPendiente } from '../../utils/calculoNutricional';
 import api from '../../services/api';
 import { ChevronLeft, ChevronRight, Check, User, Activity, Target, Calculator, Gift } from 'lucide-react';
@@ -9,6 +10,7 @@ import SEO from '../../components/common/SEO';
 function Register() {
     const navigate = useNavigate();
     const location = useLocation();
+    const { isAuthenticated } = useAuth();
     // Quien calculó sus macros en el landing llega con esos datos: se rellenan los pasos 2 y 3
     const [pendienteCalculadora] = useState(() => leerPendiente());
     const desdeCalculadora = Boolean(location.state?.desdeCalculadora || pendienteCalculadora);
@@ -176,6 +178,11 @@ function Register() {
             setLoading(false);
         }
     };
+
+    // Con la sesión ya iniciada, a su inicio
+    if (isAuthenticated) {
+        return <Navigate to="/" replace />;
+    }
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-uf-darker to-black px-4 py-12">

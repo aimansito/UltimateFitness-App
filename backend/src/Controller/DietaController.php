@@ -10,6 +10,7 @@ use App\Entity\Entrenador;
 use App\Entity\Plato;
 use App\Entity\Usuario;
 use App\Service\Nutricion;
+use App\Service\PlanesDestacados;
 use App\Service\VisibilidadService;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
@@ -26,6 +27,7 @@ class DietaController extends AbstractController
         private Nutricion $nutricion,
         private VisibilidadService $visibilidad,
         private Connection $conn,
+        private PlanesDestacados $destacados,
     ) {
     }
 
@@ -450,7 +452,7 @@ class DietaController extends AbstractController
         );
         $resumenes = $this->nutricion->resumenes(array_column($filas, 'id'));
 
-        return array_map(function (array $f) use ($resumenes) {
+        $dietas = array_map(function (array $f) use ($resumenes) {
             $r = $resumenes[(int) $f['id']] ?? null;
             $clase = Nutricion::clasificar((string) $f['nombre'], $f['descripcion']);
 
@@ -476,8 +478,15 @@ class DietaController extends AbstractController
                     $f['creador_id'] !== null => ['tipo' => 'entrenador', 'nombre' => trim($f['entrenador_nombre'] . ' ' . $f['entrenador_apellidos'])],
                     default => ['tipo' => 'comunidad', 'nombre' => null],
                 },
+                // Las dietas principales del catálogo (hechas a mano): van primero y se recomiendan
+                'destacada' => (bool) $f['oficial'] && $this->destacados->es('dietas', $f['nombre']),
             ];
         }, $filas);
+
+        // Primero las destacadas; el resto mantiene el orden de la consulta (usort es estable)
+        usort($dietas, fn (array $a, array $b) => $b['destacada'] <=> $a['destacada']);
+
+        return $dietas;
     }
 
     private function serializeDieta(Dieta $dieta): array

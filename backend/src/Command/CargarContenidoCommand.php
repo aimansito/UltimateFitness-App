@@ -288,6 +288,10 @@ class CargarContenidoCommand extends Command
         foreach ($catalogo as $nombre => [$tipo, $minutos, $nivel, $desc, $dias]) {
             $ya = $this->conn->fetchOne('SELECT id FROM entrenamientos WHERE nombre = ? AND creador_usuario_id = ?', [$nombre, $oficial]);
             if ($ya) {
+                // Ya existe: su ficha sigue a los datos (texto, tipo, minutos y nivel); los ejercicios no se tocan
+                $this->conn->update('entrenamientos', [
+                    'descripcion' => $desc, 'tipo' => $tipo, 'duracion_minutos' => $minutos, 'nivel_dificultad' => $nivel,
+                ], ['id' => $ya]);
                 $this->contar('Rutinas', false);
                 continue;
             }

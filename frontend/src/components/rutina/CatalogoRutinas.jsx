@@ -8,6 +8,7 @@ import { ArrowRight, BadgeCheck, Clock, Search, Star, User, Users, X } from 'luc
 import {
   COLOR_NIVEL, LUGARES_RUTINA, NIVELES_RUTINA, OBJETIVOS_RUTINA, clasificarRutina, normalizar, plural, zonasDe,
 } from './etiquetas';
+import BloqueDestacados, { EtiquetaRecomendada } from '../common/BloqueDestacados';
 
 const POR_PAGINA = 12;
 const ORDEN_OBJETIVOS = Object.keys(OBJETIVOS_RUTINA);
@@ -104,9 +105,9 @@ export function TarjetaRutina({ rutina, to, state }) {
   const { lugar, objetivo } = rutina.clase || clasificarRutina(rutina);
   const dias = Number(rutina.dias) || 0;
   return (
-    <Link to={to} state={state} className="uf-card uf-card-hover group flex h-full flex-col p-5">
+    <Link to={to} state={state} className={`uf-card uf-card-hover group flex h-full flex-col p-5 ${rutina.destacada ? 'border-uf-gold/50' : ''}`}>
       <div className="flex items-center justify-between gap-2">
-        <AutorRutina autor={rutina.autor} />
+        {rutina.destacada ? <EtiquetaRecomendada /> : <AutorRutina autor={rutina.autor} />}
         <span className="uf-chip shrink-0">{LUGARES_RUTINA[lugar]}</span>
       </div>
       <h3 className="mt-3 font-anton text-xl uppercase leading-tight text-white transition-colors group-hover:text-uf-gold">
@@ -167,7 +168,13 @@ const opcionesDe = (rutinas, campo, etiquetas) => {
   return [['todos', 'Todos'], ...Object.entries(etiquetas).filter(([id]) => hay.has(id))];
 };
 
-export default function CatalogoRutinas({ rutinas, cargando = false, error = null, onReintentar, enlace, estadoEnlace, lugarInicial = 'todos' }) {
+/**
+ * aviso: algo que enseñar entre las recomendadas y el resto del catálogo (p. ej. la invitación a registrarse)
+ * lugaresRecomendados: de qué lugares son las recomendadas de arriba (por defecto, el lugar inicial o todos)
+ */
+export default function CatalogoRutinas({
+  rutinas, cargando = false, error = null, onReintentar, enlace, estadoEnlace, lugarInicial = 'todos', aviso = null, lugaresRecomendados = null,
+}) {
   const [objetivo, setObjetivo] = useState('todos');
   const [lugar, setLugar] = useState(lugarInicial);
   const [dias, setDias] = useState('todos');
@@ -201,8 +208,10 @@ export default function CatalogoRutinas({ rutinas, cargando = false, error = nul
         && (dias === 'todos' || r.diasTexto === dias)
         && (nivel === 'todos' || r.nivel === nivel)
         && (!q || normalizar(`${r.nombre} ${r.descripcion || ''}`).includes(q)))
-      // Agrupadas por objetivo y lugar; dentro, de menos a más días y de principiante a avanzado
-      .sort((a, b) => posicion(ORDEN_OBJETIVOS, a.objetivo) - posicion(ORDEN_OBJETIVOS, b.objetivo)
+      // Primero las recomendadas; luego agrupadas por objetivo y lugar y, dentro, de menos a más días
+      // y de principiante a avanzado
+      .sort((a, b) => (b.destacada ? 1 : 0) - (a.destacada ? 1 : 0)
+        || posicion(ORDEN_OBJETIVOS, a.objetivo) - posicion(ORDEN_OBJETIVOS, b.objetivo)
         || posicion(ORDEN_LUGARES, a.lugar) - posicion(ORDEN_LUGARES, b.lugar)
         || (Number(a.dias) || 0) - (Number(b.dias) || 0)
         || posicion(ORDEN_NIVELES, a.nivel) - posicion(ORDEN_NIVELES, b.nivel)
@@ -210,6 +219,18 @@ export default function CatalogoRutinas({ rutinas, cargando = false, error = nul
   }, [clasificadas, objetivo, lugar, dias, nivel, texto]);
 
   const hayFiltros = objetivo !== 'todos' || lugar !== 'todos' || dias !== 'todos' || nivel !== 'todos' || texto.trim() !== '';
+  // Las recomendadas de los lugares de la página (en /workout, casa y aire libre) van arriba del todo,
+  // por lugar; mientras no se toquen los filtros no se repiten en la lista de abajo
+  const destacadas = useMemo(() => {
+    const lugares = lugaresRecomendados || (lugarInicial === 'todos' ? null : [lugarInicial]);
+    return clasificadas
+      .filter((r) => r.destacada && (!lugares || lugares.includes(r.lugar)))
+      .sort((a, b) => posicion(ORDEN_LUGARES, a.lugar) - posicion(ORDEN_LUGARES, b.lugar));
+  }, [clasificadas, lugarInicial, lugaresRecomendados]);
+  const conDestacadas = !cargando && !error && destacadas.length > 0;
+  const comoAlEntrar = objetivo === 'todos' && lugar === lugarInicial && dias === 'todos' && nivel === 'todos' && texto.trim() === '';
+  const lista = conDestacadas && comoAlEntrar ? filtradas.filter((r) => !destacadas.includes(r)) : filtradas;
+  const recuento = `${lista.length} ${lista.length === 1 ? 'rutina' : 'rutinas'}${conDestacadas && comoAlEntrar ? ' más' : ''}`;
   // Al cambiar un filtro se vuelve a la primera página de resultados
   const filtrar = (cambiar) => (valor) => {
     cambiar(valor);
@@ -226,6 +247,19 @@ export default function CatalogoRutinas({ rutinas, cargando = false, error = nul
 
   return (
     <div>
+      {conDestacadas && (
+        <BloqueDestacados
+          titulo="Recomendadas"
+          texto="Las rutinas principales del catálogo, para empezar por aquí. Si buscas algo más concreto, filtra abajo."
+          items={destacadas}
+          render={(r) => <TarjetaRutina rutina={r} to={enlace(r.id)} state={estadoEnlace} />}
+        />
+      )}
+
+      {aviso}
+
+      {conDestacadas && <h3 className="mb-4 font-anton text-2xl uppercase text-white">Todo el catálogo</h3>}
+
       <div className="uf-card space-y-5 p-4 sm:p-6">
         <label className="relative block">
           <span className="sr-only">Buscar rutinas</span>
@@ -246,7 +280,7 @@ export default function CatalogoRutinas({ rutinas, cargando = false, error = nul
 
       <div className="mt-6 mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-gray-400" aria-live="polite">
-          {cargando ? 'Cargando rutinas...' : `${filtradas.length} ${filtradas.length === 1 ? 'rutina' : 'rutinas'}`}
+          {cargando ? 'Cargando rutinas...' : recuento}
         </p>
         {hayFiltros && (
           <button type="button" onClick={quitarFiltros} className="inline-flex items-center gap-1.5 text-sm font-semibold text-uf-gold hover:text-white">
@@ -268,7 +302,7 @@ export default function CatalogoRutinas({ rutinas, cargando = false, error = nul
             <button type="button" onClick={onReintentar} className="uf-btn uf-btn-primary mt-5 inline-flex">Reintentar</button>
           )}
         </div>
-      ) : filtradas.length === 0 ? (
+      ) : lista.length === 0 ? (
         <div className="uf-card py-14 text-center">
           <p className="text-gray-400">No hay rutinas con estos filtros.</p>
           {hayFiltros && (
@@ -278,14 +312,14 @@ export default function CatalogoRutinas({ rutinas, cargando = false, error = nul
       ) : (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filtradas.slice(0, visibles).map((r) => (
+            {lista.slice(0, visibles).map((r) => (
               <TarjetaRutina key={r.id} rutina={r} to={enlace(r.id)} state={estadoEnlace} />
             ))}
           </div>
-          {filtradas.length > visibles && (
+          {lista.length > visibles && (
             <div className="mt-8 text-center">
               <button type="button" onClick={() => setVisibles((v) => v + POR_PAGINA)} className="uf-btn uf-btn-ghost inline-flex">
-                Ver más rutinas ({filtradas.length - visibles})
+                Ver más rutinas ({lista.length - visibles})
               </button>
             </div>
           )}

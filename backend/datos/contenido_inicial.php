@@ -402,8 +402,8 @@ return [
                 7 => ['Descanso', []],
             ]],
 
-        'Core y movilidad · 2 días' => ['gym', 25, 'principiante',
-            'Sesiones cortas para fortalecer el abdomen y la zona lumbar y ganar movilidad. Se pueden combinar con cualquier otra rutina.',
+        'Core y movilidad · 2 días' => ['casa', 25, 'principiante',
+            'Sesiones cortas y sin material para fortalecer el abdomen y la zona lumbar y ganar movilidad. Se pueden hacer en casa y combinar con cualquier otra rutina.',
             [
                 2 => ['Movilidad y estabilidad', [
                     ['Gato-Camello', 2, 10, 30, null], ['Rotaciones Torácicas en Cuadrupedia', 2, 10, 30, 'Por lado'], ['Movilidad de Cadera 90/90', 2, 8, 30, 'Por lado'],

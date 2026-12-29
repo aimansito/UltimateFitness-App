@@ -3,10 +3,10 @@
 // el servidor prueba muchas combinaciones y entrega la dieta y la rutina que mejor encajan
 // (POST /custom/plan/generar). Con ?bienvenida=1 se muestra como regalo tras registrarse.
 // ============================================
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-  Activity, AlertTriangle, ArrowRight, CalendarDays, Check, Clock, Dumbbell, Gift, Home, RotateCcw, Sparkles, Target, Utensils,
+  Activity, AlertTriangle, ArrowRight, CalendarDays, Check, CheckCircle2, Clock, Dumbbell, Gift, Home, RotateCcw, Sparkles, Target, Utensils,
 } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -84,6 +84,9 @@ const MENSAJES_CARGA = [
   { desde: 9000, texto: 'El servidor se está despertando. Puede tardar hasta un minuto, no cierres la página.' },
 ];
 
+// Desde el resultado, «Volver» en la rutina o la dieta lleva al inicio, que es donde queda guardado el plan
+const DESDE_PLAN = { volver: { to: '/', texto: 'Volver al inicio' } };
+
 const campo = 'w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-uf-gold focus:outline-none';
 
 function Opcion({ activa, onClick, children, className = '' }) {
@@ -144,7 +147,7 @@ const numeros = (d) => ({
 });
 
 function GenerarPlan() {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const toast = useToast();
   const [params] = useSearchParams();
   const bienvenida = params.get('bienvenida') === '1';
@@ -171,6 +174,19 @@ function GenerarPlan() {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState('');
   const [plan, setPlan] = useState(null);
+  // Si ya tiene un plan, se le avisa de que el nuevo pasará a ser el de su inicio
+  const [yaTienePlan, setYaTienePlan] = useState(false);
+
+  useEffect(() => {
+    let vigente = true;
+    api
+      .get('/custom/plan/estado')
+      .then((r) => vigente && setYaTienePlan(Boolean(r.data?.tienePlan)))
+      .catch(() => {});
+    return () => {
+      vigente = false;
+    };
+  }, []);
   // Tras pulsar el botón con algo sin rellenar, se marca en rojo lo que falta (y se desmarca al rellenarlo)
   const [marcarFaltan, setMarcarFaltan] = useState(false);
   const faltan = OBLIGATORIOS.filter(([clave]) => !String(datos[clave]).trim());
@@ -193,8 +209,23 @@ function GenerarPlan() {
     }
     setCargando(true);
     try {
-      const r = await api.post('/custom/plan/generar', numeros(datos));
+      const enviados = numeros(datos);
+      const r = await api.post('/custom/plan/generar', enviados);
       setPlan(r.data);
+      setYaTienePlan(true);
+      if (user?.id) localStorage.setItem(`uf_bienvenida_plan_${user.id}`, 'hecho');
+      // Lo que el servidor ha guardado en su perfil, también en la sesión (calculadora, mis datos…)
+      if (enviados.guardar_perfil && user) {
+        updateUser({
+          ...user,
+          peso_actual: String(enviados.peso),
+          altura: enviados.altura,
+          edad: enviados.edad,
+          sexo: enviados.sexo,
+          objetivo: enviados.objetivo,
+          calorias_diarias: r.data.necesidades?.calorias ?? user.calorias_diarias,
+        });
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       const msg = err.response?.data?.error || 'No se pudo crear tu plan. Inténtalo de nuevo.';
@@ -246,6 +277,16 @@ function GenerarPlan() {
           <Resultado plan={plan} onOtro={() => setPlan(null)} onReparto={cambiarReparto} />
         ) : (
           <form onSubmit={generar} className="mt-8 space-y-6">
+            {yaTienePlan && (
+              <div className="flex flex-col gap-3 rounded-xl border border-uf-gold/40 bg-uf-gold/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-gray-200">
+                  Ya tienes un plan guardado en tu inicio. Si creas otro, el nuevo pasará a ser tu plan; el anterior seguirá en Mis rutinas y Mis dietas.
+                </p>
+                <Link to="/" className="uf-btn uf-btn-ghost shrink-0 !py-2.5">
+                  <Home className="h-4 w-4" aria-hidden="true" /> Ver mi plan
+                </Link>
+              </div>
+            )}
             <p className="text-gray-400 text-base sm:text-lg">
               {bienvenida && 'Te damos la bienvenida a Ultimate Fitness. '}
               Cuéntanos cómo eres, cómo entrenas y cómo comes. Con tus respuestas comparamos varios repartos de entrenamiento y
@@ -508,6 +549,19 @@ function Resultado({ plan, onOtro, onReparto }) {
 
   return (
     <div className="mt-8 space-y-6">
+      <div className="flex flex-col gap-4 rounded-2xl border border-green-500/40 bg-green-500/10 p-5 sm:flex-row sm:items-center sm:justify-between" role="status">
+        <p className="flex items-start gap-3 text-gray-200">
+          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-green-400" aria-hidden="true" />
+          <span>
+            <strong className="block text-white">Guardado en tu inicio</strong>
+            Cada día verás ahí lo que te toca entrenar y comer. También lo tienes en Mis rutinas y Mis dietas.
+          </span>
+        </p>
+        <Link to="/" className="uf-btn uf-btn-primary shrink-0">
+          <Home className="h-4 w-4" aria-hidden="true" /> Ir a mi inicio
+        </Link>
+      </div>
+
       {n.gasto && n.cuerpo && <CuerpoYGasto n={n} />}
 
       <section className="uf-card p-5 sm:p-6">
@@ -542,7 +596,7 @@ function Resultado({ plan, onOtro, onReparto }) {
             <AlertTriangle className="w-5 h-5 text-uf-gold shrink-0" aria-hidden="true" />{dieta.aviso}
           </p>
         )}
-        <Link to={`/mis-dietas/${dieta.id}`} className="uf-btn uf-btn-primary mt-5 inline-flex items-center gap-2">
+        <Link to={`/mis-dietas/${dieta.id}`} state={DESDE_PLAN} className="uf-btn uf-btn-primary mt-5 inline-flex items-center gap-2">
           Ver mi dieta <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>
       </section>
@@ -610,7 +664,7 @@ function Resultado({ plan, onOtro, onReparto }) {
             y en la siguiente sesión te diremos si toca subir peso, repetir o descargar.
           </p>
         </div>
-        <Link to={`/mis-entrenamientos/${rutina.id}`} className="uf-btn uf-btn-primary mt-5 inline-flex items-center gap-2">
+        <Link to={`/mis-entrenamientos/${rutina.id}`} state={DESDE_PLAN} className="uf-btn uf-btn-primary mt-5 inline-flex items-center gap-2">
           Ver mi rutina <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>
       </section>

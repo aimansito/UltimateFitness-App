@@ -51,6 +51,9 @@ const EJERCICIOS_MUESTRA = [
   },
 ];
 
+// Recomendadas de esta página: lo que se hace sin gimnasio
+const LUGARES_WORKOUT = ['casa', 'aire_libre'];
+
 function Workout() {
   return (
     <BibliotecaEjercicios
@@ -65,7 +68,13 @@ function Workout() {
       highlight="Exercises"
       subtitle="Rutinas de entrenamiento funcional y calistenia para entrenar donde quieras."
       ejerciciosMuestra={EJERCICIOS_MUESTRA}
-      intro={<SeccionRutinas lugarInicial="casa" volver={{ to: '/workout', texto: 'Volver a las rutinas' }} />}
+      intro={
+        <SeccionRutinas
+          lugarInicial="casa"
+          lugaresRecomendados={LUGARES_WORKOUT}
+          volver={{ to: '/workout', texto: 'Volver a las rutinas' }}
+        />
+      }
     />
   );
 }

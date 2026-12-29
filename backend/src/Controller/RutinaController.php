@@ -6,6 +6,7 @@ use App\Command\CargarContenidoCommand;
 use App\Entity\Entrenador;
 use App\Entity\Entrenamiento;
 use App\Service\Entreno;
+use App\Service\PlanesDestacados;
 use App\Service\VisibilidadService;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
@@ -25,6 +26,7 @@ class RutinaController extends AbstractController
         private Entreno $entreno,
         private VisibilidadService $visibilidad,
         private Connection $conn,
+        private PlanesDestacados $destacados,
     ) {
     }
 
@@ -41,6 +43,7 @@ class RutinaController extends AbstractController
             if (!$r || $r['dias'] === 0) {
                 continue; // Sin ejercicios no hay nada que enseñar
             }
+            $autor = $this->autor($f);
             $rutinas[] = [
                 'id' => (int) $f['id'],
                 'nombre' => $f['nombre'],
@@ -50,9 +53,14 @@ class RutinaController extends AbstractController
                 'duracion' => $f['duracion_minutos'] !== null ? (int) $f['duracion_minutos'] : null,
                 'valoracionPromedio' => (float) $f['valoracion_promedio'],
                 'totalValoraciones' => (int) $f['total_valoraciones'],
-                'autor' => $this->autor($f),
+                'autor' => $autor,
+                // Las rutinas principales del catálogo (hechas a mano): van primero y se recomiendan
+                'destacada' => $autor['tipo'] === 'oficial' && $this->destacados->es('rutinas', $f['nombre']),
             ] + $r;
         }
+
+        // Primero las destacadas; el resto mantiene el orden de la consulta (usort es estable)
+        usort($rutinas, fn (array $a, array $b) => $b['destacada'] <=> $a['destacada']);
 
         return $this->json(['success' => true, 'total' => \count($rutinas), 'rutinas' => $rutinas]);
     }

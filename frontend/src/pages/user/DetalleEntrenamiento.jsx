@@ -6,7 +6,7 @@
 // o quitar ejercicios. Abajo, el progreso de la rutina en gráficas.
 // ============================================
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useLocation, useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import useAuthEntrenador from '../../context/AuthContextEntrenador';
 import api from '../../services/api';
@@ -51,6 +51,7 @@ function DetalleEntrenamiento() {
   const { user } = useAuth();
   const { entrenador } = useAuthEntrenador();
   const navigate = useNavigate();
+  const { state } = useLocation();
   const toast = useToast();
   const camara = useRef(null);
   const galeria = useRef(null);
@@ -126,7 +127,11 @@ function DetalleEntrenamiento() {
     return () => clearInterval(t);
   }, [sesion.inicio, sesion.completado]);
 
-  const handleBack = () => navigate(isEntrenador ? '/entrenador/mis-entrenamientos' : '/mis-entrenamientos');
+  // «Volver» lleva a donde estaba (inicio, catálogo…); si entró directo, a su lista de rutinas
+  const volver = state?.volver?.to
+    ? state.volver
+    : { to: isEntrenador ? '/entrenador/mis-entrenamientos' : '/mis-entrenamientos', texto: 'Mis entrenamientos' };
+  const handleBack = () => navigate(volver.to);
 
   if (loading) {
     return (
@@ -143,7 +148,7 @@ function DetalleEntrenamiento() {
     return (
       <div className="min-h-screen bg-uf-darker px-4 py-20 text-center">
         <h2 className="font-anton text-3xl uppercase text-white">Rutina no encontrada</h2>
-        <button onClick={handleBack} className="uf-btn uf-btn-primary mt-6">Volver a mis entrenamientos</button>
+        <button onClick={handleBack} className="uf-btn uf-btn-primary mt-6">{volver.texto}</button>
       </div>
     );
   }
@@ -219,7 +224,7 @@ function DetalleEntrenamiento() {
         {/* Cabecera */}
         <button onClick={handleBack} className="mb-4 flex w-fit items-center gap-2 text-sm font-semibold text-uf-gold hover:text-white">
           <ArrowLeft className="h-4 w-4" />
-          Mis entrenamientos
+          {volver.texto}
         </button>
         <div className="uf-card relative overflow-hidden p-6 md:p-8">
           <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-uf-gold/10 blur-3xl" aria-hidden="true" />

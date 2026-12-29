@@ -23,8 +23,8 @@ function DashboardRouter() {
       return;
     }
 
-    // Usuarios normales (premium o gratuito)
-    navigate('/user/dashboard', { replace: true });
+    // Usuarios normales (premium o gratuito): su panel es el inicio
+    navigate('/', { replace: true });
   }, [user, isAuthenticated, isPremium, navigate]);
 
   // Mientras redirige, mostrar loading

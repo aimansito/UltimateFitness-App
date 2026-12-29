@@ -44,7 +44,6 @@ export function AuthProvider({ children }) {
 
       if (data?.success) {
         setUser(data.usuario);
-        navigate("/dashboard");
         return data;
       }
 

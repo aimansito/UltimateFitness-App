@@ -7,6 +7,7 @@ import { ProtectedRoute } from "./components/common";
 import ScrollToTop from "./components/common/ScrollToTop";
 import ProtectedRouteEntrenador from "./components/ProtectedRouteEntrenador";
 import { ToastProvider } from "./context/ToastContext";
+import { useAuth } from "./context/AuthContext";
 
 // Páginas públicas
 import Login from "./pages/public/Login";
@@ -83,6 +84,12 @@ function Cargando() {
   );
 }
 
+// Inicio: sin sesión, la portada; con sesión, el panel de la persona (sus datos y su plan)
+function Inicio() {
+  const { isAuthenticated } = useAuth();
+  return isAuthenticated ? <DashboardUsuario /> : <Home />;
+}
+
 function App() {
   return (
     <ToastProvider>
@@ -98,7 +105,7 @@ function App() {
             {/* --------------------------- */}
             {/* RUTAS PÚBLICAS */}
             {/* --------------------------- */}
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Inicio />} />
             <Route path="/login" element={<Login />} />
             <Route path="/recuperar-password" element={<RecuperarPassword />} />
             <Route path="/restablecer-password" element={<RestablecerPassword />} />
@@ -236,14 +243,8 @@ function App() {
             {/* --------------------------- */}
             {/* USUARIO */}
             {/* --------------------------- */}
-            <Route
-              path="/user/dashboard"
-              element={
-                <ProtectedRoute requireAuth={true}>
-                  <DashboardUsuario />
-                </ProtectedRoute>
-              }
-            />
+            {/* El panel del usuario es su inicio */}
+            <Route path="/user/dashboard" element={<Navigate to="/" replace />} />
 
             {/* --------------------------- */}
             {/* ADMIN */}

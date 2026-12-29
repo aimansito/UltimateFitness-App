@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ENTRENADORES } from "../../config/funciones";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import api from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 import { Input, Button, PantallaCarga } from "../../components/common";
@@ -16,7 +16,12 @@ function Login() {
   const [aviso, setAviso] = useState(location.state?.aviso || "");
   const [pendiente, setPendiente] = useState(Boolean(location.state?.aviso));
   const [reenviando, setReenviando] = useState(false);
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useAuth();
+  // Si llegó aquí desde una página que pide cuenta, vuelve a ella al entrar
+  const desde = location.state?.desde;
+  const destino = typeof desde === "string" && desde.startsWith("/") && !desde.startsWith("//") && desde !== "/login"
+    ? desde
+    : null;
 
   const [formData, setFormData] = useState({
     email: "",
@@ -58,7 +63,7 @@ function Login() {
 
       if (result.success) {
         // Si calculó sus macros en el landing antes de registrarse, va directo a su resultado
-        navigate(leerPendiente() ? "/calculadora" : "/dashboard");
+        navigate(destino || (leerPendiente() ? "/calculadora" : "/dashboard"), { replace: true });
       } else {
         setPendiente(result.code === "email_no_verificado");
         setAviso("");
@@ -71,6 +76,11 @@ function Login() {
       setLoading(false);
     }
   };
+
+  // Con la sesión ya iniciada no tiene sentido el formulario: a su inicio
+  if (isAuthenticated && !loading) {
+    return <Navigate to={destino || "/"} replace />;
+  }
 
   // ============================================
   // RENDER

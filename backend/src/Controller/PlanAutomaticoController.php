@@ -59,6 +59,121 @@ class PlanAutomaticoController extends AbstractController
         ]);
     }
 
+    /**
+     * Lo que se ve en el inicio de la persona: sus datos y su plan actual (el automático más
+     * reciente; si no tiene, su última rutina y su última dieta), con lo que toca cada día.
+     */
+    #[Route('/resumen', name: 'plan_automatico_resumen', methods: ['GET'])]
+    public function resumen(): JsonResponse
+    {
+        $usuario = $this->getUser();
+        if (!$usuario instanceof Usuario) {
+            return $this->json(['success' => false, 'error' => 'No autenticado'], Response::HTTP_UNAUTHORIZED);
+        }
+        $id = $usuario->getId();
+        $num = fn ($v) => $v === null || $v === '' ? null : (float) $v;
+
+        // Rutina: la del plan automático más reciente; si no hay, la última que creó
+        $rutina = $this->conn->fetchAssociative(
+            'SELECT id, nombre, duracion_minutos, nivel_dificultad, (descripcion LIKE ?) AS automatica
+             FROM entrenamientos WHERE creador_usuario_id = ?
+             ORDER BY automatica DESC, id DESC LIMIT 1',
+            [self::PREFIJO_RUTINA . '%', $id]
+        );
+        if ($rutina) {
+            $dias = $this->conn->fetchAllAssociative(
+                'SELECT d.dia_semana, d.concepto, d.es_descanso, COUNT(e.id) AS ejercicios
+                 FROM dias_entrenamiento d LEFT JOIN dias_ejercicios e ON e.dia_entrenamiento_id = d.id
+                 WHERE d.entrenamiento_id = ?
+                 GROUP BY d.id, d.dia_semana, d.concepto, d.es_descanso, d.orden
+                 ORDER BY d.dia_semana, d.orden',
+                [$rutina['id']]
+            );
+            $rutina = [
+                'id' => (int) $rutina['id'],
+                'nombre' => $rutina['nombre'],
+                'duracion' => $rutina['duracion_minutos'] !== null ? (int) $rutina['duracion_minutos'] : null,
+                'nivel' => $rutina['nivel_dificultad'],
+                'automatica' => (bool) $rutina['automatica'],
+                'dias' => array_map(fn ($d) => [
+                    'dia_semana' => (int) $d['dia_semana'],
+                    'concepto' => $d['concepto'],
+                    'descanso' => (bool) $d['es_descanso'],
+                    'ejercicios' => (int) $d['ejercicios'],
+                ], $dias),
+            ];
+        }
+
+        // Dieta: la del plan automático más reciente; si no hay, la última suya o asignada
+        $dieta = $this->conn->fetchAssociative(
+            'SELECT id, nombre, calorias_totales, proteinas_totales, carbohidratos_totales, grasas_totales,
+                    (creador_id IS NULL AND nombre LIKE ?) AS automatica
+             FROM dietas WHERE asignado_a_usuario_id = ?
+             ORDER BY automatica DESC, id DESC LIMIT 1',
+            ['Mi plan · %', $id]
+        );
+        if ($dieta) {
+            $platos = $this->conn->fetchAllAssociative(
+                "SELECT dp.dia_semana, dp.tipo_comida, p.id, p.nombre, p.calorias_totales
+                 FROM dieta_platos dp JOIN platos p ON p.id = dp.plato_id
+                 WHERE dp.dieta_id = ?
+                 ORDER BY FIELD(dp.tipo_comida, 'desayuno', 'media_manana', 'almuerzo', 'merienda', 'post_entreno', 'cena'), dp.orden",
+                [$dieta['id']]
+            );
+            $semana = [];
+            foreach ($platos as $p) {
+                $semana[$p['dia_semana']][] = [
+                    'tipo_comida' => $p['tipo_comida'],
+                    'plato_id' => (int) $p['id'],
+                    'nombre' => $p['nombre'],
+                    'calorias' => $p['calorias_totales'] !== null ? (int) round((float) $p['calorias_totales']) : null,
+                ];
+            }
+            $dieta = [
+                'id' => (int) $dieta['id'],
+                'nombre' => $dieta['nombre'],
+                'automatica' => (bool) $dieta['automatica'],
+                'calorias' => $dieta['calorias_totales'] !== null ? (int) $dieta['calorias_totales'] : null,
+                'proteinas' => $num($dieta['proteinas_totales']),
+                'carbohidratos' => $num($dieta['carbohidratos_totales']),
+                'grasas' => $num($dieta['grasas_totales']),
+                'semana' => (object) $semana,
+            ];
+        }
+
+        // Constancia: días entrenados esta semana (de lunes a hoy) y último entreno registrado
+        $lunes = (new \DateTimeImmutable('monday this week'))->format('Y-m-d');
+        $entrenos = $this->conn->fetchAssociative(
+            'SELECT COUNT(DISTINCT CASE WHEN fecha >= ? THEN fecha END) AS semana, MAX(fecha) AS ultimo
+             FROM registros_series WHERE usuario_id = ?',
+            [$lunes, $id]
+        );
+
+        return $this->json([
+            'success' => true,
+            'perfil' => [
+                'nombre' => $usuario->getNombre(),
+                'foto_url' => $usuario->getFotoUrl(),
+                'peso_actual' => $num($usuario->getPesoActual()),
+                'peso_objetivo' => $num($usuario->getPesoObjetivo()),
+                'altura' => $usuario->getAltura(),
+                'edad' => $usuario->getEdad(),
+                'sexo' => $usuario->getSexo(),
+                'objetivo' => $usuario->getObjetivo(),
+                'nivel_actividad' => $usuario->getNivelActividad(),
+                'calorias_diarias' => $usuario->getCaloriasDiarias(),
+                'imc' => $num($usuario->getImc()),
+                'porcentaje_grasa' => $num($usuario->getPorcentajeGrasa()),
+            ],
+            'rutina' => $rutina ?: null,
+            'dieta' => $dieta ?: null,
+            'entrenos' => [
+                'semana' => (int) ($entrenos['semana'] ?? 0),
+                'ultimo' => $entrenos['ultimo'] ?? null,
+            ],
+        ]);
+    }
+
     #[Route('/generar', name: 'plan_automatico_generar', methods: ['POST'])]
     public function generar(Request $request): JsonResponse
     {

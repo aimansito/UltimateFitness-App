@@ -36,8 +36,6 @@ function Alimentacion() {
       />
 
       <div className="container mx-auto px-4 py-10 sm:py-12">
-        <AvisoPlanGratis titulo="¿Prefieres una dieta hecha para ti?" />
-
         <section className="mb-20" aria-labelledby="catalogo-dietas">
           <div className="mb-6">
             <span className="uf-eyebrow">Catálogo</span>
@@ -45,7 +43,13 @@ function Alimentacion() {
               Encuentra tu <span className="uf-text-gold">dieta</span>
             </h2>
           </div>
-          <CatalogoDietas dietas={dietas} cargando={cargando} enlace={(id) => `/dieta/${id}`} />
+          {/* Primero las recomendadas; la invitación a registrarse va después */}
+          <CatalogoDietas
+            dietas={dietas}
+            cargando={cargando}
+            enlace={(id) => `/dieta/${id}`}
+            aviso={<AvisoPlanGratis titulo="¿Prefieres una dieta hecha para ti?" className="mb-10" />}
+          />
         </section>
 
         {/* SUPLEMENTOS */}

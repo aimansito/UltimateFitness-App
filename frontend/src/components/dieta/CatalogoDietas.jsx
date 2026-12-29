@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Search, Star, User, Users, X } from 'lucide-react';
 import { BarraMacros, LineaMacros } from './SemanaDieta';
+import BloqueDestacados, { EtiquetaRecomendada } from '../common/BloqueDestacados';
 import { ESTILOS_DIETA, OBJETIVOS_DIETA, RANGOS_KCAL, formatoKcal, normalizar } from './etiquetas';
 
 const POR_PAGINA = 12;
@@ -76,9 +77,9 @@ export function TarjetaDieta({ dieta, to }) {
   const platos = Number(dieta.platos) || 0;
   const dias = Number(dieta.dias) || 0;
   return (
-    <Link to={to} className="uf-card uf-card-hover group flex h-full flex-col p-5">
+    <Link to={to} className={`uf-card uf-card-hover group flex h-full flex-col p-5 ${dieta.destacada ? 'border-uf-gold/50' : ''}`}>
       <div className="flex items-center justify-between gap-2">
-        <Autor autor={dieta.autor} />
+        {dieta.destacada ? <EtiquetaRecomendada /> : <Autor autor={dieta.autor} />}
         <span className="uf-chip shrink-0">{ESTILOS_DIETA[dieta.estilo] || 'Omnívora'}</span>
       </div>
       <h3 className="mt-3 font-anton text-xl uppercase leading-tight text-white transition-colors group-hover:text-uf-gold">
@@ -117,7 +118,8 @@ export function TarjetaDieta({ dieta, to }) {
   );
 }
 
-export default function CatalogoDietas({ dietas, cargando = false, enlace }) {
+/** aviso: algo que enseñar entre las recomendadas y el resto del catálogo (p. ej. la invitación a registrarse) */
+export default function CatalogoDietas({ dietas, cargando = false, enlace, aviso = null }) {
   const [objetivo, setObjetivo] = useState('todas');
   const [estilo, setEstilo] = useState('todas');
   const [rango, setRango] = useState('todas');
@@ -136,13 +138,19 @@ export default function CatalogoDietas({ dietas, cargando = false, enlace }) {
           && kcal >= r.min && kcal < r.max
           && (!q || normalizar(`${d.nombre} ${d.descripcion || ''}`).includes(q));
       })
-      // Agrupadas por objetivo y, dentro, de menos a más calorías
-      .sort((a, b) => posicion(a.objetivo) - posicion(b.objetivo)
+      // Primero las recomendadas; luego agrupadas por objetivo y, dentro, de menos a más calorías
+      .sort((a, b) => (b.destacada ? 1 : 0) - (a.destacada ? 1 : 0)
+        || posicion(a.objetivo) - posicion(b.objetivo)
         || (Number(a.calorias_totales) || 0) - (Number(b.calorias_totales) || 0)
         || a.nombre.localeCompare(b.nombre, 'es'));
   }, [dietas, objetivo, estilo, rango, texto]);
 
   const hayFiltros = objetivo !== 'todas' || estilo !== 'todas' || rango !== 'todas' || texto.trim() !== '';
+  // Las recomendadas van arriba del todo; sin filtros no se repiten en la lista de abajo
+  const destacadas = useMemo(() => dietas.filter((d) => d.destacada), [dietas]);
+  const conDestacadas = !cargando && destacadas.length > 0;
+  const lista = conDestacadas && !hayFiltros ? filtradas.filter((d) => !d.destacada) : filtradas;
+  const recuento = `${lista.length} ${lista.length === 1 ? 'dieta' : 'dietas'}${conDestacadas && !hayFiltros ? ' más' : ''}`;
   // Al cambiar un filtro se vuelve a la primera página de resultados
   const filtrar = (cambiar) => (valor) => {
     cambiar(valor);
@@ -158,6 +166,19 @@ export default function CatalogoDietas({ dietas, cargando = false, enlace }) {
 
   return (
     <div>
+      {conDestacadas && (
+        <BloqueDestacados
+          titulo="Recomendadas"
+          texto="Las dietas principales del catálogo, para empezar por aquí. Si buscas algo más concreto, filtra abajo."
+          items={destacadas}
+          render={(d) => <TarjetaDieta dieta={d} to={enlace(d.id)} />}
+        />
+      )}
+
+      {aviso}
+
+      {conDestacadas && <h3 className="mb-4 font-anton text-2xl uppercase text-white">Todo el catálogo</h3>}
+
       <div className="uf-card space-y-5 p-4 sm:p-6">
         <label className="relative block">
           <span className="sr-only">Buscar dietas</span>
@@ -177,7 +198,7 @@ export default function CatalogoDietas({ dietas, cargando = false, enlace }) {
 
       <div className="mt-6 mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-gray-400" aria-live="polite">
-          {cargando ? 'Cargando dietas...' : `${filtradas.length} ${filtradas.length === 1 ? 'dieta' : 'dietas'}`}
+          {cargando ? 'Cargando dietas...' : recuento}
         </p>
         {hayFiltros && (
           <button type="button" onClick={quitarFiltros} className="inline-flex items-center gap-1.5 text-sm font-semibold text-uf-gold hover:text-white">
@@ -191,7 +212,7 @@ export default function CatalogoDietas({ dietas, cargando = false, enlace }) {
           <div className="h-14 w-14 animate-spin rounded-full border-b-4 border-t-4 border-uf-gold" />
           <span className="sr-only">Cargando dietas</span>
         </div>
-      ) : filtradas.length === 0 ? (
+      ) : lista.length === 0 ? (
         <div className="uf-card py-14 text-center">
           <p className="text-gray-400">No hay dietas con estos filtros.</p>
           {hayFiltros && (
@@ -201,14 +222,14 @@ export default function CatalogoDietas({ dietas, cargando = false, enlace }) {
       ) : (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filtradas.slice(0, visibles).map((d) => (
+            {lista.slice(0, visibles).map((d) => (
               <TarjetaDieta key={d.id} dieta={d} to={enlace(d.id)} />
             ))}
           </div>
-          {filtradas.length > visibles && (
+          {lista.length > visibles && (
             <div className="mt-8 text-center">
               <button type="button" onClick={() => setVisibles((v) => v + POR_PAGINA)} className="uf-btn uf-btn-ghost inline-flex">
-                Ver más dietas ({filtradas.length - visibles})
+                Ver más dietas ({lista.length - visibles})
               </button>
             </div>
           )}
